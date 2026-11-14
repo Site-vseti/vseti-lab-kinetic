@@ -2665,7 +2665,7 @@ function pick(c){ /* a random letter of the same line with a similar width: scra
 }
 function wide(){return wmq.matches;}
 function menuOpen(){var mm=D.querySelector('.mmenu');return !!(mm&&mm.classList.contains('on'));}
-function active(){return st.ready&&!rmq.matches&&!D.hidden&&!dlg.open&&!menuOpen()&&(wide()||!st.srcVis);}
+function active(){return st.ready&&!rmq.matches&&!D.hidden&&!dlg.open&&!menuOpen()&&!st.plansVis&&(wide()||!st.srcVis);}
 
 /* ---------- free-corner search ----------
    No hit-testing (it is slow): one pass over a cached list of content elements, then plain rectangle maths. */
@@ -2955,6 +2955,12 @@ new IntersectionObserver(function(es){
   if(wide()) return;
   if(v){ pause(); } else { kick(600); }
 }).observe(src);
+/* тарифы: пока блок цен на экране, наклейки нет — то же предложение есть в самих карточках (14.11.2026) */
+var plansSec=D.getElementById('plans');
+if(plansSec) new IntersectionObserver(function(es){
+  var v=es[es.length-1].isIntersecting; if(v===!!st.plansVis) return; st.plansVis=v;
+  if(v){ pause(); } else { kick(600); }
+}).observe(plansSec);
 
 /* start after the intro curtain has gone */
 H.classList.toggle('stk-live',wide());

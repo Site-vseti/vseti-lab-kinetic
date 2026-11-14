@@ -860,6 +860,9 @@ html.light .auto-case{background:linear-gradient(165deg,rgba(255,255,255,.92),rg
 .auto-steps li b{color:var(--ink);font-weight:600}
 .auto-steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--ink);background:rgba(132,244,234,.14);border:1px solid rgba(132,244,234,.5)}
 .auto-case .note{margin:22px 0 0;color:var(--mute);font-size:15px}
+.auto-case .case-link{margin:16px 0 0;font-size:16px}
+.auto-case .case-link a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(132,244,234,.6);padding-bottom:2px}
+.auto-case .case-link a:hover{border-bottom-color:currentColor}
 .auto-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px}
 @media (max-width:1000px){.auto-steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.auto-steps{grid-template-columns:1fr}.auto-case{padding:24px 20px 26px}.auto-sec .svc .c{min-height:0}}
@@ -1565,7 +1568,7 @@ html.hc .vs th,html.hc .vs td{border-top:1px solid var(--line)!important}
     </div>
     <div class="auto-case rv">
       <p class="eyebrow">пример из нашей работы</p>
-      <h3>Запись к визажисту — без звонков и переписки</h3>
+      <h3>Визажист Ольга&nbsp;Шевелева: запись без звонков и&nbsp;переписки</h3>
       <ol class="auto-steps">
         <li><b>Бот</b> открывается из канала или с сайта, клиент выбирает услугу.</li>
         <li><b>Расписание</b> показывает свободные дни и время — клиент выбирает удобное.</li>
@@ -1575,6 +1578,7 @@ html.hc .vs th,html.hc .vs td{border-top:1px solid var(--line)!important}
         <li><b>Календарь</b> мастера на iPhone сам пополняется записями, а в канале по расписанию выходят новые работы.</li>
       </ol>
       <p class="note">Мастер больше не ведёт запись в блокноте и не отвечает на одни и те же вопросы — этим занимается бот.</p>
+      <p class="case-link"><a href="https://olga-sshell.ru/" target="_blank" rel="noopener">Сайт Ольги&nbsp;Шевелевой <span class="arr">→</span></a></p>
     </div>
     <div class="auto-cta"><a class="btn btn-gold magnetic" href="#writeUs">Обсудить бота или оплату <span class="arr">→</span></a></div>
   </div>

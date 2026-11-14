@@ -154,6 +154,8 @@ html.rm #intro{display:none}
 /* ---------- sections ---------- */
 .sec{padding:clamp(52px,6.5vw,92px) 0;position:relative}
 .sec.quiet{padding:clamp(62px,8vw,116px) 0}
+.sec-head>*{min-width:0}
+.svc p,.auto-case p,.auto-steps li,.chan li{overflow-wrap:break-word}
 .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
 .sec-head .lead{margin:0}
 @media (max-width:900px){.sec-head{grid-template-columns:1fr}}
@@ -691,7 +693,12 @@ html.ld-pre .hdr .bname.in{opacity:1;transition:opacity .7s ease}
 .plan .old i::after{content:"";position:absolute;left:0;right:0;top:52%;height:2px;background:var(--gold2)}
 .plan:hover .old{opacity:.4;transform:translateX(-5px) scale(.92)}
 .plan .pr{white-space:nowrap;margin-top:4px;color:var(--tif);display:inline-block;transition:transform .45s var(--ease),text-shadow .45s}
-.plan:hover .pr{transform:translateZ(48px) scale(1.1);text-shadow:0 0 22px rgba(132,244,234,.9)}
+.plan:hover .pr{transform:scale(1.1);text-shadow:0 0 22px rgba(132,244,234,.9)}
+/* цена растёт от своего левого края и не выходит за линию текста; на телефоне касание не увеличивает её */
+.plan .pr{align-self:flex-start;transform-origin:0 100%}
+.plan li{overflow-wrap:break-word}
+@container plans (max-width:240px){.plan{padding-left:20px;padding-right:20px}}
+@media (hover:none){.plan:hover .pr{transform:none}}
 .plan .pr small{white-space:nowrap}
 .plan .mo{white-space:normal}
 .plan .mo b{color:var(--ink);font-weight:600;white-space:nowrap}
@@ -778,6 +785,9 @@ html.light .plan.plan-host{border-color:rgba(138,106,18,.45)}
  .cmp2 .hd .t{font-size:9px;letter-spacing:.01em;line-height:1.15}
  .cmp2 .hd .t .full{display:none}.cmp2 .hd .t .shrt{display:inline}
  .cmp2 .hd .cr{font-size:10px;letter-spacing:.02em}}
+/* очень узко (крупный шрифт A+ на маленьком телефоне): строка текста сверху, две отметки под ней — ничего не выходит за рамку */
+.cmp2{container-type:inline-size}
+@container (max-width:260px){.cmp2 .hd,.cmp2 .rw{grid-template-columns:1fr 1fr;row-gap:8px}.cmp2 .hd .cr,.cmp2 .rw .cr{grid-column:1/-1}.cmp2 .cr{overflow-wrap:break-word}}
 @media (hover:none){
  .svc .c.hot{transform:translateY(-8px);border-color:rgba(132,244,234,.5);background:linear-gradient(165deg,rgba(34,99,92,.6),rgba(14,51,47,.4));box-shadow:0 26px 60px -22px rgba(132,244,234,.75)}
  .svc .c.hot::after{transform:none}
@@ -833,9 +843,9 @@ html.rm .cmp2 .mk path{stroke-dashoffset:0}
 .chan li b{color:var(--ink);font-weight:600}
 .chan li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:4px;background:rgba(132,244,234,.2);border:1px solid rgba(132,244,234,.5)}
 .carou{height:380px;display:flex;align-items:center;justify-content:center;perspective:1100px;position:relative}
-.phone{position:absolute;width:178px;height:342px;border-radius:30px;padding:9px;background:linear-gradient(160deg,#2b6b64,#0d302c);border:1px solid rgba(132,244,234,.25);
+.phone{position:absolute;width:178px;height:auto;min-height:342px;display:flex;flex-direction:column;border-radius:30px;padding:9px;background:linear-gradient(160deg,#2b6b64,#0d302c);border:1px solid rgba(132,244,234,.25);
   box-shadow:0 22px 52px -18px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5) inset;transition:transform .7s var(--ease),opacity .7s,box-shadow .7s}
-.phone .scr{width:100%;height:100%;border-radius:23px;background:linear-gradient(175deg,#0b2724,#071a18);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.phone .scr{width:100%;flex:1 1 auto;border-radius:23px;background:linear-gradient(175deg,#0b2724,#071a18);overflow:hidden;position:relative;display:flex;flex-direction:column}
 .phone .notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:52px;height:5px;border-radius:99px;background:rgba(0,0,0,.65);z-index:3}
 .phone .top{padding:18px 12px 10px;text-align:center;border-bottom:1px solid rgba(132,244,234,.12)}
 .phone .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-variation-settings:"wght" 700;font-size:14px;color:#071a18;margin:0 auto 7px;overflow:hidden}
@@ -866,7 +876,7 @@ html.light .auto-case{background:linear-gradient(165deg,rgba(255,255,255,.92),rg
 .auto-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px}
 @media (max-width:1000px){.auto-steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.auto-steps{grid-template-columns:1fr}.auto-case{padding:24px 20px 26px}.auto-sec .svc .c{min-height:0}}
-@media (max-width:420px){.phone{width:162px;height:318px}}
+@media (max-width:420px){.phone{width:162px;min-height:318px}}
 
 /* ================= СВЕТЛАЯ ТЕМА ================= */
 html.light{
@@ -2519,16 +2529,26 @@ if(host&&dots){
       o.r.map(function(t){return '<div class="li"><i></i><span>'+t+'</span></div>';}).join('')+'</div>';
     host.appendChild(ph);return ph;});
   CH.forEach(function(_,i){var d=document.createElement('i');d.onclick=function(){cur=i;draw();};dots.appendChild(d);});
-  var cur=0;
+  var cur=0, off=142;
+  function fit(){
+    var mh=0;
+    els.forEach(function(ph){ph.style.height='';mh=Math.max(mh,ph.offsetHeight);});
+    els.forEach(function(ph){ph.style.height=mh+'px';});
+    host.style.height=Math.max(380,mh+38)+'px';
+    var pw=els[0].offsetWidth||178;
+    off=Math.max(0,Math.min(142,Math.floor((host.clientWidth-pw*.78)/2-12)));
+  }
   function draw(){
     els.forEach(function(ph,i){
       var k=(i-cur+CH.length)%CH.length;
-      ph.style.transform= k===0?'translateX(0) scale(1)':(k===1?'translateX(142px) scale(.78) rotateY(-26deg)':'translateX(-142px) scale(.78) rotateY(26deg)');
+      ph.style.transform= k===0?'translateX(0) scale(1)':(k===1?'translateX('+off+'px) scale(.78) rotateY(-26deg)':'translateX(-'+off+'px) scale(.78) rotateY(26deg)');
       ph.style.opacity=k===0?1:.45;ph.style.zIndex=k===0?3:1;ph.classList.toggle('on',k===0);
     });
     [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur);});
   }
-  draw();
+  fit();draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();draw();});
+  var crt;addEventListener('resize',function(){clearTimeout(crt);crt=setTimeout(function(){fit();draw();},150);});
   if(!RM) setInterval(function(){cur=(cur+1)%CH.length;draw();},3000);
 }
 })();
@@ -2946,6 +2966,30 @@ else {
   mo.observe(intro,{attributes:true,attributeFilter:['style']});
   setTimeout(go,7000);
 }
+})();
+</script>
+<script>
+/* заголовки не выходят за рамку: длинное слово при узком экране или крупном шрифте телефона — шрифт заголовка чуть меньше */
+(function(){
+  function fit(h,isH2){
+    h.style.fontSize='';
+    var fv=h.style.fontVariationSettings; if(!isH2) h.style.fontVariationSettings='"wght" 800';
+    for(var i=0;i<6;i++){
+      var avail=h.clientWidth; if(!avail) break;
+      var need=h.scrollWidth;
+      if(isH2) h.querySelectorAll('.ln>span').forEach(function(sp){need=Math.max(need,sp.scrollWidth);});
+      if(need<=avail+1) break;
+      h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*avail/need*.97)+'px';
+    }
+    h.style.fontVariationSettings=fv;
+  }
+  function fitAll(){
+    document.querySelectorAll('.h2').forEach(function(h){fit(h,true);});
+    document.querySelectorAll('.svc h3,.auto-case h3').forEach(function(h){fit(h,false);});
+  }
+  fitAll();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fitAll,150);});
 })();
 </script>
 </body>

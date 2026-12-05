@@ -391,6 +391,12 @@ var BOT='https://t.me/vseti_agency_bot?start=write';
 var wa=null,inTG=false;
 try{wa=window.Telegram&&window.Telegram.WebApp||null;}catch(e){}
 try{inTG=!!wa&&!!(wa.initData||wa.platform!=='unknown');}catch(e){}
+/* MAX: клиент MAX открывает приложение с #WebAppData=… в адресе; тогда подгружаем MAX Bridge (window.WebApp) */
+var mx=null;
+function mxInit(){try{var m=window.WebApp;if(m&&(m.initData||m.platform)){mx=m;try{mx.ready();}catch(e){}}}catch(e){}}
+if(!inTG&&/WebAppData=/.test(location.hash||'')){
+  try{var ms=document.createElement('script');ms.src='https://st.max.ru/js/max-web-app.js';ms.onload=mxInit;document.head.appendChild(ms);}catch(e){}
+}
 function ver(v){try{return typeof wa.isVersionAtLeast==='function'&&wa.isVersionAtLeast(v);}catch(e){return false;}}
 if(wa){
   try{wa.ready();}catch(e){}
@@ -409,11 +415,21 @@ document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('a');if(!a)return;
   if(a.hasAttribute('data-write')){
     ev.preventDefault();
+    if(mx&&typeof mx.close==='function'){try{mx.close();return;}catch(e){}}
     if(inTG&&wa&&typeof wa.close==='function'){try{wa.close();return;}catch(e){}}
     window.open(BOT,'_blank','noopener');return;
   }
   var href=a.getAttribute('href')||'';
   if(href.charAt(0)==='#'){ev.preventDefault();go(href);return;}
+  if(a.hasAttribute('data-ext')&&mx){
+    try{
+      ev.preventDefault();
+      if(/^https?:\/\/max\.ru\//.test(href)&&typeof mx.openMaxLink==='function')mx.openMaxLink(href);
+      else if(typeof mx.openLink==='function')mx.openLink(href);
+      else window.open(href,'_blank','noopener');
+    }catch(e){window.open(href,'_blank','noopener');}
+    return;
+  }
   if(a.hasAttribute('data-ext')&&inTG&&wa){
     try{
       ev.preventDefault();

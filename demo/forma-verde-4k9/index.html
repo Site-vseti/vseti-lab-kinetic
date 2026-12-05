@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f3f2e">
+<title>Forma Verde — каталог растений (демо)</title>
+<style>
+@font-face{font-family:Corm;src:url(f/CormorantGaramond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Golos;src:url(f/GolosText.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2b22;--mut:#6d7a70;--g:#2f5d43;--gd:#1f3f2e;--leaf:#8fbf85;--sage:#e4ece0;--line:#e6e1d6;--gold:#b8955a;--err:#b4442f;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.45 Golos,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overscroll-behavior:none}
+body{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:Corm,Georgia,serif}
+.nb{white-space:nowrap}
+.view{display:none;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.view.on{display:block;animation:vin .22s ease}
+#v-cart{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+@keyframes vin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* шапка */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#3d7656 0%,var(--gd) 55%,#16301f 100%);color:#fff;padding:14px 18px 20px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-20px;width:190px;height:190px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 95C50 60 20 45 10 15c35 0 60 25 40 80zm0 0c0-35 25-55 40-75-30 5-50 30-40 75z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.demo{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;color:#dfeee0}
+.logo{display:flex;align-items:center;gap:10px;margin-top:12px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font:600 34px/1 Corm,Georgia,serif;letter-spacing:.01em}
+.sub{color:#cfe3cf;font-size:13.5px;margin-top:6px}
+.search{margin-top:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);border-radius:14px;padding:0 12px;height:44px;color:var(--ink)}
+.search svg{width:18px;height:18px;opacity:.5;flex:none}
+.search input{flex:1;border:0;outline:0;background:none;height:100%;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:#3b4a40}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.note{margin:10px 18px 2px;display:flex;gap:10px;align-items:center;background:var(--sage);border-radius:14px;padding:10px 12px;font-size:13px;color:#2d4636}
+.note svg{width:22px;height:22px;flex:none;color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px 8px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(30,50,35,.06),0 6px 18px rgba(30,50,35,.06);position:relative;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:3/4;background:#dfe7da;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:active .ph img{transform:scale(1.03)}
+.badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.badge.sold{color:#fff;background:rgba(29,43,34,.78)}
+.fav{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.fav svg{width:18px;height:18px;color:#8a958d}
+.fav.on svg{color:#d2554a;fill:#d2554a}
+.cnt{position:absolute;right:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.38);padding:2px 7px;border-radius:99px}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.kind{font-size:12px;color:var(--mut)}
+.nm{font:600 19px/1.08 Corm,Georgia,serif;margin-top:2px;min-height:41px}
+.pots{font-size:12px;color:var(--mut);margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.pr{font-weight:700;font-size:16px}
+.pr small{font-weight:500;color:var(--mut);font-size:12px}
+.add{width:36px;height:36px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}
+.add svg{width:18px;height:18px}
+.card.sold .ph img{filter:grayscale(.55) brightness(.95)}
+.empty{padding:50px 30px;text-align:center;color:var(--mut)}
+.empty svg{width:64px;height:64px;color:var(--leaf);margin:0 auto 12px}
+.empty b{display:block;color:var(--ink);font:600 24px Corm,Georgia,serif;margin-bottom:6px}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:18px 18px 8px}
+.foot a{color:var(--g);font-weight:600;text-decoration:none}
+/* нижняя панель */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#89938b;padding:4px 0;position:relative}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--g);font-weight:600}
+.bdg{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#d2554a;color:#fff;font-size:11px;font-weight:700;display:none;place-items:center;padding:0 5px}
+.bdg.on{display:grid}
+/* карточка товара */
+.gal{position:relative;background:#dfe7da}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}
+.gtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:12px}
+.circ{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.circ svg{width:20px;height:20px}
+.circ.on svg{color:#d2554a;fill:#d2554a}
+.gcnt{position:absolute;right:12px;bottom:14px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.gcnt svg{width:13px;height:13px}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.dots i{width:6px;height:6px;border-radius:3px;background:#c9d2c5;transition:.25s}
+.dots i.on{width:18px;background:var(--g)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 0;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs img{width:56px;height:70px;object-fit:cover;border-radius:10px;flex:none;opacity:.55;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--g)}
+.pbody{padding:14px 18px 10px}
+.pkind{color:var(--mut);font-size:13.5px;display:flex;align-items:center;gap:8px}
+.pkind .tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);background:#f5ecdc;padding:2px 8px;border-radius:99px}
+.pname{font:600 32px/1.02 Corm,Georgia,serif;margin-top:4px}
+.stock{margin-top:8px;font-size:13px;color:var(--g);display:flex;align-items:center;gap:6px}
+.stock:before{content:"";width:8px;height:8px;border-radius:50%;background:#4caf6a}
+.stock.no{color:var(--err)}.stock.no:before{background:var(--err)}
+.h3{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.vars{display:flex;gap:10px}
+.var{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left}
+.var b{display:block;font-size:15px}
+.var span{font-size:13px;color:var(--mut)}
+.var.on{border-color:var(--g);background:#eef4ea;box-shadow:inset 0 0 0 1px var(--g)}
+.desc{font-size:15px;color:#2f3d34}
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.care div{background:var(--card);border-radius:14px;padding:10px;font-size:12px;color:var(--mut)}
+.care svg{width:22px;height:22px;color:var(--g);margin-bottom:4px}
+.care b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.info{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#3a4a3f;display:flex;gap:10px}
+.info svg{width:22px;height:22px;flex:none;color:var(--g)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;z-index:25}
+.bar .sum{flex:none}
+.bar .sum small{display:block;font-size:12px;color:var(--mut)}
+.bar .sum b{font-size:20px}
+.btn{flex:1;height:50px;border-radius:15px;background:var(--g);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--sage);color:var(--gd)}
+.btn[disabled]{opacity:.5}
+.step{display:flex;align-items:center;background:var(--sage);border-radius:12px;height:38px}
+.step button{width:36px;height:38px;display:grid;place-items:center;color:var(--gd)}
+.step button svg{width:16px;height:16px}
+.step span{min-width:22px;text-align:center;font-weight:700}
+/* страницы с заголовком */
+.top{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.95);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;padding:12px 14px}
+.top h1{font:600 28px/1.1 Corm,Georgia,serif;flex:1}
+.top .circ{box-shadow:none;background:var(--card)}
+.list{padding:4px 18px}
+.li{display:flex;gap:12px;background:var(--card);border-radius:var(--r);padding:10px;margin-bottom:10px;align-items:center}
+.li img{width:72px;height:90px;border-radius:12px;object-fit:cover;flex:none}
+.li .m{flex:1;min-width:0}
+.li .m b{font:600 19px/1.08 Corm,Georgia,serif;display:block}
+.li .m small{color:var(--mut);font-size:12.5px}
+.li .m .row{padding-top:8px}
+.del{color:#a3aba5;font-size:12.5px;text-decoration:underline}
+.box{background:var(--card);border-radius:var(--r);padding:14px;margin:0 18px 12px}
+.box h2{font:600 22px Corm,Georgia,serif;margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#3a4a3f}
+.ln.t{font-weight:700;font-size:17px;color:var(--ink);border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px 2px}
+.fld input,.fld textarea{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fbfaf7;outline:0;font-size:15px}
+.fld textarea{height:66px;padding:10px 12px;resize:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--g);background:#fff}
+.fld.bad input{border-color:var(--err)}
+.fld .er{display:none;color:var(--err);font-size:12px;margin:3px 0 0 2px}
+.fld.bad .er{display:block}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;width:100%;text-align:left;background:#fbfaf7}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #b9c2bb;flex:none;position:relative}
+.opt.on{border-color:var(--g);background:#eef4ea}
+.opt.on .rd{border-color:var(--g)}
+.opt.on .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--g)}
+.opt .m{flex:1}
+.opt .m b{display:block;font-size:14.5px;font-weight:600}
+.opt .m small{color:var(--mut);font-size:12.5px}
+.opt .p{font-weight:600;font-size:14px}
+.opt.chk .rd{border-radius:6px}
+.opt.chk.on .rd:after{inset:2px;border-radius:3px;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.paylogo{display:flex;gap:4px;margin-top:4px}
+.paylogo i{font-style:normal;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;background:#eef0ec;color:#4a564d}
+.small{font-size:12px;color:var(--mut);text-align:center;margin:6px 18px 0}
+/* оплата */
+.paycard{background:var(--card);border-radius:22px;margin:4px 18px 12px;padding:18px;text-align:center}
+.paycard .amt{font-size:30px;font-weight:800;margin:4px 0 2px}
+.sbp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.sbp i{width:26px;height:26px;border-radius:7px;background:conic-gradient(#5b57a2 0 25%,#d90751 0 50%,#fab617 0 75%,#0f9147 0);display:block}
+.qr{width:200px;height:200px;margin:14px auto 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.banks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.bank{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#3a4a3f}
+.bank i{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.cardf{background:linear-gradient(135deg,#2f5d43,#1b3526);color:#fff;border-radius:18px;padding:16px;text-align:left;margin:6px 0 14px;box-shadow:0 10px 24px rgba(31,63,46,.25)}
+.cardf .chip2{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#e6cf94,#b8955a);margin-bottom:18px}
+.cardf .num{font-size:19px;letter-spacing:.12em;font-weight:600;min-height:26px}
+.cardf .rw{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;opacity:.85}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--sage);border-top-color:var(--g);animation:sp 0.8s linear infinite;margin:30px auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:26px auto 10px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.okc svg{width:44px;height:44px;color:#fff}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.tl{text-align:left;margin-top:8px}
+.tl div{display:flex;gap:12px;padding:6px 0;position:relative;font-size:14px;color:var(--mut)}
+.tl div i{width:14px;height:14px;border-radius:50%;border:2px solid #c3ccc4;flex:none;margin-top:3px;background:#fff;z-index:1}
+.tl div:not(:last-child):before{content:"";position:absolute;left:6px;top:20px;bottom:-8px;width:2px;background:#dfe5de}
+.tl div.on{color:var(--ink);font-weight:600}
+.tl div.on i{border-color:var(--g);background:var(--g)}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef4ea;color:var(--g)}
+/* просмотр фото */
+.vw{position:fixed;inset:0;background:#0b120d;z-index:50;display:none;touch-action:none;overflow:hidden}
+.vw.on{display:block}
+.vw .tr{position:absolute;inset:0;display:flex;will-change:transform}
+.vw .sl{flex:none;width:100vw;height:100%;display:grid;place-items:center;overflow:hidden}
+.vw .sl img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none}
+.vw .vt{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;color:#fff;z-index:2;background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.vw .vt .circ{background:rgba(255,255,255,.15);box-shadow:none;color:#fff}
+.vw .hint{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:12.5px;transition:opacity .4s}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:rgba(29,43,34,.94);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;z-index:60;max-width:88%;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 4 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.3 21.2 10.7 19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8zm4 0V6.5a3 3 0 0 1 6 0V8"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke-linejoin="round"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L20 20"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></symbol>
+ <symbol id="i-mist" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M5 17h6"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7M6.5 18.5a1.8 1.8 0 1 0 0-.1M17 18.5a1.8 1.8 0 1 0 0-.1"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
+</svg>
+
+<!-- каталог -->
+<section class="view on" id="v-cat">
+ <div class="hero">
+  <span class="demo">Демо-превью · оплата не списывается</span>
+  <div class="logo">
+   <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="rgba(255,255,255,.12)"/><path d="M20 31c0-9-6-13-9-19 9 0 14 7 9 19zm0 0c0-8 5-13 9-17-7 1-11 7-9 17z" fill="#a9d6a0"/></svg>
+   <b>Forma Verde</b>
+  </div>
+  <div class="sub">Редкие растения из Китая и домашние · бережная доставка по всей России</div>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Найти растение" autocomplete="off"></label>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="note"><svg><use href="#i-snow"/></svg><span>Отправляем малышей до −5 °C — ориентируйтесь на погоду в своём регионе</span></div>
+ <div class="grid" id="grid"></div>
+ <div class="foot">Демо мини-приложения от веб-агентства «Всети» · <a href="https://vseti-site.ru/" data-ext>vseti-site.ru</a></div>
+</section>
+
+<!-- товар -->
+<section class="view" id="v-prod"></section>
+
+<!-- избранное -->
+<section class="view" id="v-fav">
+ <div class="top"><h1>Избранное</h1></div>
+ <div class="grid" id="fgrid"></div>
+</section>
+
+<!-- корзина -->
+<section class="view" id="v-cart">
+ <div class="top"><h1>Корзина</h1></div>
+ <div id="cbody"></div>
+</section>
+
+<!-- оформление -->
+<section class="view" id="v-chk">
+ <div class="top"><button class="circ" data-back><svg><use href="#i-back"/></svg></button><h1>Оформление</h1></div>
+ <div class="box">
+  <h2>Получатель</h2>
+  <div class="fld" id="f-name"><label>Имя и фамилия</label><input id="i-name" autocomplete="name" placeholder="Анна Иванова"><div class="er">Как к вам обращаться?</div></div>
+  <div class="fld" id="f-tel"><label>Телефон</label><input id="i-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"><div class="er">Нужен номер для СДЭК или Почты</div></div>
+ </div>
+ <div class="box">
+  <h2>Доставка</h2>
+  <div id="dlv"></div>
+  <div class="fld" id="f-adr" style="margin-top:6px"><label>Город и пункт выдачи или адрес</label><input id="i-adr" autocomplete="street-address" placeholder="Москва, ПВЗ на Тверской, 12"><div class="er">Куда отправить растение?</div></div>
+  <button class="opt chk on" id="warm"><span class="rd"></span><span class="m"><b>Утеплить посылку</b><small>Термопакет и грелка — для холодных дней</small></span><span class="p nb">+150&nbsp;₽</span></button>
+  <div class="fld" style="margin:6px 0 0"><label>Комментарий к заказу</label><textarea id="i-com" placeholder="Например: позвоните перед отправкой"></textarea></div>
+ </div>
+ <div class="box">
+  <h2>Оплата</h2>
+  <div id="pm"></div>
+ </div>
+ <div class="box" id="chksum"></div>
+ <div class="small">Нажимая «Оплатить», вы соглашаетесь с условиями магазина. Это демо — деньги не списываются.</div>
+</section>
+
+<!-- оплата -->
+<section class="view" id="v-pay"></section>
+
+<!-- заказы -->
+<section class="view" id="v-ord">
+ <div class="top"><h1>Мои заказы</h1></div>
+ <div id="obody"></div>
+</section>
+
+<nav class="tabs" id="tabs">
+ <button data-tab="cat" class="on"><svg><use href="#i-grid"/></svg>Каталог</button>
+ <button data-tab="fav"><svg><use href="#i-heart"/></svg>Избранное</button>
+ <button data-tab="cart"><svg><use href="#i-bag"/></svg>Корзина<span class="bdg" id="cbdg"></span></button>
+ <button data-tab="ord"><svg><use href="#i-box"/></svg>Заказы</button>
+</nav>
+<div class="bar" id="bar" style="display:none"></div>
+
+<div class="vw" id="vw">
+ <div class="vt"><span id="vwc">1 / 1</span><button class="circ" id="vwx"><svg><use href="#i-x"/></svg></button></div>
+ <div class="tr" id="vwt"></div>
+ <div class="hint" id="vwh">Разведите пальцы или нажмите дважды, чтобы приблизить</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ===== Telegram: без скрипта telegram.org, события напрямую (как в мини-приложении «Всети») ===== */
+var H=location.hash||'';
+var inTG=/tgWebApp(Data|Platform|Version)=/.test(H)||!!window.TelegramWebviewProxy;
+function tgPost(t,d){d=d||{};try{
+ if(window.TelegramWebviewProxy&&window.TelegramWebviewProxy.postEvent){window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true;}
+ if(window.external&&'notify' in window.external){window.external.notify(JSON.stringify({eventType:t,eventData:d}));return true;}
+ if(window.parent&&window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'*');return true;}
+}catch(e){}return false;}
+var tgHandlers={};
+function tgEvent(t,d){(tgHandlers[t]||[]).forEach(function(f){try{f(d)}catch(e){}});}
+window.Telegram=window.Telegram||{};window.Telegram.WebView={receiveEvent:tgEvent};
+window.addEventListener('message',function(e){try{var m=typeof e.data==='string'?JSON.parse(e.data):e.data;if(m&&m.eventType)tgEvent(m.eventType,m.eventData);}catch(x){}});
+function hap(kind){if(!inTG)return;if(kind==='ok')tgPost('web_app_trigger_haptic_feedback',{type:'notification',notification_type:'success'});else tgPost('web_app_trigger_haptic_feedback',{type:'impact',impact_style:'light'});}
+var tgUser=null;
+(function(){try{var m=H.match(/tgWebAppData=([^&]+)/);if(!m)return;var p=new URLSearchParams(decodeURIComponent(m[1]));var u=p.get('user');if(u)tgUser=JSON.parse(u);}catch(e){}})();
+if(inTG){tgPost('web_app_ready');tgPost('web_app_expand');tgPost('web_app_set_header_color',{color:'#1f3f2e'});tgPost('web_app_set_background_color',{color:'#f4f1ea'});tgPost('web_app_set_bottom_bar_color',{color:'#ffffff'});tgPost('web_app_setup_swipe_behavior',{allow_vertical_swipe:false});}
+function openExt(u){if(inTG&&tgPost('web_app_open_link',{url:u}))return;window.open(u,'_blank');}
+
+/* ===== Каталог: растения и цены из канала t.me/mariaformaverde_store (посты 178–223) ===== */
+var CARE_ALO=[['i-sun','Свет','яркий рассеянный'],['i-drop','Полив','когда подсохнет верх'],['i-mist','Влажность','от 60 %']];
+var P=[
+ {id:'longiloba',n:7,kind:'Алоказия',name:'Longiloba Albo Variegata',tags:['alo','var','rare'],badge:'Редкая',v:[['Ø 6 см',3500]],img:'202',
+  desc:'Редкая коллекционная алоказия с изящными стреловидными листьями и роскошной белоснежной вариегатностью. На последнем фото — малыши с мамой.'},
+ {id:'nobilis',n:5,kind:'Алоказия',name:'Nobilis Albo/Pink Variegated',tags:['alo','var','rare'],badge:'Редкая',v:[['Ø 4 см',3600],['Ø 6 см',4200]],img:'223',
+  desc:'Вариегатная форма алоказии Nobilis — белые и розовые мазки на листьях, у каждого растения свой рисунок.'},
+ {id:'venom',n:3,kind:'Алоказия',name:'Venom',tags:['alo'],v:[['Ø 4 см',1680],['Ø 6 см',2000]],img:'209',
+  desc:'Коллекционная алоказия. Два размера на выбор: малыш в горшке Ø 4 см или подросшее растение в Ø 6 см.'},
+ {id:'wentii-aurea',n:5,kind:'Алоказия',name:'Wentii Aurea Variegated',tags:['alo','var','easy'],v:[['Ø 4 см',1300],['Ø 6 см',1500]],img:'212',
+  desc:'Вариегатная форма алоказии Wentii с золотистыми мазками на листьях. Wentii — одна из самых неприхотливых алоказий, подойдёт и новичку.'},
+ {id:'musa',n:5,kind:'Вариегатный банан',name:'Musa Pink Variegated',tags:['var'],v:[['Ø 6 см',1800]],img:'217',
+  desc:'Банан с пёстрыми листьями: быстро растёт и становится главным растением в комнате.',care:[['i-sun','Свет','много света'],['i-drop','Полив','обильный летом'],['i-mist','Влажность','высокая']]},
+ {id:'wentii',n:3,kind:'Алоказия',name:'Wentii',tags:['alo','easy'],v:[['Ø 6 см',700]],img:'178',sold:true,
+  desc:'Идеальна для новичков. Неприхотлива. По мере роста превращается в пышный куст и добавляет интерьеру тропического настроения. Выращена из клубня.'}
+];
+var CH=[['all','Все'],['alo','Алоказии'],['var','Вариегатные'],['rare','Редкие'],['easy','Для новичков'],['stock','В наличии']];
+var DLV=[['cdek','СДЭК до пункта выдачи','2–5 дней по России',390],['post','Почта России','5–10 дней, в любой город',450],['self','Самовывоз','Санкт-Петербург, по договорённости',0]];
+var PM=[['sbp','СБП','Без комиссии, через приложение банка'],['card','Банковская карта','Мир, Visa, Mastercard']];
+var BANKS=[['Сбер','#21a038','С'],['Т-Банк','#ffdd2d','Т'],['ВТБ','#0a2973','В'],['Альфа','#ef3124','А']];
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function rub(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';}
+function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];}
+function ph(p,k,t){return 'img/'+p.img+'_'+k+(t?'_t':'')+'.jpg';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ld(k,d){try{return JSON.parse(localStorage.getItem('fv_'+k))||d;}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem('fv_'+k,JSON.stringify(v));}catch(e){}}
+var S={cart:ld('cart',[]),fav:ld('fav',[]),orders:ld('orders',[]),chip:'all',q:'',dlv:'cdek',pm:'sbp',warm:true};
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2200);}
+
+/* ===== навигация ===== */
+var stack=['cat'],catY=0;
+function show(v,push){
+ var c0=stack[stack.length-1];if(c0==='cat')catY=window.scrollY;
+ if(push)stack.push(v);else stack=[v];
+ render(v);
+ $$('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v);});
+ var tab=['cat','fav','cart','ord'].indexOf(v)>=0;
+ $('#tabs').style.display=tab?'flex':'none';
+ $$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===v);});
+ if(v!=='prod'&&v!=='chk'&&v!=='cart')$('#bar').style.display='none';
+ window.scrollTo(0,v==='cat'?catY:0);
+ if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});
+ if(push)try{history.pushState({v:v},'');}catch(e){}
+}
+function back(){
+ if($('#vw').classList.contains('on')){closeV();return;}
+ if(stack.length>1){stack.pop();var v=stack[stack.length-1];var s=stack.slice();show(v,false);stack=s;if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});}
+}
+(tgHandlers.back_button_pressed=tgHandlers.back_button_pressed||[]).push(back);
+var skipPop=false;
+window.addEventListener('popstate',function(){if(skipPop){skipPop=false;return;}if(stack.length>1||$('#vw').classList.contains('on'))back();});
+
+function render(v){
+ if(v==='cat')renderCat();else if(v==='fav')renderFav();else if(v==='cart')renderCart();else if(v==='ord')renderOrd();else if(v==='chk')renderChk();else if(v==='prod'&&cur)prodBar();
+ badge();
+}
+function cardHTML(p){
+ var min=p.v[0][1],fav=S.fav.indexOf(p.id)>=0;
+ return '<div class="card'+(p.sold?' sold':'')+'" data-open="'+p.id+'"><div class="ph"><img loading="lazy" src="'+ph(p,0,1)+'" alt="'+esc(p.kind+' '+p.name)+'">'+
+  (p.sold?'<span class="badge sold">Продано</span>':p.badge?'<span class="badge">'+p.badge+'</span>':'')+
+  '<button class="fav'+(fav?' on':'')+'" data-fav="'+p.id+'" aria-label="В избранное"><svg><use href="#i-heart"/></svg></button><span class="cnt">'+p.n+' фото</span></div>'+
+  '<div class="bd"><div class="kind">'+p.kind+'</div><div class="nm">'+esc(p.name)+'</div><div class="pots">Горшок '+p.v.map(function(x){return x[0].replace(/ /g,'\u00a0');}).join(' · ')+'</div>'+
+  '<div class="row"><div class="pr">'+(p.v.length>1?'<small>от </small>':'')+rub(min)+'</div>'+
+  (p.sold?'':'<button class="add" data-add="'+p.id+'" aria-label="В корзину"><svg><use href="#i-plus"/></svg></button>')+'</div></div></div>';
+}
+function renderCat(){
+ $('#chips').innerHTML=CH.map(function(c){return '<button class="chip'+(S.chip===c[0]?' on':'')+'" data-chip="'+c[0]+'">'+c[1]+'</button>';}).join('');
+ var q=S.q.trim().toLowerCase();
+ var list=P.filter(function(p){
+  if(S.chip==='stock'&&p.sold)return false;
+  if(S.chip!=='all'&&S.chip!=='stock'&&p.tags.indexOf(S.chip)<0)return false;
+  return !q||(p.kind+' '+p.name).toLowerCase().indexOf(q)>=0;});
+ $('#grid').innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty" style="grid-column:1/-1"><svg><use href="#i-leaf"/></svg><b>Ничего не нашли</b>Попробуйте другое название</div>';
+}
+function renderFav(){
+ var l=P.filter(function(p){return S.fav.indexOf(p.id)>=0;});
+ $('#fgrid').innerHTML=l.length?l.map(cardHTML).join(''):'<div class="empty" style="grid-column:1/-1"><svg><use href="#i-heart"/></svg><b>Пока пусто</b>Нажмите на сердечко у растения, чтобы не потерять его</div>';
+}
+
+/* ===== карточка товара ===== */
+var cur=null,curV=0;
+function openP(id){
+ cur=byId(id);curV=cur.v.length>1?1:0;
+ var p=cur,fav=S.fav.indexOf(p.id)>=0,imgs='',th='',dots='';
+ for(var k=0;k<p.n;k++){imgs+='<img src="'+ph(p,k)+'" data-zoom="'+k+'" alt="" '+(k?'loading="lazy"':'')+'>';th+='<img src="'+ph(p,k,1)+'" data-th="'+k+'" class="'+(k?'':'on')+'" alt="">';dots+='<i class="'+(k?'':'on')+'"></i>';}
+ var care=(p.care||CARE_ALO).map(function(c){return '<div><svg><use href="#'+c[0]+'"/></svg><b>'+c[1]+'</b>'+c[2]+'</div>';}).join('');
+ $('#v-prod').innerHTML='<div class="gal"><div class="strip" id="strip">'+imgs+'</div><div class="gtop"><button class="circ" data-back aria-label="Назад"><svg><use href="#i-back"/></svg></button>'+
+  '<button class="circ'+(fav?' on':'')+'" data-fav="'+p.id+'" id="pfav"><svg><use href="#i-heart"/></svg></button></div><div class="gcnt" id="gcnt"><svg><use href="#i-zoom"/></svg><span>1 / '+p.n+'</span></div></div>'+
+  '<div class="dots" id="dots">'+dots+'</div><div class="thumbs" id="thumbs">'+th+'</div>'+
+  '<div class="pbody"><div class="pkind">'+p.kind+(p.badge&&!p.sold?'<span class="tag">'+p.badge+'</span>':'')+'</div><h1 class="pname">'+esc(p.name)+'</h1>'+
+  '<div class="stock'+(p.sold?' no':'')+'">'+(p.sold?'Продано — можно встать в лист ожидания':'В наличии')+'</div>'+
+  '<div class="h3">Размер горшка</div><div class="vars" id="vars"></div>'+
+  '<div class="h3">О растении</div><p class="desc">'+esc(p.desc)+'</p>'+
+  '<div class="h3">Уход</div><div class="care">'+care+'</div>'+
+  '<div class="h3">Доставка</div><div class="info"><svg><use href="#i-truck"/></svg><span>СДЭК и Почта России по всей России, самовывоз в Санкт-Петербурге. В холода утепляем посылку.</span></div></div>';
+ show('prod',true);
+ renderVars();
+ var st=$('#strip');
+ st.addEventListener('scroll',function(){var k=Math.round(st.scrollLeft/st.clientWidth);setG(k);},{passive:true});
+}
+function setG(k){
+ $$('#dots i').forEach(function(d,i){d.classList.toggle('on',i===k);});
+ $$('#thumbs img').forEach(function(d,i){d.classList.toggle('on',i===k);});
+ var s=$('#gcnt span');if(s)s.textContent=(k+1)+' / '+cur.n;
+}
+function renderVars(){
+ var p=cur;
+ $('#vars').innerHTML=p.v.map(function(x,i){return '<button class="var'+(i===curV?' on':'')+'" data-var="'+i+'"><b>'+x[0].replace(/ /g,'\u00a0')+'</b><span>'+rub(x[1])+'</span></button>';}).join('');
+ prodBar();
+}
+function qtyOf(id,v){for(var i=0;i<S.cart.length;i++)if(S.cart[i].id===id&&S.cart[i].v===v)return S.cart[i].q;return 0;}
+function prodBar(){
+ var p=cur,b=$('#bar');b.style.display='flex';b.style.bottom='0';
+ if(p.sold){b.innerHTML='<button class="btn sec" id="notify">Сообщить, когда появится</button>';return;}
+ var q=qtyOf(p.id,curV),pr=p.v[curV][1];
+ b.innerHTML='<div class="sum"><small>Горшок '+p.v[curV][0].replace(/ /g,'\u00a0')+'</small><b>'+rub(pr)+'</b></div>'+
+  (q?'<div class="step"><button data-dec="'+p.id+'|'+curV+'"><svg><use href="#i-minus"/></svg></button><span>'+q+'</span><button data-inc="'+p.id+'|'+curV+'"><svg><use href="#i-plus"/></svg></button></div><button class="btn" data-tab="cart">В корзину</button>'
+     :'<button class="btn" id="tocart"><svg width="20" height="20"><use href="#i-bag"/></svg>Добавить в корзину</button>');
+}
+
+/* ===== корзина ===== */
+function addCart(id,v){
+ var p=byId(id);if(p.sold)return;
+ for(var i=0;i<S.cart.length;i++)if(S.cart[i].id===id&&S.cart[i].v===v){S.cart[i].q++;sv('cart',S.cart);badge();return;}
+ S.cart.push({id:id,v:v,q:1});sv('cart',S.cart);badge();
+}
+function chg(id,v,d){
+ for(var i=0;i<S.cart.length;i++)if(S.cart[i].id===id&&S.cart[i].v===v){S.cart[i].q+=d;if(S.cart[i].q<=0)S.cart.splice(i,1);break;}
+ sv('cart',S.cart);badge();
+}
+function cartSum(){return S.cart.reduce(function(s,c){return s+byId(c.id).v[c.v][1]*c.q;},0);}
+function cartN(){return S.cart.reduce(function(s,c){return s+c.q;},0);}
+function badge(){var n=cartN(),b=$('#cbdg');b.textContent=n;b.classList.toggle('on',n>0);}
+function renderCart(){
+ var b=$('#bar');
+ if(!S.cart.length){$('#cbody').innerHTML='<div class="empty"><svg><use href="#i-bag"/></svg><b>Корзина пуста</b>Загляните в каталог — там редкие алоказии</div>';b.style.display='none';return;}
+ $('#cbody').innerHTML='<div class="list">'+S.cart.map(function(c){var p=byId(c.id),x=p.v[c.v];
+  return '<div class="li"><img src="'+ph(p,0,1)+'" alt="" data-open="'+p.id+'"><div class="m"><small>'+p.kind+'</small><b>'+esc(p.name)+'</b><small>Горшок '+x[0].replace(/ /g,'\u00a0')+'</small>'+
+  '<div class="row"><div class="step"><button data-dec="'+p.id+'|'+c.v+'"><svg><use href="#i-minus"/></svg></button><span>'+c.q+'</span><button data-inc="'+p.id+'|'+c.v+'"><svg><use href="#i-plus"/></svg></button></div><div class="pr">'+rub(x[1]*c.q)+'</div></div></div></div>';}).join('')+'</div>'+
+  '<div class="box"><div class="ln"><span>Растения, '+cartN()+' шт.</span><span class="nb">'+rub(cartSum())+'</span></div><div class="ln"><span>Доставка</span><span>на следующем шаге</span></div></div>';
+ b.style.display='flex';b.style.bottom='calc(62px + env(safe-area-inset-bottom))';
+ b.innerHTML='<div class="sum"><small>Итого</small><b>'+rub(cartSum())+'</b></div><button class="btn" id="tochk">Оформить заказ</button>';
+}
+
+/* ===== оформление ===== */
+function dlvPrice(){for(var i=0;i<DLV.length;i++)if(DLV[i][0]===S.dlv)return DLV[i][3];return 0;}
+function total(){return cartSum()+dlvPrice()+(S.warm&&S.dlv!=='self'?150:0);}
+function renderChk(){
+ if(tgUser&&!$('#i-name').value)$('#i-name').value=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ');
+ $('#dlv').innerHTML=DLV.map(function(d){return '<button class="opt'+(S.dlv===d[0]?' on':'')+'" data-dlv="'+d[0]+'"><span class="rd"></span><span class="m"><b>'+d[1]+'</b><small>'+d[2]+'</small></span><span class="p nb">'+(d[3]?rub(d[3]):'бесплатно')+'</span></button>';}).join('');
+ $('#pm').innerHTML=PM.map(function(m){return '<button class="opt'+(S.pm===m[0]?' on':'')+'" data-pm="'+m[0]+'"><span class="rd"></span><span class="m"><b>'+(m[0]==='sbp'?'<span class="sbp" style="font-size:14.5px"><i style="width:18px;height:18px;border-radius:5px"></i>СБП</span>':m[1])+'</b><small>'+m[2]+'</small>'+(m[0]==='card'?'<span class="paylogo"><i>МИР</i><i>VISA</i><i>MC</i></span>':'')+'</span></button>';}).join('');
+ $('#f-adr').style.display=S.dlv==='self'?'none':'block';
+ $('#warm').style.display=S.dlv==='self'?'none':'flex';
+ $('#warm').classList.toggle('on',S.warm);
+ $('#chksum').innerHTML='<div class="ln"><span>Растения, '+cartN()+' шт.</span><span class="nb">'+rub(cartSum())+'</span></div><div class="ln"><span>Доставка</span><span class="nb">'+(dlvPrice()?rub(dlvPrice()):'бесплатно')+'</span></div>'+
+  (S.warm&&S.dlv!=='self'?'<div class="ln"><span>Утепление</span><span class="nb">'+rub(150)+'</span></div>':'')+'<div class="ln t"><span>К оплате</span><span class="nb">'+rub(total())+'</span></div>';
+ var b=$('#bar');b.style.display='flex';b.style.bottom='0';
+ b.innerHTML='<button class="btn" id="dopay">Оплатить '+rub(total())+'</button>';
+}
+function fmtTel(v){var d=v.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);var o='+7';
+ if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);return d.length?o:'';}
+function validate(){
+ var ok=true;
+ function f(id,cond){$(id).classList.toggle('bad',!cond);if(!cond)ok=false;}
+ f('#f-name',$('#i-name').value.trim().length>1);
+ f('#f-tel',$('#i-tel').value.replace(/\D/g,'').length===11);
+ if(S.dlv!=='self')f('#f-adr',$('#i-adr').value.trim().length>3);else $('#f-adr').classList.remove('bad');
+ if(!ok){var e=$('.fld.bad');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});}
+ return ok;
+}
+
+/* ===== оплата (заглушки) ===== */
+function qrSVG(){var n=25,s='',seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+ function fin(x,y){return (x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);}
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){if(fin(x,y))continue;if(r()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';}
+ [[0,0],[n-7,0],[0,n-7]].forEach(function(c){s+='<rect x="'+(c[0]+.5)+'" y="'+(c[1]+.5)+'" width="6" height="6" fill="none" stroke="#1d2b22" stroke-width="1"/><rect x="'+(c[0]+2)+'" y="'+(c[1]+2)+'" width="3" height="3"/>';});
+ return '<svg viewBox="0 0 '+n+' '+n+'" fill="#1d2b22" shape-rendering="crispEdges">'+s+'</svg>';}
+function renderPay(){
+ var t=rub(total()),b=$('#bar');
+ var head='<div class="top"><button class="circ" data-back><svg><use href="#i-back"/></svg></button><h1>Оплата</h1></div>';
+ if(S.pm==='sbp'){
+  $('#v-pay').innerHTML=head+'<div class="paycard"><div class="sbp"><i></i>Система быстрых платежей</div><div class="amt">'+t+'</div><div style="color:var(--mut);font-size:13px">Forma Verde · заказ растений</div>'+
+   '<div class="qr">'+qrSVG()+'</div><div style="font-size:12.5px;color:var(--mut)">Отсканируйте камерой телефона или выберите банк</div>'+
+   '<div class="banks">'+BANKS.map(function(k){return '<button class="bank" data-bank="'+k[0]+'"><i style="background:'+k[1]+';color:'+(k[0]==='Т-Банк'?'#333':'#fff')+'">'+k[2]+'</i>'+k[0]+'</button>';}).join('')+'</div></div>'+
+   '<div class="small">Демо: банк не откроется, деньги не спишутся</div>';
+  b.style.display='flex';b.style.bottom='0';b.innerHTML='<button class="btn" id="paid">Я оплатил(а)</button>';
+ }else{
+  $('#v-pay').innerHTML=head+'<div class="paycard" style="text-align:left"><div style="text-align:center"><div style="color:var(--mut);font-size:13px">К оплате</div><div class="amt">'+t+'</div></div>'+
+   '<div class="cardf"><div class="chip2"></div><div class="num" id="cnum">•••• •••• •••• ••••</div><div class="rw"><span id="cexp">ММ/ГГ</span><span>Forma Verde</span></div></div>'+
+   '<div class="fld"><label>Номер карты</label><input id="i-cn" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="cc-number"></div>'+
+   '<div style="display:flex;gap:10px"><div class="fld" style="flex:1"><label>Срок</label><input id="i-ce" inputmode="numeric" placeholder="ММ/ГГ" autocomplete="cc-exp"></div><div class="fld" style="flex:1"><label>CVC</label><input id="i-cv" inputmode="numeric" placeholder="•••" maxlength="3" type="password" autocomplete="cc-csc"></div></div>'+
+   '<div style="font-size:12px;color:var(--mut)">Платёж защищён 3-D Secure. Демо: данные карты никуда не уходят.</div></div>';
+  b.style.display='flex';b.style.bottom='0';b.innerHTML='<button class="btn" id="cardpay">Оплатить '+t+'</button>';
+ }
+}
+function processing(msg){$('#bar').style.display='none';$('#v-pay').innerHTML='<div class="spin"></div><p style="text-align:center;color:var(--mut)">'+msg+'</p>';
+ setTimeout(success,1700);}
+function success(){
+ var no='FV-'+(1040+S.orders.length+1);
+ var o={no:no,sum:total(),items:S.cart.map(function(c){return {id:c.id,v:c.v,q:c.q};}),dlv:S.dlv,pm:S.pm,at:Date.now()};
+ S.orders.unshift(o);sv('orders',S.orders);S.cart=[];sv('cart',S.cart);badge();hap('ok');
+ var d=DLV.filter(function(x){return x[0]===o.dlv;})[0];
+ $('#v-pay').innerHTML='<div class="okc"><svg><use href="#i-check"/></svg></div><div style="text-align:center;padding:0 24px"><h1 class="pname" style="font-size:30px">Заказ оплачен</h1>'+
+  '<p style="color:var(--mut);margin-top:6px">№ '+no+' · '+rub(o.sum)+'</p><p style="margin-top:10px;font-size:14px">Магазин уже видит заказ — переписываться не нужно. Трек-номер появится в «Заказах».</p></div>'+
+  '<div class="box" style="margin-top:16px">'+timeline(1,d)+'</div>';
+ var b=$('#bar');b.style.display='flex';b.style.bottom='0';
+ b.innerHTML='<button class="btn sec" data-tab="cat">В каталог</button><button class="btn" data-tab="ord">Мои заказы</button>';
+ stack=['cat','pay'];if(inTG)tgPost('web_app_setup_back_button',{is_visible:false});
+}
+function timeline(stage,d){
+ var st=['Оплачен','Собираем и утепляем',d&&d[0]==='self'?'Готов к выдаче':'Передан в '+(d&&d[0]==='post'?'Почту России':'СДЭК')+' — пришлём трек',d&&d[0]==='self'?'Получен':'Доставлен'];
+ return '<div class="tl">'+st.map(function(s,i){return '<div class="'+(i<stage?'on':'')+'"><i></i><span>'+s+'</span></div>';}).join('')+'</div>';
+}
+function renderOrd(){
+ if(!S.orders.length){$('#obody').innerHTML='<div class="empty"><svg><use href="#i-box"/></svg><b>Заказов пока нет</b>Здесь будут статусы и трек-номера — без переписки в личке</div>';return;}
+ $('#obody').innerHTML=S.orders.map(function(o){var d=DLV.filter(function(x){return x[0]===o.dlv;})[0];
+  var first=byId(o.items[0].id);var n=o.items.reduce(function(s,i){return s+i.q;},0);
+  return '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>№ '+o.no+'</b><span class="st">Собираем</span></div>'+
+   '<div style="display:flex;gap:10px;margin:10px 0 4px;align-items:center"><img src="'+ph(first,0,1)+'" style="width:46px;height:58px;border-radius:10px;object-fit:cover" alt=""><div style="font-size:13.5px;color:var(--mut)">'+esc(first.kind+' '+first.name)+(o.items.length>1?' и ещё '+(o.items.length-1):'')+'<br>'+n+' шт. · '+rub(o.sum)+' · '+(o.pm==='sbp'?'СБП':'карта')+'</div></div>'+timeline(2,d)+'</div>';}).join('');
+}
+
+/* ===== просмотр фото с приближением ===== */
+var V={k:0,s:1,x:0,y:0,pts:{},start:null,dx:0,lastTap:0};
+function openV(k){
+ var p=cur,h='';for(var i=0;i<p.n;i++)h+='<div class="sl"><img src="'+ph(p,i)+'" alt="" draggable="false"></div>';
+ $('#vwt').innerHTML=h;V.k=k;V.s=1;V.x=V.y=0;$('#vw').classList.add('on');$('#vwh').style.opacity=1;
+ setTimeout(function(){$('#vwh').style.opacity=0;},2600);
+ placeV(false);try{history.pushState({v:'vw'},'');}catch(e){}
+ if(inTG)tgPost('web_app_setup_back_button',{is_visible:true});
+}
+function closeV(){var st=$('#strip');$('#vw').classList.remove('on');if(st){st.scrollLeft=V.k*st.clientWidth;setG(V.k);}if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});}
+function imgV(){return $$('#vwt img')[V.k];}
+function placeV(anim){
+ var t=$('#vwt');t.style.transition=anim?'transform .28s ease':'none';t.style.transform='translateX('+(-V.k*innerWidth+V.dx)+'px)';
+ $('#vwc').textContent=(V.k+1)+' / '+cur.n;
+}
+function zoomV(anim){var im=imgV();if(!im)return;im.style.transition=anim?'transform .25s ease':'none';im.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.s+')';}
+function clampV(){var im=imgV();if(!im)return;var w=im.clientWidth*V.s,h=im.clientHeight*V.s,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);
+ V.x=Math.max(-mx,Math.min(mx,V.x));V.y=Math.max(-my,Math.min(my,V.y));}
+(function(){
+ var el=$('#vw');
+ function pl(){return Object.keys(V.pts).map(function(k){return V.pts[k];});}
+ el.addEventListener('pointerdown',function(e){
+  if(e.target.closest('#vwx'))return;
+  V.pts[e.pointerId]={x:e.clientX,y:e.clientY};try{el.setPointerCapture(e.pointerId);}catch(x){}
+  var p=pl();
+  if(p.length===2){var a=p[0],b=p[1];V.start={pinch:1,d:Math.hypot(a.x-b.x,a.y-b.y),s:V.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,x:V.x,y:V.y};}
+  else if(p.length===1){V.start={x0:e.clientX,y0:e.clientY,x:V.x,y:V.y,t:Date.now(),moved:false};}
+ });
+ el.addEventListener('pointermove',function(e){
+  if(!V.pts[e.pointerId]||!V.start)return;V.pts[e.pointerId]={x:e.clientX,y:e.clientY};var p=pl(),S0=V.start;
+  if(S0.pinch&&p.length===2){
+   var a=p[0],b=p[1],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,cx=innerWidth/2,cy=innerHeight/2;
+   var s=Math.max(1,Math.min(4,S0.s*d/S0.d));
+   V.x=mx-cx-s*(S0.mx-cx-S0.x)/S0.s;V.y=my-cy-s*(S0.my-cy-S0.y)/S0.s;V.s=s;clampV();zoomV(false);return;
+  }
+  if(p.length!==1)return;
+  var dx=e.clientX-S0.x0,dy=e.clientY-S0.y0;if(Math.abs(dx)+Math.abs(dy)>6)S0.moved=true;
+  if(V.s>1.01){V.x=S0.x+dx;V.y=S0.y+dy;clampV();zoomV(false);}
+  else if(Math.abs(dx)>Math.abs(dy)||S0.h){S0.h=1;V.dx=dx;placeV(false);}
+  else if(dy>0){$('#vwt').style.transform='translateX('+(-V.k*innerWidth)+'px) translateY('+dy+'px)';el.style.background='rgba(11,18,13,'+Math.max(.3,1-dy/400)+')';S0.v=dy;}
+ });
+ function up(e){
+  if(!V.pts[e.pointerId])return;delete V.pts[e.pointerId];var S0=V.start;if(!S0)return;
+  if(S0.pinch){if(pl().length===0){V.start=null;if(V.s<1.05){V.s=1;V.x=V.y=0;zoomV(true);}}else{var q=pl()[0];V.start={x0:q.x,y0:q.y,x:V.x,y:V.y,t:Date.now(),moved:true};}return;}
+  V.start=null;el.style.background='';
+  if(S0.v){if(S0.v>110){$('#vwt').style.transform='';closeV();skipPop=true;try{history.back();}catch(x){skipPop=false;}return;}placeV(true);return;}
+  if(S0.h){var n=cur.n;if(V.dx<-60&&V.k<n-1)V.k++;else if(V.dx>60&&V.k>0)V.k--;V.dx=0;placeV(true);hap();return;}
+  if(!S0.moved){var now=Date.now();
+   if(now-V.lastTap<300){V.lastTap=0;var cx=innerWidth/2,cy=innerHeight/2;
+    if(V.s>1.01){V.s=1;V.x=V.y=0;}else{V.s=2.5;V.x=(1-V.s)*(e.clientX-cx);V.y=(1-V.s)*(e.clientY-cy);clampV();}zoomV(true);}
+   else V.lastTap=now;}
+ }
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',function(e){e.preventDefault();V.s=Math.max(1,Math.min(4,V.s*(e.deltaY<0?1.15:0.87)));if(V.s===1){V.x=V.y=0;}clampV();zoomV(true);},{passive:false});
+ $('#vwx').addEventListener('click',function(){closeV();skipPop=true;try{history.back();}catch(x){skipPop=false;}});
+})();
+
+/* ===== клики ===== */
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-fav],[data-add],[data-open],[data-chip],[data-tab],[data-back],[data-var],[data-inc],[data-dec],[data-zoom],[data-th],[data-dlv],[data-pm],[data-bank],[data-ext],#tocart,#tochk,#dopay,#paid,#cardpay,#notify,#warm');
+ if(!t)return;var d=t.dataset;
+ if(d.fav){e.stopPropagation();var i=S.fav.indexOf(d.fav);if(i>=0)S.fav.splice(i,1);else{S.fav.push(d.fav);toast('Добавлено в избранное');}sv('fav',S.fav);t.classList.toggle('on',i<0);hap();if(stack[stack.length-1]==='fav')renderFav();return;}
+ if(d.add){e.stopPropagation();var p=byId(d.add);addCart(d.add,p.v.length>1?1:0);hap();toast(p.kind+' '+p.name+' — в корзине');return;}
+ if(d.ext!==undefined){e.preventDefault();openExt(t.href);return;}
+ if(d.open){openP(d.open);return;}
+ if(d.chip){S.chip=d.chip;renderCat();return;}
+ if(d.tab){show(d.tab,false);return;}
+ if(d.back!==undefined){try{history.back();}catch(x){back();}return;}
+ if(d.var){curV=+d.var;renderVars();hap();return;}
+ if(d.inc||d.dec){var a=(d.inc||d.dec).split('|');chg(a[0],+a[1],d.inc?1:-1);hap();var v=stack[stack.length-1];if(v==='prod')prodBar();else if(v==='cart')renderCart();return;}
+ if(d.zoom){openV(+d.zoom);return;}
+ if(d.th){var st=$('#strip');st.scrollTo({left:+d.th*st.clientWidth,behavior:'smooth'});return;}
+ if(d.dlv){S.dlv=d.dlv;renderChk();return;}
+ if(d.pm){S.pm=d.pm;renderChk();return;}
+ if(d.bank){processing('Открываем приложение «'+d.bank+'»…');return;}
+ if(t.id==='warm'){S.warm=!S.warm;renderChk();return;}
+ if(t.id==='tocart'){addCart(cur.id,curV);hap();prodBar();toast('Добавлено в корзину');return;}
+ if(t.id==='tochk'){show('chk',true);return;}
+ if(t.id==='dopay'){if(!validate())return;stack.push('pay');renderPay();$$('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-pay');});window.scrollTo(0,0);try{history.pushState({v:'pay'},'');}catch(x){}if(inTG)tgPost('web_app_setup_back_button',{is_visible:true});return;}
+ if(t.id==='paid'){processing('Проверяем поступление платежа…');return;}
+ if(t.id==='cardpay'){var cn=($('#i-cn').value||'').replace(/\D/g,'');if(cn.length<16){$('#i-cn').closest('.fld').classList.add('bad');$('#i-cn').focus();toast('Введите 16 цифр карты — подойдут любые, это демо');return;}processing('Подтверждение 3-D Secure…');return;}
+ if(t.id==='notify'){toast('Напишем вам в Telegram, когда Wentii снова появится');hap();return;}
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.id==='q'){S.q=t.value;renderCat();}
+ if(t.id==='i-tel'){t.value=fmtTel(t.value);}
+ if(t.id==='i-cn'){var v=t.value.replace(/\D/g,'').slice(0,16);t.value=v.replace(/(\d{4})(?=\d)/g,'$1 ');$('#cnum').textContent=(v+'••••••••••••••••').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ');t.closest('.fld').classList.remove('bad');}
+ if(t.id==='i-ce'){var w=t.value.replace(/\D/g,'').slice(0,4);t.value=w.length>2?w.slice(0,2)+'/'+w.slice(2):w;$('#cexp').textContent=t.value||'ММ/ГГ';}
+ if(t.closest&&t.closest('.fld.bad'))t.closest('.fld').classList.remove('bad');
+});
+try{history.replaceState({v:'cat'},'');}catch(e){}
+renderCat();badge();
+</script>
+</body>
+</html>

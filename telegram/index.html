@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Всети в Telegram</title>
+<link rel="icon" href="../assets/favicon-64.png">
+<!-- Переход в Telegram для тех, у кого t.me не открывается (из России): кнопки ведут прямо в приложение Telegram (tg://). -->
+<style>
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(../assets/fonts/Unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(../assets/fonts/Unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Roboto Flex';font-weight:100 1000;font-display:swap;src:url(../assets/fonts/RobotoFlex-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Roboto Flex';font-weight:100 1000;font-display:swap;src:url(../assets/fonts/RobotoFlex-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}
+html,body{margin:0;background:#071a18;color:#eafffd;font-family:'Roboto Flex',system-ui,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+.box{width:100%;max-width:420px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;color:#eafffd;text-decoration:none}
+.logo img{width:44px;height:44px}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:600;font-size:22px}
+.logo small{display:block;color:rgba(234,255,253,.62);font-size:13px;font-weight:400;text-align:left}
+h1{font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.2;margin:0 0 10px}
+p{color:rgba(234,255,253,.72);font-size:15px;line-height:1.5;margin:0 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 18px;border-radius:16px;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:12px}
+.gold{background:linear-gradient(135deg,#e8c766,#c9a227);color:#14110a}
+.ghost{border:1px solid rgba(132,244,234,.35);color:#84f4ea}
+.btn img{width:22px;height:22px}
+.hint{font-size:13px;color:rgba(234,255,253,.55);margin-top:18px}
+.hint b{color:#eafffd;font-weight:600}
+</style>
+</head>
+<body>
+<main class="box">
+  <a class="logo" href="https://vseti-site.ru/"><img src="../assets/logo_alpha-64.webp" alt=""><span><b>Всети</b><small>vseti-site.ru</small></span></a>
+  <h1>Мы в Telegram</h1>
+  <p>Нажмите кнопку — откроется приложение Telegram.</p>
+  <a class="btn gold" href="tg://resolve?domain=vseti_site">Открыть наш канал</a>
+  <a class="btn ghost" href="tg://resolve?domain=vseti_agency_bot&amp;start=write">Написать нам в Telegram</a>
+  <a class="btn ghost" href="https://max.ru/id183474446770_4_bot">Написать нам в MAX</a>
+  <p class="hint">Не открылось? Найдите в поиске Telegram канал <b>vseti_site</b> или бота <b>vseti_agency_bot</b>.</p>
+</main>
+</body>
+</html>

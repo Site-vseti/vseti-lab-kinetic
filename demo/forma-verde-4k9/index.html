@@ -76,7 +76,9 @@ img{display:block;max-width:100%}
 .gal{position:relative;background:#dfe7da}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip img{flex:none;width:100%;height:min(calc(100vw*4/3),58vh);max-height:693px;object-fit:contain;scroll-snap-align:center;background:#e4ece0}
+.sld{flex:none;width:100%;height:min(calc(100vw*4/3),58vh);max-height:693px;position:relative;overflow:hidden;scroll-snap-align:center;background:#24382b}
+.sld:before{content:"";position:absolute;inset:-30px;background:var(--u) center/cover;filter:blur(22px) brightness(.8)}
+.sld img{position:relative;width:100%;height:100%;object-fit:contain}
 .gtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:12px}
 .circ{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .circ svg{width:20px;height:20px}
@@ -231,7 +233,7 @@ img{display:block;max-width:100%}
   <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Найти растение" autocomplete="off"></label>
  </div>
  <div class="chips" id="chips"></div>
- <div class="note"><svg><use href="#i-snow"/></svg><span>Отправляем малышей до −5 °C — ориентируйтесь на погоду в своём регионе</span></div>
+ <div class="note"><svg><use href="#i-snow"/></svg><span>Отправляем малышей даже в холод — до −5 °C</span></div>
  <div class="grid" id="grid"></div>
  <div class="foot">Демо мини-приложения от веб-агентства «Всети» · <a href="https://vseti-site.ru/" data-ext>vseti-site.ru</a></div>
 </section>
@@ -323,7 +325,7 @@ var CARE_ALO=[['i-sun','Свет','яркий рассеянный'],['i-drop','
 var P=[
  {id:'longiloba',n:7,kind:'Алоказия',name:'Longiloba Albo Variegata',tags:['alo','var','rare'],badge:'Редкая',v:[['Ø 6 см',3500]],img:'202',c:2,
   desc:'Редкая коллекционная алоказия с изящными стреловидными листьями и роскошной белоснежной вариегатностью. На последнем фото — малыши с мамой.'},
- {id:'nobilis',n:5,kind:'Алоказия',name:'Nobilis Albo/Pink Variegated',tags:['alo','var','rare'],badge:'Редкая',v:[['Ø 4 см',3600],['Ø 6 см',4200]],img:'223',c:3,
+ {id:'nobilis',n:5,kind:'Алоказия',name:'Nobilis Albo/Pink Variegated',tags:['alo','var','rare'],badge:'Редкая',v:[['Ø 4 см',3600],['Ø 6 см',4200]],img:'223',c:1,
   desc:'Вариегатная форма алоказии Nobilis — белые и розовые мазки на листьях, у каждого растения свой рисунок.'},
  {id:'venom',n:3,kind:'Алоказия',name:'Venom',tags:['alo'],v:[['Ø 4 см',1680],['Ø 6 см',2000]],img:'209',c:2,
   desc:'Коллекционная алоказия. Два размера на выбор: малыш в горшке Ø 4 см или подросшее растение в Ø 6 см.'},
@@ -407,7 +409,7 @@ var cur=null,curV=0;
 function openP(id){
  cur=byId(id);curV=cur.v.length>1?1:0;
  var p=cur,fav=S.fav.indexOf(p.id)>=0,imgs='',th='',dots='';
- var O=ord(p);for(var k=0;k<p.n;k++){imgs+='<img src="'+ph(p,O[k])+'" data-zoom="'+k+'" alt="" '+(k?'loading="lazy"':'')+'>';th+='<img src="'+ph(p,O[k],1)+'" data-th="'+k+'" class="'+(k?'':'on')+'" alt="">';dots+='<i class="'+(k?'':'on')+'"></i>';}
+ var O=ord(p);for(var k=0;k<p.n;k++){imgs+='<div class="sld" style="--u:url('+ph(p,O[k],1)+')"><img src="'+ph(p,O[k])+'" data-zoom="'+k+'" alt="" '+(k?'loading="lazy"':'')+'></div>';th+='<img src="'+ph(p,O[k],1)+'" data-th="'+k+'" class="'+(k?'':'on')+'" alt="">';dots+='<i class="'+(k?'':'on')+'"></i>';}
  var care=(p.care||CARE_ALO).map(function(c){return '<div><svg><use href="#'+c[0]+'"/></svg><b>'+c[1]+'</b>'+c[2]+'</div>';}).join('');
  $('#v-prod').innerHTML='<div class="gal"><div class="strip" id="strip">'+imgs+'</div><div class="gtop"><button class="circ" data-back aria-label="Назад"><svg><use href="#i-back"/></svg></button>'+
   '<button class="circ'+(fav?' on':'')+'" data-fav="'+p.id+'" id="pfav"><svg><use href="#i-heart"/></svg></button></div><div class="gcnt" id="gcnt"><svg><use href="#i-zoom"/></svg><span>1 / '+p.n+'</span></div></div>'+

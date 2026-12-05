@@ -428,9 +428,11 @@ document.addEventListener('click',function(ev){
     ev.preventDefault();
     if(mx&&typeof mx.close==='function'){try{mx.close();return;}catch(e){}}
     if(inTG&&wa&&typeof wa.close==='function'){try{wa.close();return;}catch(e){}}
-    window.open(BOT,'_blank','noopener');return;
+    window.open(inTG?BOT:'https://vseti-site.ru/telegram/','_blank','noopener');return;
   }
   var href=a.getAttribute('href')||'';
+  /* вне Telegram (в MAX, в браузере) t.me из России не открывается — ведём на нашу страницу с переходом в приложение Telegram */
+  if(!inTG&&/^https?:\/\/(t|telegram)\.me\//.test(href))href='https://vseti-site.ru/telegram/';
   if(href.charAt(0)==='#'){ev.preventDefault();go(href);return;}
   if(a.hasAttribute('data-ext')&&mx){
     try{

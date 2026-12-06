@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=540"><meta name="robots" content="noindex,nofollow">
+<title>Forma Verde — варианты оформления</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(f/Manrope-cyrillic-400-800.woff2) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(f/Manrope-latin-400-800.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;background:#e7e5df;font-family:Manrope,sans-serif;color:#1d1f1b;padding:16px 14px 18px}
+.hd{display:flex;align-items:center;gap:14px;height:64px;padding:0 4px 12px}
+.no{width:54px;height:54px;border-radius:50%;background:#1d1f1b;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none}
+.t b{display:block;font-size:24px;font-weight:700;line-height:1.1}
+.t span{font-size:13.5px;color:#6f716b}
+.ph{display:flex;gap:12px}
+.fr{width:250px;height:541px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.08);position:relative}
+.fr iframe{width:390px;height:844px;border:0;transform:scale(.641);transform-origin:0 0;position:absolute;left:0;top:0}
+</style></head><body>
+<div class="hd"><div class="no" id="no"></div><div class="t"><b id="nm"></b><span id="ds"></span></div></div>
+<div class="ph"><div class="fr"><iframe id="a" scrolling="no"></iframe></div><div class="fr"><iframe id="b" scrolling="no"></iframe></div></div>
+<script>
+var N={1:['Молоко','молочный фон, белые карточки с тонкой линией'],2:['Белый лист','чистый белый, без карточек, чёрные акценты'],3:['Шалфей','мягкий шалфейный зелёный, скруглённые фото'],4:['Галерея','одна колонка, крупные фото и названия'],5:['Линия','тонкая сетка линий, прямые углы'],6:['Мягкий','тёплый светлый фон, большие скругления'],7:['Терракота','молочный фон, тёплый акцент терракоты'],8:['Графит','белый, серые плашки, квадратные фото'],9:['Плитка','фото почти без зазоров, только название и цена'],10:['Центр','кремовый фон, всё по центру']};
+var q=new URLSearchParams(location.search),d=q.get('d')||'1',f=q.get('f')||'';
+document.getElementById('no').textContent=d;document.getElementById('nm').textContent=N[d][0];document.getElementById('ds').textContent=N[d][1];
+var src='index.html?d='+d+(f?'&f='+f:'');
+var a=document.getElementById('a'),b=document.getElementById('b');
+a.src=src;b.src=src;
+b.onload=function(){try{b.contentWindow.openP('nobilis');}catch(e){}};
+</script></body></html>

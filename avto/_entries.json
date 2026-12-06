@@ -87,7 +87,9 @@
   "structure": "Хорватский электрогиперкар-бренд с футуристичным 3D-интерфейсом и анимированными графиками мощности батареи.",
   "live": "https://www.rimac-automobili.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "старое превью битое, пересъёмка не удалась (06.12.2026)"
  },
  {
   "id": "av-a-lucid",
@@ -114,7 +116,9 @@
   "structure": "Флагманский сайт Tesla с крупными фото-панелями моделей и мгновенными переходами между конфигурациями.",
   "live": "https://www.tesla.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-genesis",
@@ -285,7 +289,9 @@
   "structure": "Ближневосточный суперкар-бренд (Lykan Hypersport) с роскошной тёмной эстетикой и плавными переходами кадров.",
   "live": "https://www.wmotors.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-praga",
@@ -312,7 +318,9 @@
   "structure": "Возрождённый американский суперкар-бренд 80-х с ретро-футуристичным дизайном сайта и анимацией силуэта.",
   "live": "https://www.vectormotors.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-rezvani",
@@ -393,7 +401,9 @@
   "structure": "Британский нишевый суперкар-бренд ручной сборки с лаконичным сайтом и крупными фото трековых заездов.",
   "live": "https://www.noblecars.co.uk",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-ultima",
@@ -447,7 +457,9 @@
   "structure": "Британский люкс-бренд Джеймса Бонда с кинематографичными видео-фонами и элегантными переходами моделей.",
   "live": "https://www.astonmartin.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-bentley",
@@ -537,7 +549,9 @@
   "structure": "Немецкий премиум-бренд с фирменными светодиодными анимациями фар и чёткой сеткой конфигуратора.",
   "live": "https://www.audi.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-cadillac",
@@ -546,7 +560,9 @@
   "structure": "Американский люкс-бренд с футуристичным дизайном электро-линейки Celestiq и крупными 3D-рендерами.",
   "live": "https://www.cadillac.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-chevrolet",
@@ -555,7 +571,9 @@
   "structure": "Американский масс-бренд с ярким видео-контентом Corvette и пикапов, динамичная скролл-презентация.",
   "live": "https://www.chevrolet.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-dodge",
@@ -564,7 +582,9 @@
   "structure": "Американский маслкар-бренд с агрессивным звуком двигателя в видео и мощной чёрно-красной эстетикой.",
   "live": "https://www.dodge.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-jeep",
@@ -573,7 +593,9 @@
   "structure": "Легендарный внедорожный бренд с атмосферными видео бездорожья и плавной параллакс-прокруткой.",
   "live": "https://www.jeep.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-landrover",
@@ -582,7 +604,9 @@
   "structure": "Британский премиум-внедорожный бренд с кинематографичными кадрами природы и плавными переходами моделей.",
   "live": "https://www.landrover.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-jaguar",
@@ -672,7 +696,9 @@
   "structure": "Премиальный суббренд Honda с динамичным спортивным видео-контентом и технологичной сеткой сайта.",
   "live": "https://www.acura.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-infiniti",
@@ -708,7 +734,9 @@
   "structure": "Гоночный суббренд Toyota GR с динамичным видео ралли и гонок, энергичная спортивная эстетика.",
   "live": "https://gr-global.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-a-ineos",
@@ -717,7 +745,9 @@
   "structure": "Британский внедорожник в духе классического Defender, брутальный индустриальный дизайн сайта.",
   "live": "https://www.ineosgrenadier.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-fisker",
@@ -735,7 +765,9 @@
   "structure": "Вьетнамский EV-бренд с современным международным дизайном сайта и плавной презентацией линейки VF.",
   "live": "https://vinfastauto.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-a-togg",
@@ -762,7 +794,9 @@
   "structure": "Совместный концепт Sony и Honda с акцентом на развлекательные технологии, футуристичный UI сайта.",
   "live": "https://www.afeela.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-zeekr",
@@ -798,7 +832,9 @@
   "structure": "Крупные видео-герои, плавная прокрутка и интерактивный конфигуратор семейных электромобилей.",
   "live": "https://www.li.auto",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-b-byd-com",
@@ -834,7 +870,9 @@
   "structure": "Премиальный сторителлинг с 3D-конфигуратором седана S7 и анимированными спецификациями.",
   "live": "https://www.luxeed.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-onvo",
@@ -843,7 +881,9 @@
   "structure": "Мягкий 3D-дизайн, интерактивный подбор комплектации и анимация батарейного свопа.",
   "live": "https://www.onvo.cn",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "старое превью битое, пересъёмка не удалась (06.12.2026)"
  },
  {
   "id": "av-b-firefly",
@@ -852,7 +892,9 @@
   "structure": "Яркий плейфул-дизайн с 3D-вращением модели и анимированными микровзаимодействиями.",
   "live": "https://www.firefly-auto.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-tank",
@@ -942,7 +984,9 @@
   "structure": "Ретро-футуристичный дизайн с 3D-моделями и анимацией культового кузова.",
   "live": "https://www.icaurglobal.com/",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-b-haval",
@@ -1023,7 +1067,9 @@
   "structure": "Экспортный портал GAC с анимированными баннерами моделей Trumpchi/GAC.",
   "live": "https://www.gac-global.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-gacmotor",
@@ -1149,7 +1195,9 @@
   "structure": "Современный дизайн модельного ряда Bestune с анимацией смарт-салона.",
   "live": "https://www.faw-bestune.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-kaiyi",
@@ -1176,7 +1224,9 @@
   "structure": "Модельный ряд кроссоверов с анимацией при скролле и видео о заводах.",
   "live": "https://www.soueast-motor.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "старое превью битое, пересъёмка не удалась (06.12.2026)"
  },
  {
   "id": "av-b-skywell",
@@ -1221,7 +1271,9 @@
   "structure": "Глобальная версия с выбором страны и анимированными баннерами внедорожников.",
   "live": "https://www.jacmotors.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-b-foton",
@@ -1275,7 +1327,9 @@
   "structure": "Каталог новых и подержанных китайских авто на экспорт с анимированными карточками моделей.",
   "live": "https://www.china-car-export.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-b-autocango",
@@ -1284,7 +1338,9 @@
   "structure": "Маркетплейс с фильтрами по маркам и странам, карточки авто с фото и анимацией загрузки.",
   "live": "https://www.autocango.com/",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-b-chinaautoex",
@@ -1503,7 +1559,9 @@
   "live": "https://moscow-avtohous.ru/order",
   "ours": false,
   "note": "с сервера не открылся, код 401",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-c-deliverycar",
@@ -1653,7 +1711,9 @@
   "live": "https://worldautogroup.ru/uae",
   "ours": false,
   "note": "с сервера не открылся, код 000",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-c-1kargo",
@@ -2249,7 +2309,9 @@
   "live": "https://avito.ru",
   "ours": false,
   "note": "с сервера не открылся, код 429",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-d-carprice",
@@ -2504,7 +2566,9 @@
   "live": "https://alarm-motors.ru",
   "ours": false,
   "note": "с сервера не открылся, код 000",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-d-csmotors",
@@ -2514,7 +2578,9 @@
   "live": "https://cs-motors.ru",
   "ours": false,
   "note": "с сервера не открылся, код 301",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-d-avtogermes",
@@ -2729,7 +2795,9 @@
   "live": "https://voyah.ru",
   "ours": false,
   "note": "с сервера не открылся, код 000",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-d-europlan",
@@ -2806,7 +2874,9 @@
   "live": "https://rosbank-avto.ru",
   "ours": false,
   "note": "с сервера не открылся, код 000",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-d-afpodbor",
@@ -2988,7 +3058,9 @@
   "structure": "Лизинговая компания банковской группы Совкомбанк с автолизингом для бизнеса.",
   "live": "https://sovcombank-leasing.ru",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-redbullracing",
@@ -3060,7 +3132,9 @@
   "structure": "Сайт команды с видео-заставками болида в движении и плавными GSAP-переходами между разделами.",
   "live": "https://www.williamsracing.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-haasf1",
@@ -3087,7 +3161,9 @@
   "structure": "Сайт команды с крупным героем-видео болида и анимацией смены слайдов на главной странице.",
   "live": "https://www.stakef1team.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-e-f1official",
@@ -3263,7 +3339,9 @@
   "structure": "Сайт немецкого тюнинг-ателье с 3D-вращением моделей и анимированным раскрытием карбоновых обвесов при наведении.",
   "live": "https://www.brabus.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-mansory",
@@ -3497,7 +3575,9 @@
   "structure": "Сайт производителя шин с анимированной 3D-моделью протектора и плавным скролл-сторителлингом о технологиях.",
   "live": "https://www.michelin.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-lotus",
@@ -3543,7 +3623,9 @@
   "structure": "Сайт бренда с анимированным 3D-конфигуратором Ocean и плавными переходами между экстерьерными опциями.",
   "live": "https://www.fisker.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "домен продан или чужой сайт (06.12.2026)"
  },
  {
   "id": "av-e-porsche",
@@ -3571,7 +3653,9 @@
   "structure": "Портфолио студии с автомобильными WebGL-кейсами: 3D-модели машин разлетаются на детали при скролле страницы.",
   "live": "https://www.activetheory.net",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-resn",
@@ -3580,7 +3664,9 @@
   "structure": "Портфолио новозеландской студии с игровыми 3D/WebGL-кейсами для автобрендов и плавной физикой взаимодействия.",
   "live": "https://www.resn.co.nz",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-unit9",
@@ -3589,7 +3675,9 @@
   "structure": "Портфолио студии с кейсами для автопроизводителей: интерактивные 3D-конфигураторы и WebGL-сторителлинг.",
   "live": "https://www.unit9.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-akqa",
@@ -3643,7 +3731,9 @@
   "structure": "Портфолио студии с фотореалистичными 3D-рендерами и WebGL-анимацией автомобилей в движении.",
   "live": "https://www.ultranoir.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-e-redbull",
@@ -3781,7 +3871,9 @@
   "live": "https://www.catawiki.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-bca",
@@ -3890,7 +3982,9 @@
   "structure": "Корейская B2B-платформа экспорта подержанных авто с прямыми контактами дилеров.",
   "live": "https://www.autowini.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-carsensor",
@@ -3908,7 +4002,9 @@
   "structure": "Японский автомобильный портал объявлений и сервисов, база для экспортных площадок Goo.",
   "live": "https://www.goonet.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-japanpartner",
@@ -3927,7 +4023,9 @@
   "live": "https://www.mobile.de",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-autoscout24",
@@ -3974,7 +4072,9 @@
   "live": "https://www.carvana.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-carfax",
@@ -3993,7 +4093,9 @@
   "live": "https://www.edmunds.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-kbb",
@@ -4003,7 +4105,9 @@
   "live": "https://www.kbb.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-autotrader",
@@ -4012,7 +4116,9 @@
   "structure": "Крупнейший американский маркетплейс объявлений о продаже новых и подержанных авто.",
   "live": "https://www.autotrader.com",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-truecar",
@@ -4022,7 +4128,9 @@
   "live": "https://www.truecar.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-hemmings",
@@ -4062,7 +4170,9 @@
   "live": "https://www.autotrader.co.uk",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-motors",
@@ -4099,7 +4209,9 @@
   "live": "https://www.cargurus.com",
   "ours": false,
   "note": "отвечает 406 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-kavak",
@@ -4145,7 +4257,9 @@
   "live": "https://www.msc.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-cmacgm",
@@ -4155,7 +4269,9 @@
   "live": "https://www.cma-cgm.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-wallenius",
@@ -4282,7 +4398,9 @@
   "live": "https://www.uship.com",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-shipacar",
@@ -4373,7 +4491,9 @@
   "structure": "Крупнейший грузинский автомобильный маркетплейс, ключевая площадка реэкспорта праворульных авто.",
   "live": "https://www.myauto.ge",
   "ours": false,
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  },
  {
   "id": "av-f-kolesa",
@@ -4392,6 +4512,8 @@
   "live": "https://www.lalafo.kg",
   "ours": false,
   "note": "отвечает 403 нашему серверу",
-  "size_mb": 0
+  "size_mb": 0,
+  "hide": true,
+  "hide_reason": "антибот, ошибка или пустой экран и с российского IP (06.12.2026)"
  }
 ]

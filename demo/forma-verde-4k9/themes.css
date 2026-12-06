@@ -30,12 +30,12 @@
 /* ===== Forma Verde: минималистичные варианты оформления (?d=1..10) и шрифты (?f=1..10). Тема «Апгрейд сайтов», 06.12.2026 ===== */
 .mn{--photo:#f1efe9;--field:#fff;--heart:var(--ink);--bar:var(--bg);--fh:Corm,Georgia,serif;--fb:Golos,system-ui,sans-serif;--fw:600;--fa:none}
 html.mn,html.mn body{background:var(--bg);font-family:var(--fb)}
-.mn .serif,.mn .logo b,.mn .nm,.mn .empty b,.mn .pname,.mn .top h1,.mn .li .m b,.mn .box h2,.mn .sec h2,.mn .about .t,.mn .mini b{font-family:var(--fh);font-weight:var(--fw);font-size-adjust:var(--fa)}
+.mn .serif,.mn .nm,.mn .empty b,.mn .pname,.mn .top h1,.mn .li .m b,.mn .box h2,.mn .sec h2,.mn .about .t,.mn .mini b{font-family:var(--fh);font-weight:var(--fw);font-size-adjust:var(--fa)}
 .mn .hero{background:var(--bg);color:var(--ink);border-radius:0;padding:12px 18px 6px}
 .mn .hero:after{display:none}
 .mn .demo{background:none;border:1px solid var(--line);color:var(--mut)}
-.mn .logo svg{width:28px;height:28px}.mn .logo svg circle{fill:none}.mn .logo svg path{fill:var(--g)}
-.mn .logo b{color:var(--ink)}
+.mn .logo .mk{background:var(--ink)}
+.mn .logo b{color:var(--ink);font-family:Corm,Georgia,serif;font-size-adjust:none}
 .mn .sub{color:var(--mut)}
 .mn .search{background:var(--field);border:1px solid var(--line)}
 .mn .trust span{background:none;border:1px solid var(--line);color:var(--mut)}
@@ -85,7 +85,6 @@ html.mn,html.mn body{background:var(--bg);font-family:var(--fb)}
 
 /* 2 «Белый лист»: чистый белый, без карточек, чёрные акценты, категории текстом */
 .d2{--bg:#fff;--card:#fff;--ink:#111;--mut:#8a8a8a;--g:#111;--gd:#000;--sage:#f4f4f4;--line:#ececec;--photo:#f4f4f2;--field:#f5f5f5;--r:0px}
-.d2 .logo svg{display:none}
 .d2 .search{border:0;border-radius:0}
 .d2 .trust span{border:0;padding:4px 12px 4px 0}
 .d2 .cols{gap:20px;padding:10px 18px 0;border-bottom:1px solid var(--line);margin:0 0 4px}
@@ -126,7 +125,6 @@ html.mn,html.mn body{background:var(--bg);font-family:var(--fb)}
 
 /* 5 «Линия»: тонкая сетка линий, прямые углы, подписи капителью */
 .d5{--bg:#f8f6f1;--card:#f8f6f1;--ink:#1f211d;--mut:#878980;--g:#1f211d;--gd:#000;--sage:#efede6;--line:#dcd8cd;--photo:#efece4;--r:0px}
-.d5 .logo svg{display:none}
 .d5 .logo b{text-transform:uppercase;letter-spacing:.2em;font-size:22px}
 .d5 .search{background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 2px}
 .d5 .trust span{border-radius:0}
@@ -164,7 +162,6 @@ html.mn,html.mn body{background:var(--bg);font-family:var(--fb)}
 .d8 .nm{min-height:0;font-size:22px}
 .d8 .cnt{display:none}
 .d8 .search{border:0}
-.d8 .logo svg{display:none}
 .d8 .trust span{background:var(--card);border:0}
 .d8 .fld input,.d8 .fld textarea,.d8 .opt,.d8 .var{background:#fff}
 

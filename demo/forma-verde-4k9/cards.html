@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Forma Verde — карточки ухода для печати</title>
+<!-- Карточки ухода в посылку: формат A6, по 4 на лист A4. QR ведёт к подробной инструкции в приложении. Тема «Forma Verde», 06.12.2026 -->
+<style>
+@font-face{font-family:Corm;src:url(f/CormorantGaramond.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;src:url(f/Manrope-cyrillic-400-800.woff2) format('woff2');unicode-range:U+0400-04FF;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/Manrope-latin-400-800.woff2) format('woff2');font-display:swap}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Arial,sans-serif;background:#ddd;color:#1d2b22}
+.hint{max-width:210mm;margin:12px auto;font-size:14px;line-height:1.45;background:#fff;border-radius:12px;padding:12px 16px}
+.sheet{width:210mm;height:297mm;margin:0 auto 12px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.card{border:0.3mm dashed #c9c2b2;padding:7mm 7mm 6mm;display:flex;flex-direction:column;background:#f4f1ea}
+.card .top{display:flex;gap:4mm;align-items:center}
+.card img.ph{width:28mm;height:37mm;object-fit:cover;border-radius:3mm;flex:none}
+.card .k{font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#6d7a70}
+.card h2{font:600 17pt/1.05 Corm,Georgia,serif;margin:1mm 0}
+.card .brand{font:600 9pt Corm,Georgia,serif;letter-spacing:.2em;color:#2f5d43}
+.card ul{list-style:none;margin:5mm 0 0;font-size:8.6pt;line-height:1.35}
+.card li{padding:1.1mm 0;border-bottom:0.2mm solid #e6e1d6}
+.card li b{display:inline-block;width:22mm;color:#2f5d43;font-size:7.6pt;letter-spacing:.05em;text-transform:uppercase}
+.card .q{margin-top:auto;display:flex;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:3mm}
+.card .q img{width:27mm;height:27mm;flex:none}
+.card .q span{font-size:8.6pt;line-height:1.35}
+.card .q b{display:block;font-size:9.6pt;margin-bottom:1mm}
+@media print{body{background:#fff}.hint{display:none}.sheet{margin:0;page-break-after:always}}
+</style></head><body>
+<div class="hint"><b>Карточки ухода в посылку.</b> Печать на листе A4 без полей — 4 карточки на лист, разрезать по пунктиру. QR открывает подробную инструкцию в приложении магазина.</div>
+<div id="out"></div>
+<script src="care.js?v=1"></script>
+<script>
+var N={longiloba:['Алоказия','Longiloba Albo Variegata'],nobilis:['Алоказия','Nobilis Albo/Pink Variegated'],venom:['Алоказия','Venom'],
+ 'wentii-aurea':['Алоказия','Wentii Aurea Variegated'],musa:['Вариегатный банан','Musa Pink Variegated'],wentii:['Алоказия','Wentii']};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var ids=Object.keys(N),h='';
+for(var i=0;i<ids.length;i+=4){h+='<div class="sheet">';ids.slice(i,i+4).forEach(function(id){var c=CARE.P[id],g=CARE.G[c.g];
+ h+='<div class="card"><div class="top"><img class="ph" src="img/'+c.hero+'.jpg" alt=""><div><div class="brand">FORMA VERDE</div><div class="k">'+esc(N[id][0])+'</div><h2>'+esc(N[id][1])+'</h2></div></div>'+
+  '<ul>'+g.quick.map(function(x){return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>';}).join('')+'</ul>'+
+  '<div class="q"><img src="img/qr/care_'+id+'.svg" alt=""><span><b>Подробная инструкция</b>Наведите камеру телефона на код: свет, полив, пересадка и что делать, если что-то не так.</span></div></div>';});
+ h+='</div>';}
+document.getElementById('out').innerHTML=h;
+</script>
+</body></html>

@@ -500,6 +500,9 @@ body.adm .top{padding-top:60px}
  <div id="mbody"></div>
 </section>
 
+<!-- инструкция по уходу -->
+<section class="view" id="v-care"></section>
+
 <nav class="tabs" id="tabs">
  <button data-tab="cat" class="on"><svg><use href="#i-grid"/></svg>Каталог</button>
  <button data-tab="fav"><svg><use href="#i-heart"/></svg>Избранное</button>
@@ -1034,6 +1037,125 @@ var _validate=validate;
 validate=function(){var ok=_validate();if(S.dlv==='post'){var good=S.post&&(S.post.st==='ok'||S.post.st==='err')&&/^\d{6}$/.test(($('#i-idx')||{}).value||'');$('#f-idx').classList.toggle('bad',!good);if(!good){ok=false;toast('Введите индекс — посчитаем доставку');}}return ok;};
 document.addEventListener('input',function(e){if(e.target.id!=='i-idx')return;var v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;$('#f-idx').classList.remove('bad');
  if(v.length===6){if(!S.post||S.post.idx!==v)calcPost(v);}else if(S.post){S.post=null;renderChk();}});
+})();
+</script>
+<style>
+/* инструкции по уходу, отзывы, фото через бота (тема «Forma Verde», 06.12.2026) */
+.cv{padding:6px 18px 30px}
+.cvhero{display:flex;gap:14px;align-items:center;margin:8px 0 14px}
+.cvhero img{width:96px;height:128px;object-fit:cover;border-radius:16px;flex:none}
+.cvhero .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cvhero h2{font:600 26px/1.1 Corm,Georgia,serif;margin:2px 0 4px}
+.cvhero p{font-size:13px;color:var(--mut);margin:0}
+.cvq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cvq div{background:var(--card);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35}
+.cvq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:2px}
+.cvq .w b{color:var(--err)}
+.cv h2.s{font:600 23px/1.15 Corm,Georgia,serif;margin:26px 0 10px}
+.cv p{font-size:14.5px;line-height:1.5;margin:0 0 10px}
+.cv ul,.cv ol{margin:0 0 10px;padding:0;list-style:none}
+.cv li{position:relative;padding:0 0 9px 24px;font-size:14.5px;line-height:1.45}
+.cv ul li:before{content:'';position:absolute;left:7px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.cv ol{counter-reset:cvc}
+.cv ol li{counter-increment:cvc;padding-left:34px}
+.cv ol li:before{content:counter(cvc);position:absolute;left:0;top:-2px;width:24px;height:24px;border-radius:50%;background:var(--sage);color:var(--g);font-weight:800;font-size:13px;display:grid;place-items:center}
+.cvsv{margin:4px 0 12px}.cvsv svg{display:block;width:100%;height:auto;border-radius:14px}
+.cvph{margin:4px 0 12px}.cvph img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px}
+.cvph figcaption,.cvgal figcaption{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.35}
+.cvgal{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 4px;padding:0 18px;scrollbar-width:none}
+.cvgal::-webkit-scrollbar{display:none}
+.cvgal figure{flex:0 0 62%;margin:0}.cvgal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+.cvsign{background:var(--sage);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#2d4636;margin:2px 0 10px}
+.cvwarn{background:#f6e7e2;color:#6b2a1d}
+.cvpr{background:var(--card);border-radius:14px;padding:11px 13px;margin:0 0 8px;font-size:14px;line-height:1.45}
+.cvpr b{display:block;margin-bottom:3px}
+.cvfeat{background:var(--card);border-radius:var(--r);padding:12px 14px 2px}
+.cvcta{background:var(--card);border-radius:var(--r);padding:14px;margin-top:24px;text-align:center}
+.cvcta b{display:block;font-size:15px;margin-bottom:4px}.cvcta p{font-size:13.5px;color:var(--mut);margin:0}
+.cvcta .btn{width:100%;margin-top:10px}
+.cvdraft{background:#fbf3e0;border:1px dashed var(--gold);border-radius:14px;padding:12px;font-size:13px;line-height:1.45;margin:6px 0 12px}
+.cvdraft b{display:block;font-size:13.5px;margin-bottom:2px}.cvdraft .btn{width:100%;height:42px;margin-top:8px;font-size:14px}
+.cvqr{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:12px;margin-top:12px;font-size:13px;line-height:1.4}
+.cvqr img{width:104px;height:104px;flex:none}.cvqr b{display:block}.cvqr a{display:inline-block;margin-top:6px;color:var(--g);font-weight:600}
+.cvbtn{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;background:var(--sage)!important;border-radius:14px;padding:12px 14px!important;margin-top:8px;text-align:left;color:var(--gd)!important}
+.cvbtn svg{width:22px;height:22px;color:var(--g);flex:none}.cvbtn span{flex:1}.cvbtn b{display:block;font-size:14.5px}.cvbtn small{font-size:12px;color:var(--mut)}
+.cvbtn i{font-style:normal;font-size:22px;color:var(--g)}
+.pay2 .r[data-care]{cursor:pointer}.pay2 .r[data-care] b{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.rvc{background:var(--card);border-radius:14px;padding:12px;margin:0 0 8px}
+.rvc .ph{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.rvc .ph img{height:130px;border-radius:10px;object-fit:cover}
+.rvc p{font-size:14px;line-height:1.45;margin:0 0 6px}.rvc small{font-size:12px;color:var(--mut)}
+.rvc .dm{display:inline-block;font-size:11px;background:#fbf3e0;color:#7a5a1e;border-radius:8px;padding:2px 7px;margin-bottom:6px}
+.oact{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.oact button{height:40px;border-radius:12px;background:var(--sage)!important;color:var(--gd)!important;font-weight:600;font-size:14px;flex:none!important;display:block!important}
+</style>
+<script>
+/* ===== инструкции по уходу, отзывы «Как прижилось?», фото и видео через бота (тема «Forma Verde», 06.12.2026) ===== */
+(function(){
+var BOT='formaverde_shop_bot',RVURL='https://kristall2002-art.github.io/forma-verde/',ADM=[942905889,1754992654];
+function uid(){try{var m=(location.hash||'').match(/tgWebAppData=([^&]*)/);if(!m)return 0;var q=new URLSearchParams(decodeURIComponent(m[1]));return (JSON.parse(q.get('user')||'{}').id)||0;}catch(e){return 0;}}
+var adm=/[?&]adm=1/.test(location.search)||ADM.indexOf(uid())>=0;
+function bot(start){var path='/'+BOT+'?start='+start;if(inTG&&tgPost('web_app_open_tg_link',{path_full:path}))return;window.open('https://t.me'+path,'_blank');}
+/* инструкции грузятся отдельным файлом, только когда их открыли */
+var q=null;
+function need(cb){if(window.CARE)return cb();if(q){q.push(cb);return;}q=[cb];var s=document.createElement('script');s.src='care.js?v=1';
+ s.onload=function(){var l=q;q=null;l.forEach(function(f){f();});};s.onerror=function(){q=null;toast('Не загрузилось — проверьте интернет');};document.head.appendChild(s);}
+function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+function sec(s,g,id){var h='<h2 class="s">'+esc(s.h)+'</h2>';
+ if(s.svg)h+='<div class="cvsv">'+CARE.SV[s.svg](g)+'</div>';
+ (s.p||[]).forEach(function(x){h+='<p>'+esc(x)+'</p>';});
+ if(s.ol)h+='<ol>'+li(s.ol)+'</ol>';if(s.ul)h+='<ul>'+li(s.ul)+'</ul>';
+ if(s.photo)h+='<figure class="cvph"><img src="img/'+s.photo[0]+'.jpg" alt="" loading="lazy"><figcaption>'+esc(s.photo[1])+'</figcaption></figure>';
+ if(s.sign)h+='<div class="cvsign">'+esc(s.sign)+'</div>';
+ if(s.pr)h+=s.pr.map(function(r){return '<div class="cvpr"><b>'+esc(r[0])+'</b>'+esc(r[1])+'</div>';}).join('');
+ if(s.warn)h=h.replace('<p>','<p class="cvsign cvwarn">');
+ return h;}
+window.openCare=function(id){need(function(){var p=byId(id),c=CARE.P[id];if(!p||!c)return;var g=CARE.G[c.g];
+ var h='<div class="top"><button class="circ" data-back aria-label="Назад"><svg><use href="#i-back"/></svg></button><h1>Уход</h1></div><div class="cv">';
+ if(adm)h+='<div class="cvdraft"><b>Черновик — проверьте, Мария</b>Что неточно или чего не хватает — напишите, поправим. Этот блок видите только вы с Сергеем.<button class="btn sec" data-write>Написать правку</button></div>';
+ h+='<div class="cvhero"><img src="img/'+c.hero+'.jpg" alt=""><div><div class="k">'+esc(p.kind)+'</div><h2>'+esc(p.name)+'</h2><p>Подробная инструкция по уходу: как ухаживать за '+g.kind+' дома</p></div></div>';
+ h+='<div class="cvq">'+g.quick.map(function(x,i){return '<div class="'+(i===5&&c.g==='alo'?'w':'')+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}).join('')+'</div>';
+ h+='<div class="cvgal">'+c.gal.map(function(x){return '<figure><img src="img/'+x[0]+'.jpg" alt="" loading="lazy"><figcaption>'+esc(x[1])+'</figcaption></figure>';}).join('')+'</div>';
+ h+='<h2 class="s">Особенности вашего растения</h2><div class="cvfeat"><ul>'+li(c.feat)+'</ul></div>';
+ h+=g.sec.map(function(s){return sec(s,c.g,id);}).join('');
+ h+='<div class="cvcta"><b>Что-то не так с растением?</b><p>Пришлите фото или видео в бот — Мария посмотрит и ответит в чате.</p><button class="btn" data-bot="photo">Прислать фото</button></div>';
+ if(adm)h+='<div class="cvqr"><img src="img/qr/care_'+id+'.svg" alt="QR"><div><b>QR для карточки ухода в посылку</b>Покупатель наводит камеру телефона — открывается эта инструкция в приложении.<br><a href="#" data-cards>Все карточки для печати ›</a></div></div>';
+ h+='</div>';
+ $('#v-care').innerHTML=h;
+ if(stack[stack.length-1]==='care'){window.scrollTo(0,0);}else show('care',true);
+});};
+/* отзывы «Как прижилось?»: показанные Марией — из reviews.json сайта */
+var RV=null;
+function loadRv(){var x=new XMLHttpRequest();x.open('GET',RVURL+'reviews.json?'+Date.now());x.timeout=15000;
+ x.onload=function(){try{RV=JSON.parse(x.responseText)||[];}catch(e){RV=[];}if(cur&&document.getElementById('rvbox'))rv(cur.id);};
+ x.onerror=x.ontimeout=function(){RV=[];};x.send();}
+function dt(s){var p=String(s||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'';}
+function rv(id){var b=document.getElementById('rvbox');if(!b)return;var L=(RV||[]).filter(function(r){return r.p===id&&(!r.demo||adm);});
+ if(!L.length){b.innerHTML=adm?'<div class="h3">Как прижилось у покупателей</div><div class="anote" style="margin:0">Отзывов пока нет. Через неделю после получения бот спросит покупателя «Как прижилось?». Отзыв с фото придёт вам в бот, и после кнопки «Показать в магазине» он появится здесь.</div>':'';return;}
+ b.innerHTML='<div class="h3">Как прижилось у покупателей</div>'+L.map(function(r){return '<div class="rvc">'+(r.demo?'<span class="dm">Пример из проверки — видите только вы с Сергеем</span>':'')+
+  (r.ph&&r.ph.length?'<div class="ph">'+r.ph.map(function(u){return '<img src="'+RVURL+u+'" alt="" loading="lazy">';}).join('')+'</div>':'')+
+  (r.text?'<p>'+esc(r.text)+'</p>':'')+'<small>'+esc(r.name)+' · '+dt(r.d)+'</small></div>';}).join('');}
+var _openP=openP;
+openP=function(id){_openP(id);try{
+ var c=$('#v-prod .care');if(c)c.insertAdjacentHTML('afterend','<button class="cvbtn" data-care="'+id+'"><svg><use href="#i-leaf"/></svg><span><b>Подробная инструкция по уходу</b><small>Свет, полив, пересадка и что делать, если что-то не так</small></span><i>›</i></button><div id="rvbox"></div>');
+ $$('#v-prod .pay2 .r').forEach(function(r){if(/Памятка/.test(r.textContent)){r.setAttribute('data-care',id);r.querySelector('b').textContent='в подарок ›';}});
+ if(RV)rv(id);}catch(e){}};
+/* «Мои заказы»: уход за купленным, фото и видео распаковки, демо вопроса «Как прижилось?» */
+var _ro=renderOrd;
+renderOrd=function(){_ro();try{$$('#obody .box').forEach(function(b,i){var o=S.orders[i];if(!o)return;var ids=[];o.items.forEach(function(it){if(ids.indexOf(it.id)<0&&byId(it.id))ids.push(it.id);});if(!ids.length)return;
+ b.insertAdjacentHTML('beforeend','<div class="oact">'+ids.map(function(id){return '<button data-care="'+id+'">Уход: '+esc(byId(id).name)+'</button>';}).join('')+
+  '<button data-bot="photo">Прислать фото или видео распаковки</button><button data-bot="rv_'+ids[0]+'">Демо: вопрос «Как прижилось?»</button></div>'+
+  '<div class="ex" style="margin:8px 2px 0">Через неделю после получения бот сам спросит, как прижилось растение, и попросит фото. В демо вопрос приходит сразу, по кнопке.</div>');});}catch(e){}};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-care],[data-bot],[data-cards]');if(!t)return;e.preventDefault();e.stopPropagation();
+ if(t.dataset.care){openCare(t.dataset.care);hap();return;}
+ if(t.dataset.bot){bot(t.dataset.bot);return;}
+ if(t.dataset.cards!==undefined){openExt(location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'cards.html');}},true);
+/* ссылка с параметром: QR с карточки ухода (care_<растение>) и кнопка под постом каталога (p_<растение>) */
+function sp(){var s='';try{var u=new URLSearchParams(location.search);s=u.get('tgWebAppStartParam')||u.get('startapp')||'';
+ if(!s){var h=new URLSearchParams((location.hash||'').slice(1));s=h.get('tgWebAppStartParam')||'';if(!s&&h.get('tgWebAppData'))s=new URLSearchParams(h.get('tgWebAppData')).get('start_param')||'';}
+ if(!s&&u.get('care'))s='care_'+u.get('care');if(!s&&u.get('p'))s='p_'+u.get('p');}catch(e){}return s;}
+var s0=sp();
+if(/^care_/.test(s0)&&byId(s0.slice(5)))openCare(s0.slice(5));else if(/^p_/.test(s0)&&byId(s0.slice(2)))openP(s0.slice(2));
+loadRv();
 })();
 </script>
 <script>/* счётчик посещений для ежедневного отчёта: без cookies и личных данных, случайная метка браузера (тема «Forma Verde», 06.12.2026) */(function(){try{var k='fv_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem(k,v);}new Image().src='https://cal.vseti-site.ru/fv-ev/a.gif?p=app&s='+(typeof inTG!=='undefined'&&inTG?'tg':'web')+'&a='+(typeof isAdm!=='undefined'&&isAdm?1:0)+'&v='+v+'&r='+Date.now();}catch(e){}})();</script>

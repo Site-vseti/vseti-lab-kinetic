@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Forma Verde — выбор оформления и шрифта</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(f/Manrope-cyrillic-400-800.woff2) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(f/Manrope-latin-400-800.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{max-width:560px;margin:0 auto;background:#faf8f3;color:#1d1f1b;font:16px/1.5 Manrope,system-ui,sans-serif;padding:20px 16px 40px}
+h1{font-size:28px;line-height:1.15;font-weight:700}
+h2{font-size:22px;margin:34px 0 12px;font-weight:700}
+p{margin-top:10px;color:#4a4d46}
+.box{background:#fff;border:1px solid #ebe6db;border-radius:18px;padding:14px 16px;margin-top:16px}
+.box b{display:block;margin-bottom:6px}
+.it{margin-top:18px}
+.it img{width:100%;border-radius:14px;display:block;background:#eee}
+.it a{display:inline-block;margin-top:8px;color:#2f4a3a;font-weight:600;text-decoration:none;border-bottom:1px solid #c9d2c5}
+.try{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+select,button{font:inherit;height:44px;border-radius:12px;border:1px solid #ddd6c8;background:#fff;padding:0 10px}
+button{background:#2f4a3a;color:#fff;border:0;padding:0 18px;font-weight:600}
+.ft{margin-top:40px;font-size:13px;color:#8a8c83;text-align:center}
+.ft a{color:#2f4a3a;font-weight:600;text-decoration:none}
+</style></head><body>
+<h1>Forma Verde: выберите оформление и шрифт</h1>
+<p>Все варианты — минимализм на белом или молочном фоне. Оформление и шрифт сочетаются любые.</p>
+<div class="box"><b>Как ответить</b>Напишите цифрами: номер оформления, цвет (если хочется другой) и номер шрифта. Если что-то на картинке мешает — сделайте скриншот, обведите и пришлите, поправим.</div>
+<div class="box"><b>Посмотреть сочетание вживую</b>
+<div class="try"><select id="d"></select><select id="f"></select><button id="go">Открыть</button></div></div>
+<h2>Оформление</h2><div id="D"></div>
+<h2>Шрифт</h2><div id="F"></div>
+<div class="ft">Веб-агентство «Всети» · <a href="https://vseti-site.ru/">vseti-site.ru</a></div>
+<script>
+var DN=['Молоко','Белый лист','Шалфей','Галерея','Линия','Песок','Терракота','Список','Плитка','Центр'];
+var FN=['Manrope','Jost','Nunito','Raleway Light','Tenor Sans','Cormorant Garamond','Playfair Display','Lora','Prata','Alice'];
+function z(n){return n<10?'0'+n:''+n;}
+var h='',g='',o1='',o2='';
+for(var i=1;i<=10;i++){
+ h+='<div class="it"><img loading="lazy" src="vybor/d-'+z(i)+'.jpg" alt="Оформление '+i+'"><a href="index.html?d='+i+'">Открыть оформление '+i+' вживую</a></div>';
+ g+='<div class="it"><img loading="lazy" src="vybor/f-'+z(i)+'.jpg" alt="Шрифт '+i+'"><a href="index.html?d=1&f='+i+'">Открыть шрифт '+i+' вживую</a></div>';
+ o1+='<option value="'+i+'">Оформление '+i+' · '+DN[i-1]+'</option>';o2+='<option value="'+i+'">Шрифт '+i+' · '+FN[i-1]+'</option>';
+}
+document.getElementById('D').innerHTML=h;document.getElementById('F').innerHTML=g;
+document.getElementById('d').innerHTML=o1;document.getElementById('f').innerHTML=o2;
+document.getElementById('go').onclick=function(){location.href='index.html?d='+document.getElementById('d').value+'&f='+document.getElementById('f').value;};
+</script></body></html>

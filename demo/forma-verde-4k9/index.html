@@ -269,6 +269,55 @@ img{display:block;max-width:100%}
 .timer svg{width:16px;height:16px}
 .opt .p{text-align:right}
 .opt .p s{display:block;color:var(--mut);font-weight:400;font-size:12px}
+
+/* каталоги, связки, кабинет Марии и сообщения (06.12.2026) */
+.seg{display:flex;gap:4px;margin:14px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{flex:1;height:36px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--g);color:#fff}
+.links{margin:12px 18px 0;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.links a{display:flex;align-items:center;gap:12px;padding:13px 14px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+.links a svg{width:22px;height:22px;color:var(--g);flex:none}
+.links a span{flex:1}.links a small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.links a i{font-style:normal;color:var(--mut);font-size:20px}
+.vsw{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;background:rgba(29,43,34,.88);border-radius:20px;padding:3px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.vsw[hidden]{display:none}
+.vsw button{color:#dfe7df;font-size:12.5px;padding:7px 12px;border-radius:17px;line-height:1.1}
+.vsw button.on{background:#fff;color:#1d2b22;font-weight:600}
+.vsw button b{display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:#d2554a;color:#fff;font-size:10.5px;margin-left:4px;text-align:center}
+body.adm .hero{padding-top:52px}
+body.adm .top{padding-top:54px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 18px 4px}
+.tiles div{background:var(--card);border-radius:14px;padding:10px;font-size:12px;color:var(--mut);border:1px solid var(--line)}
+.tiles b{display:block;font-size:22px;color:var(--ink)}
+.ao{background:var(--card);border-radius:var(--r);padding:12px 14px;margin:0 18px 10px;border:1px solid var(--line)}
+.ao .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ao .who{font-size:13px;color:var(--mut);margin-top:4px}
+.ao .it{font-size:14px;margin-top:6px}
+.ao .ft{display:flex;gap:8px;margin-top:10px}
+.ao .ft button{flex:1;height:40px;border-radius:12px;background:var(--g);color:#fff;font-weight:600;font-size:14px}
+.ao .ft button.sec{background:var(--sage);color:var(--gd)}
+.st.n{background:#fbefe6;color:#a2491f}.st.s{background:#eef0ff;color:#3b4aa8}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw:last-child{border-bottom:0}
+.sw img{width:44px;height:55px;border-radius:9px;object-fit:cover;flex:none}
+.sw .m{flex:1;min-width:0;font-size:14px}.sw .m small{display:block;color:var(--mut);font-size:12px}
+.tg{width:48px;height:28px;border-radius:14px;background:#cfd6cf;position:relative;flex:none;transition:.2s}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--g)}.tg.on:after{left:23px}
+.th{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border-radius:16px;margin:0 18px 8px;border:1px solid var(--line);width:calc(100% - 36px);text-align:left}
+.th .av{width:42px;height:42px;border-radius:50%;background:var(--sage);color:var(--g);display:grid;place-items:center;font-weight:700;flex:none}
+.th .m{flex:1;min-width:0}.th .m b{display:block;font-size:15px}.th .m small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .bd2{min-width:20px;height:20px;border-radius:10px;background:var(--g);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.chat{padding:6px 18px 90px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.35}
+.bub small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.bub.in{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.out{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}.bub.out small{color:rgba(255,255,255,.75)}
+.cin{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:25}
+.cin input{flex:1;height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 14px;outline:0;background:var(--bg)}
+.cin button{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:18px}
+.anote{margin:2px 18px 12px;font-size:12.5px;color:var(--mut)}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search),d=q.get("d"),f=q.get("f");if(!d&&!f)return;document.write('<link rel="stylesheet" href="themes.css?v=3">');var c=document.documentElement.classList;c.add("mn");if(d)c.add("d"+d);if(f)c.add("f"+f);})();</script>
 </head>
@@ -296,7 +345,12 @@ img{display:block;max-width:100%}
  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
  <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9.5h16v3H4zM5.5 12.5h13V20h-13zM12 9.5V20M12 9.5S10.5 4.5 8 5.2c-2 .6-.8 4.3 4 4.3zm0 0s1.5-5 4-4.3c2 .6.8 4.3-4 4.3z"/></symbol>
  <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16v10H9l-5 4z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM17 6.8v.1"/></symbol>
 </svg>
+
+<div class="vsw" id="vsw" hidden><button data-vw="cat">Покупатель</button><button data-vw="adm">Мария</button><button data-vw="msg">Сообщения</button></div>
 
 <!-- каталог -->
 <section class="view on" id="v-cat">
@@ -310,6 +364,7 @@ img{display:block;max-width:100%}
   <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Найти растение" autocomplete="off"></label>
   <div class="trust"><span><svg><use href="#i-card"/></svg>СБП и карта</span><span><svg><use href="#i-truck"/></svg>СДЭК · Почта · самовывоз</span><span><svg><use href="#i-snow"/></svg>Утеплим в холод</span></div>
  </div>
+ <div class="seg" id="seg"><button data-cat="all" class="on">Все растения</button><button data-cat="imp">Редкий импорт</button><button data-cat="own">Свои растения</button></div>
  <div class="cols" id="chips"></div>
  <div class="grid" id="grid"></div>
  <div class="sec"><h2>Как заказать</h2><div class="steps3"><div><em>1</em><b>Выберите</b>растение и размер горшка</div><div><em>2</em><b>Оплатите</b>по СБП или картой</div><div><em>3</em><b>Получите</b>трек-номер прямо в Telegram</div></div></div>
@@ -321,6 +376,14 @@ img{display:block;max-width:100%}
  </div>
  <div class="about"><span class="t">Forma Verde</span>Редкий импорт из Китая и домашние растения. Бережно упаковываем и отправляем по всей России из <span class="nb">Санкт-Петербурга</span>.
   <div class="nums"><div><b>4 000+</b>подписчиков в Telegram</div><div><b>до −5 °C</b>отправляем зимой</div><div><b>24/7</b>заказ без переписки</div></div></div>
+ <div class="sec"><h2>Мы на связи</h2></div>
+ <div class="links">
+  <a href="https://t.me/formaverde_shop_bot?start=write" data-ext><svg><use href="#i-chat"/></svg><span>Написать Марии<small>ответит здесь же, в чате с ботом</small></span><i>›</i></a>
+  <a href="https://kristall2002-art.github.io/forma-verde/" data-ext><svg><use href="#i-globe"/></svg><span>Наш сайт<small>каталог, доставка, о питомнике</small></span><i>›</i></a>
+  <a href="https://t.me/mariaformaverde" data-ext><svg><use href="#i-leaf"/></svg><span>Канал Марии<small>новинки, уход, жизнь питомника</small></span><i>›</i></a>
+  <a href="https://t.me/mariaformaverde_store" data-ext><svg><use href="#i-grid"/></svg><span>Каталог в Telegram<small>все растения с ценами</small></span><i>›</i></a>
+  <a href="https://www.instagram.com/maria.forma.verde" data-ext><svg><use href="#i-cam"/></svg><span>Нельзяграм<small>видео из питомника</small></span><i>›</i></a>
+ </div>
  <div class="foot">Демо мини-приложения от веб-агентства «Всети» · <a href="https://vseti-site.ru/" data-ext>vseti-site.ru</a></div>
 </section>
 
@@ -369,6 +432,18 @@ img{display:block;max-width:100%}
 <section class="view" id="v-ord">
  <div class="top"><h1>Мои заказы</h1></div>
  <div id="obody"></div>
+</section>
+
+<!-- кабинет Марии (видят только админы) -->
+<section class="view" id="v-adm">
+ <div class="top"><h1>Кабинет Марии</h1></div>
+ <div id="abody"></div>
+</section>
+
+<!-- сообщения покупателей -->
+<section class="view" id="v-msg">
+ <div class="top" id="mtop"><h1>Сообщения</h1></div>
+ <div id="mbody"></div>
 </section>
 
 <nav class="tabs" id="tabs">
@@ -424,6 +499,8 @@ var P=[
 ];
 var CH=[['all','Все',''],['new','Новинки','223_1'],['rare','Редкие','202_2'],['var','Вариегатные','212_1'],['easy','Для новичков','212_3'],['cheap','До 2 000 ₽','209_2']];
 var STORY='Растение приехало из Китая и прошло адаптацию у нас в Петербурге: пересадили, проверили корни, дождались нового листа. Вы получите растение с фото или такое же из этой партии.';
+var STORY_OWN='Растение выращено у нас в питомнике в Петербурге из клубня: крепкие корни, привыкло к домашним условиям. Вы получите растение с фото или такое же по размеру и рисунку.';
+P.forEach(function(p){p.src=p.id==='wentii'?'own':'imp';});
 var FREE=5000;
 var PERKS='<div class="perks">  <div class="perk p1"><svg><use href="#i-shield"/></svg><span><b>Гарантия живой доставки</b><small>Пострадало в пути — заменим или вернём деньги</small></span></div>  <div class="perk p2"><svg><use href="#i-truck"/></svg><span><b>Доставка бесплатно от 5 000 ₽</b><small>СДЭК и Почта России по всей стране</small></span></div>  <div class="perk p3"><svg><use href="#i-card"/></svg><span><b>Оплата по СБП и картой</b><small>Сразу в приложении, чек приходит на почту</small></span></div>  <div class="perk p4"><svg><use href="#i-snow"/></svg><span><b>Отправляем и в холод</b><small>Термопакет и грелка, <span class="nb">до −5 °C</span></small></span></div> </div>';
 var DLV=[['cdek','СДЭК до пункта выдачи','2–5 дней по России',390],['post','Почта России','5–10 дней, в любой город',450],['self','Самовывоз','Санкт-Петербург',0]];
@@ -440,7 +517,7 @@ function ord(p){var o=[p.c];for(var i=1;i<p.n;i++)if(i!==p.c)o.push(i);o.push(0)
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function ld(k,d){try{return JSON.parse(localStorage.getItem('fv_'+k))||d;}catch(e){return d;}}
 function sv(k,v){try{localStorage.setItem('fv_'+k,JSON.stringify(v));}catch(e){}}
-var S={cart:ld('cart',[]),fav:ld('fav',[]),orders:ld('orders',[]),chip:'all',q:'',dlv:'cdek',pm:'sbp',warm:true};
+var S={cart:ld('cart',[]),fav:ld('fav',[]),orders:ld('orders',[]),chip:'all',cat:'all',q:'',dlv:'cdek',pm:'sbp',warm:true};
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},1500);}
 
 /* ===== навигация ===== */
@@ -483,6 +560,7 @@ function renderCat(){
  $('#chips').innerHTML=CH.map(function(c){return '<button class="col'+(S.chip===c[0]?' on':'')+'" data-chip="'+c[0]+'"><i><b'+(c[2]?' style="background-image:url(img/'+c[2]+'_t.jpg)"':'')+'>'+(c[2]?'':'<svg><use href="#i-leaf"/></svg>')+'</b></i>'+c[1]+'</button>';}).join('');
  var q=S.q.trim().toLowerCase();
  var list=P.filter(function(p){
+  if(S.cat&&S.cat!=='all'&&p.src!==S.cat)return false;
   if(S.chip==='new'&&!p.isNew)return false;
   if(S.chip==='cheap'&&(p.sold||p.v[0][1]>2000))return false;
   if(['all','new','cheap'].indexOf(S.chip)<0&&p.tags.indexOf(S.chip)<0)return false;
@@ -510,7 +588,7 @@ function openP(id){
   '<div class="h3">Размер горшка</div><div class="vars" id="vars"></div>'+
   '<div class="h3">О растении</div><p class="desc">'+esc(p.desc)+'</p>'+
   (p.why?'<ul class="why">'+p.why.map(function(w){return '<li><svg><use href="#i-check"/></svg><span>'+esc(w).replace(/Ø /g,'Ø\u00a0').replace(/ см/g,'\u00a0см')+'</span></li>';}).join('')+'</ul>':'')+
-  '<div class="story"><b>История экземпляра</b>'+STORY+'</div>'+
+  '<div class="story"><b>История экземпляра</b>'+(p.src==='own'?STORY_OWN:STORY)+'</div>'+
   '<div class="h3">Уход</div><div class="care">'+care+'</div>'+
   '<div class="h3">Оплата и доставка</div><div class="pay2">'+
    '<div class="r"><span><svg><use href="#i-card"/></svg>Оплата</span><span class="logos"><i class="s">СБП</i><i>МИР</i><i>VISA</i><i>MC</i></span></div>'+
@@ -751,6 +829,86 @@ document.addEventListener('input',function(e){
 });
 try{history.replaceState({v:'cat'},'');}catch(e){}
 renderCat();badge();
+</script>
+<script>
+/* ===== каталоги «Редкий импорт / Свои растения», кабинет Марии с переключателем вида, сообщения покупателей (06.12.2026) ===== */
+(function(){
+var ADM_IDS=[942905889,1754992654];
+function tgUid(){try{var m=(location.hash||'').match(/tgWebAppData=([^&]*)/);if(!m)return 0;var q=new URLSearchParams(decodeURIComponent(m[1]));return (JSON.parse(q.get('user')||'{}').id)||0;}catch(e){return 0;}}
+var isAdm=/[?&]adm=1/.test(location.search)||ADM_IDS.indexOf(tgUid())>=0;
+var STK=ld('stock',{});
+P.forEach(function(p){if(p.id in STK)p.sold=!STK[p.id];});
+var H1=3600e3;
+var DEMO=[{no:'FV-1038',who:'Анна, Москва',items:[['nobilis',1,1]],sum:4590,dlv:'cdek',st:'n',at:Date.now()-2*H1},
+ {no:'FV-1037',who:'Ирина, Казань',items:[['venom',0,1],['wentii-aurea',1,1]],sum:3630,dlv:'post',st:'w',at:Date.now()-20*H1},
+ {no:'FV-1035',who:'Дмитрий, Санкт-Петербург',items:[['musa',0,1]],sum:1800,dlv:'self',st:'s',trk:'Готов к выдаче',at:Date.now()-50*H1}];
+var AST=ld('ast',{});
+function allOrders(){
+ var mine=S.orders.map(function(o){return {no:o.no,who:'Покупатель из приложения',items:o.items.map(function(i){return [i.id,i.v,i.q];}),sum:o.sum,dlv:o.dlv,st:'n',at:o.at};});
+ return mine.concat(DEMO.map(function(o){return JSON.parse(JSON.stringify(o));})).map(function(o){var a=AST[o.no];if(a){o.st=a.st;o.trk=a.trk;}return o;});}
+var STN={n:['Новый','n'],w:['Собираем',''],s:['Отправлен','s']};
+function dname(k){var d=DLV.filter(function(x){return x[0]===k;})[0];return d?d[1]:'';}
+function renderAdm(){
+ var L=allOrders();function cnt(s){return L.filter(function(o){return o.st===s;}).length;}
+ var h='<div class="anote">Этот экран видите только вы и Мария, покупатели его не видят. В демо всё хранится только на этом телефоне.</div>'+
+  '<div class="tiles"><div><b>'+cnt('n')+'</b>новых</div><div><b>'+cnt('w')+'</b>собрать</div><div><b>'+cnt('s')+'</b>отправлено</div></div>'+
+  '<div class="sec"><h2>Заказы</h2></div>';
+ h+=L.map(function(o){
+  var it=o.items.map(function(i){var p=byId(i[0]);return p?esc(p.name)+' · '+p.v[i[1]][0].replace(/ /g,' ')+(i[2]>1?' × '+i[2]:''):'';}).join('<br>');
+  var b=o.st==='n'?'<button data-ao="'+o.no+'" data-st="w">Принять в работу</button>':o.st==='w'?'<button data-ao="'+o.no+'" data-st="s">Отправлено</button>':'';
+  return '<div class="ao"><div class="h"><b>№ '+o.no+'</b><span class="st '+STN[o.st][1]+'">'+STN[o.st][0]+'</span></div>'+
+   '<div class="who">'+esc(o.who)+' · '+dname(o.dlv)+'</div><div class="it">'+it+'</div>'+
+   '<div class="row" style="padding-top:8px"><div class="pr">'+rub(o.sum)+'</div>'+(o.trk?'<small style="color:var(--mut)">'+esc(o.trk)+'</small>':'')+'</div>'+
+   '<div class="ft">'+b+'<button class="sec" data-wr="'+o.no+'">Написать</button></div></div>';}).join('');
+ h+='<div class="sec"><h2>Наличие</h2></div><div class="anote">Выключили — растение сразу помечается в каталоге «Продано».</div><div class="box" style="padding:4px 14px">'+
+  P.map(function(p){return '<div class="sw"><img src="'+ph(p,p.c,1)+'" alt=""><div class="m">'+esc(p.name)+'<small>'+(p.sold?'нет в наличии':'в наличии')+'</small></div><button class="tg'+(p.sold?'':' on')+'" data-stk="'+p.id+'" aria-label="Наличие"></button></div>';}).join('')+'</div>';
+ $('#abody').innerHTML=h;
+}
+var TH=ld('th',null)||[
+ {id:'t1',who:'Анна',city:'Москва',u:1,m:[['in','Здравствуйте! Nobilis розовая ещё есть в 6 см?',-180],['out','Добрый день! Да, осталось две. Могу снять видео конкретного растения.',-170],['in','Да, пожалуйста',-160]]},
+ {id:'t2',who:'Ирина',city:'Казань',u:0,m:[['in','Отправите в Казань при −15? Боюсь, замёрзнет.',-1500],['out','Да, утепляем: термопакет и грелка. Если растение пострадает в пути — заменим или вернём деньги.',-1490]]},
+ {id:'t3',who:'Дмитрий',city:'Санкт-Петербург',u:1,m:[['in','Можно забрать сегодня после 19?',-3000]]}];
+var curT=null;
+function hm(min){var t=new Date(Date.now()+min*60e3);return ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);}
+function dropCin(){var c=document.getElementById('cin');if(c)c.remove();}
+function renderMsg(){
+ $('#bar').style.display='none';dropCin();
+ if(!curT){
+  $('#mtop').innerHTML='<h1>Сообщения</h1>';
+  $('#mbody').innerHTML='<div class="anote">Покупатели пишут Марии через бота: их личные аккаунты не видны, ответ приходит покупателю в чат с ботом.</div>'+
+   TH.map(function(t){var l=t.m[t.m.length-1];return '<button class="th" data-th2="'+t.id+'"><span class="av">'+esc(t.who[0])+'</span><span class="m"><b>'+esc(t.who)+' · '+esc(t.city)+'</b><small>'+(l[0]==='out'?'Вы: ':'')+esc(l[1])+'</small></span>'+(t.u?'<span class="bd2">'+t.u+'</span>':'')+'</button>';}).join('');
+  return;}
+ var t=TH.filter(function(x){return x.id===curT;})[0];t.u=0;sv('th',TH);
+ $('#mtop').innerHTML='<button class="circ" data-mback aria-label="Назад"><svg><use href="#i-back"/></svg></button><h1 style="font-size:24px">'+esc(t.who)+' · '+esc(t.city)+'</h1>';
+ $('#mbody').innerHTML='<div class="chat">'+t.m.map(function(x){return '<div class="bub '+x[0]+'">'+esc(x[1])+'<small>'+hm(x[2])+'</small></div>';}).join('')+'</div>';
+ var c=document.createElement('div');c.className='cin';c.id='cin';c.innerHTML='<input id="cmsg" placeholder="Ответить покупателю" autocomplete="off"><button data-send aria-label="Отправить">➤</button>';document.body.appendChild(c);
+ window.scrollTo(0,document.body.scrollHeight);
+}
+function unread(){return TH.reduce(function(s,t){return s+(t.u||0);},0);}
+function vswMark(v){var w=$('#vsw');if(!isAdm){w.hidden=true;return;}w.hidden=false;document.body.classList.add('adm');
+ var c=v==='adm'||v==='msg'?v:'cat';
+ $$('#vsw button').forEach(function(b){b.classList.toggle('on',b.dataset.vw===c);});
+ var n=unread();$('#vsw [data-vw="msg"]').innerHTML='Сообщения'+(n?'<b>'+n+'</b>':'');}
+var _render=render;
+render=function(v){if(v!=='msg')dropCin();
+ if(v==='adm'){renderAdm();badge();}else if(v==='msg')renderMsg();else _render(v);vswMark(v);};
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[data-ext]');
+ if(a&&inTG&&/^https:\/\/t\.me\//.test(a.href)){e.preventDefault();e.stopPropagation();tgPost('web_app_open_tg_link',{path_full:a.href.replace('https://t.me','')});return;}
+ var t=e.target.closest('[data-cat],[data-vw],[data-ao],[data-stk],[data-th2],[data-mback],[data-send],[data-wr]');if(!t)return;var d=t.dataset;
+ if(d.cat){S.cat=d.cat;$$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.cat===d.cat);});renderCat();hap();return;}
+ if(d.vw){curT=null;show(d.vw,false);return;}
+ if(d.ao){var st=d.st,trk='';if(st==='s'){trk=prompt('Трек-номер посылки — покупатель увидит его в «Заказах»','');if(trk===null)return;trk=trk?'Трек '+trk:'';}
+  AST[d.ao]={st:st,trk:trk};sv('ast',AST);renderAdm();toast(st==='w'?'Заказ в работе — покупатель видит статус':'Отмечено: отправлен');hap('ok');return;}
+ if(d.stk){var p=byId(d.stk);p.sold=!p.sold;STK[p.id]=!p.sold;sv('stock',STK);renderAdm();toast(p.sold?'В каталоге теперь «Продано»':'Снова в наличии');hap();return;}
+ if(d.th2){curT=d.th2;renderMsg();vswMark('msg');return;}
+ if(d.mback!==undefined){curT=null;renderMsg();vswMark('msg');return;}
+ if(d.wr){var o=allOrders().filter(function(x){return x.no===d.wr;})[0];var nm=o?o.who.split(',')[0]:'';var tt=TH.filter(function(x){return x.who===nm;})[0];curT=tt?tt.id:null;show('msg',false);return;}
+ if(d.send!==undefined){var i=$('#cmsg');var v=(i.value||'').trim();if(!v)return;var th=TH.filter(function(x){return x.id===curT;})[0];th.m.push(['out',v,0]);sv('th',TH);renderMsg();toast('Ушло покупателю в чат с ботом');hap('ok');return;}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cmsg'){var b=document.querySelector('[data-send]');if(b)b.click();}});
+renderCat();vswMark('cat');
+})();
 </script>
 </body>
 </html>

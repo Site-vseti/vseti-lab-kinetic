@@ -20,7 +20,7 @@ body{width:540px;background:#e7e5df;font-family:Manrope,sans-serif;color:#1d1f1b
 var N={1:['Молоко','молочный фон, белые карточки с тонкой линией'],2:['Белый лист','чистый белый, без карточек, чёрные акценты'],3:['Шалфей','белый фон, карточки в светлом шалфейном тоне'],4:['Галерея','одна колонка, крупные фото и названия'],5:['Линия','тонкая сетка линий, прямые углы'],6:['Песок','песочный фон, фото без рамок, кофейный акцент'],7:['Терракота','молочный фон, тёплый акцент терракоты'],8:['Список','товары строками: фото слева, текст справа'],9:['Плитка','фото почти без зазоров, только название и цена'],10:['Центр','кремовый фон, всё по центру']};
 var q=new URLSearchParams(location.search),d=q.get('d')||'1',f=q.get('f')||'';
 document.getElementById('no').textContent=d;document.getElementById('nm').textContent=N[d][0];document.getElementById('ds').textContent=N[d][1];
-var src='index.html?d='+d+(f?'&f='+f:'');
+var src='index.html?d='+d+(f?'&f='+f:'')+'&x='+Date.now();
 var a=document.getElementById('a'),b=document.getElementById('b');
 a.src=src;b.src=src;
 b.onload=function(){try{b.contentWindow.openP('nobilis');}catch(e){}};

@@ -318,6 +318,13 @@ body.adm .top{padding-top:60px}
 .cin input{flex:1;height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 14px;outline:0;background:var(--bg)}
 .cin button{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:18px}
 .anote{margin:2px 18px 12px;font-size:12.5px;color:var(--mut)}
+.fq{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.fq summary{list-style:none;padding:13px 40px 13px 14px;font-weight:600;font-size:15px;position:relative;cursor:pointer}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";position:absolute;right:14px;top:10px;font-size:20px;color:var(--mut)}
+.fq[open] summary:after{content:"−"}
+.fq div{padding:0 14px 13px;font-size:14.5px;color:#3a3d36}
+.fq .ask{display:block;margin-top:6px;font-size:12.5px;color:#a2491f}
 .wsh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
 .wsh.on{display:flex}
 .wsh .in{width:100%;max-width:520px;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -355,6 +362,7 @@ body.adm .top{padding-top:60px}
  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16v10H9l-5 4z"/></symbol>
  <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
  <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM17 6.8v.1"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></symbol>
 </svg>
 
 <div class="vsw" id="vsw" hidden><button data-vw="cat">Покупатель</button><button data-vw="adm">Мария</button><button data-vw="msg">Сообщения</button></div>
@@ -385,6 +393,7 @@ body.adm .top{padding-top:60px}
   <div class="nums"><div><b>4 000+</b>подписчиков в Telegram</div><div><b>до −5 °C</b>отправляем зимой</div><div><b>24/7</b>заказ без переписки</div></div></div>
  <div class="sec"><h2>Мы на связи</h2></div>
  <div class="links">
+  <a href="#" data-faq><svg><use href="#i-help"/></svg><span>Частые вопросы<small>доставка, зима, уход, оплата</small></span><i>›</i></a>
   <a href="#" data-write><svg><use href="#i-chat"/></svg><span>Написать Марии<small>ответ придёт в чат с ботом</small></span><i>›</i></a>
   <a href="https://kristall2002-art.github.io/forma-verde/" data-ext><svg><use href="#i-globe"/></svg><span>Наш сайт<small>каталог, доставка, о питомнике</small></span><i>›</i></a>
   <a href="https://t.me/mariaformaverde" data-ext><svg><use href="#i-leaf"/></svg><span>Канал Марии<small>новинки, уход, жизнь питомника</small></span><i>›</i></a>
@@ -439,6 +448,12 @@ body.adm .top{padding-top:60px}
 <section class="view" id="v-ord">
  <div class="top"><h1>Мои заказы</h1></div>
  <div id="obody"></div>
+</section>
+
+<!-- частые вопросы -->
+<section class="view" id="v-faq">
+ <div class="top"><button class="circ" data-back aria-label="Назад"><svg><use href="#i-back"/></svg></button><h1>Частые вопросы</h1></div>
+ <div class="list" id="fqbody"></div>
 </section>
 
 <!-- кабинет Марии (видят только админы) -->
@@ -877,6 +892,8 @@ var TH=ld('th',null)||[
  {id:'t2',who:'Ирина',city:'Казань',u:0,m:[['in','Отправите в Казань при −15? Боюсь, замёрзнет.',-1500],['out','Да, утепляем: термопакет и грелка. Если растение пострадает в пути — заменим или вернём деньги.',-1490]]},
  {id:'t3',who:'Дмитрий',city:'Санкт-Петербург',u:1,m:[['in','Можно забрать сегодня после 19?',-3000]]}];
 var curT=null;
+var FAQ=[["Как доставляете?", "По всей России до пункта выдачи. Цену Почты России приложение считает сразу при оформлении — по индексу и размеру коробки. В Санкт-Петербурге можно забрать самому.", "какими службами отправляете (СДЭК, Ozon, Почта) и где самовывоз"], ["Сколько идёт посылка?", "Срок Почты России приложение показывает вместе с ценой, например Петербург → Москва около 2 дней.", "сроки по другим службам"], ["Когда отправите после оплаты?", "", "через сколько дней после оплаты отправляете и в какие дни недели"], ["Растение не замёрзнет зимой?", "В холод упаковываем в термопакет с грелкой — это отмечается при оформлении заказа.", "до какой температуры отправляете и что делаете в сильный мороз"], ["Что, если растение пришло повреждённым?", "Снимите, пожалуйста, видео распаковки и напишите Марии в приложении — разберёмся.", "условия замены или возврата: сроки, нужно ли видео распаковки"], ["Я получу именно то растение, что на фото?", "На фото — растение из питомника. Если экземпляров несколько, придёт такое же по размеру и рисунку.", "можно ли выбрать конкретный экземпляр и снять его видео перед отправкой"], ["Что значит «Ø 4 см» и «Ø 6 см»?", "Это диаметр горшка, в котором растение растёт сейчас: в 4 см — малыш, в 6 см — подросшее растение.", "примерная высота растения в каждом горшке"], ["Чем «свои растения» отличаются от импорта?", "Импорт привозим из Китая, и каждое растение проходит адаптацию у нас в Петербурге. Свои Мария выращивает сама из клубней.", ""], ["Как ухаживать после доставки?", "Дайте растению привыкнуть: светлое место без прямого солнца, полив, когда подсохнет верхний слой, без пересадки первые недели. Влажность для алоказий — от 60 %.", "свои советы по адаптации и пересадке"], ["Алоказии безопасны для кошек и собак?", "Нет: алоказии ядовиты для животных, если их погрызть. Ставьте растение туда, куда питомец не достанет.", ""], ["Как оплатить?", "По СБП или картой прямо в приложении — без переписки. Статус заказа и трек-номер видны в «Заказах».", ""], ["Как связаться с Марией?", "Кнопка «Написать Марии» в приложении: сообщение придёт ей, ответ — в чат с ботом Forma Verde.", ""]];
+function renderFaq(){$('#fqbody').innerHTML=FAQ.map(function(f){return '<details class="fq"><summary>'+esc(f[0])+'</summary><div>'+(f[1]?esc(f[1]):'')+(f[2]?'<span class="ask">Уточняем у Марии: '+esc(f[2])+'</span>':'')+'</div></details>';}).join('')+'<div class="anote" style="margin:10px 0">Не нашли ответ — нажмите «Написать Марии» на главной.</div>';}
 function hm(min){var t=new Date(Date.now()+min*60e3);return ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);}
 function dropCin(){var c=document.getElementById('cin');if(c)c.remove();}
 function renderMsg(){
@@ -899,7 +916,7 @@ function vswMark(v){var w=$('#vsw');if(!isAdm){w.hidden=true;return;}w.hidden=fa
  var n=unread();$('#vsw [data-vw="msg"]').innerHTML='Сообщения'+(n?'<b>'+n+'</b>':'');}
 var _render=render;
 render=function(v){if(v!=='msg')dropCin();
- if(v==='adm'){renderAdm();badge();}else if(v==='msg')renderMsg();else _render(v);vswMark(v);};
+ if(v==='adm'){renderAdm();badge();}else if(v==='msg')renderMsg();else if(v==='faq')renderFaq();else _render(v);vswMark(v);};
 document.addEventListener('click',function(e){
  var a=e.target.closest('a[data-ext]');
  if(a&&inTG&&/^https:\/\/t\.me\//.test(a.href)){e.preventDefault();e.stopPropagation();tgPost('web_app_open_tg_link',{path_full:a.href.replace('https://t.me','')});return;}
@@ -914,7 +931,8 @@ document.addEventListener('click',function(e){
  if(d.wr){var o=allOrders().filter(function(x){return x.no===d.wr;})[0];var nm=o?o.who.split(',')[0]:'';var tt=TH.filter(function(x){return x.who===nm;})[0];curT=tt?tt.id:null;show('msg',false);return;}
  if(d.send!==undefined){var i=$('#cmsg');var v=(i.value||'').trim();if(!v)return;var th=TH.filter(function(x){return x.id===curT;})[0];th.m.push(['out',v,0]);sv('th',TH);renderMsg();toast('Ушло покупателю в чат с ботом');hap('ok');return;}
 },true);
-document.addEventListener('click',function(e){var t=e.target.closest('[data-write],[data-wclose],[data-wsend]');if(!t)return;e.preventDefault();e.stopPropagation();
+document.addEventListener('click',function(e){var fq=e.target.closest('[data-faq]');if(fq){e.preventDefault();e.stopPropagation();show('faq',true);return;}
+ var t=e.target.closest('[data-write],[data-wclose],[data-wsend]');if(!t)return;e.preventDefault();e.stopPropagation();
  if(t.dataset.write!==undefined){$('#wsh').classList.add('on');setTimeout(function(){$('#wtx').focus();},150);return;}
  if(t.dataset.wclose!==undefined||t===$('#wsh')){$('#wsh').classList.remove('on');return;}
  var v=($('#wtx').value||'').trim();if(!v){toast('Напишите сообщение');return;}

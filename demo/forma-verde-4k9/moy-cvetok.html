@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f3f2e">
+<title>Мой цветок — Forma Verde (образец)</title>
+<link rel="icon" href="img/fv-logo-192.png">
+<style>
+@font-face{font-family:Corm;src:url(f/CormorantGaramond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Golos;src:url(f/GolosText.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2b22;--mut:#6d7a70;--g:#2f5d43;--gd:#1f3f2e;--leaf:#8fbf85;--sage:#e4ece0;--line:#e6e1d6;--gold:#b8955a;--err:#b4442f;--water:#3f7fb0;--wsoft:#e3eef6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.45 Golos,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{max-width:520px;margin:0 auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--g)}
+svg{display:block}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#3d7656 0%,var(--gd) 55%,#16301f 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 28px 28px}
+.demo{display:inline-block;font-size:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;color:#dfeee0}
+.logo{display:flex;align-items:center;gap:10px;margin-top:10px}
+.logo .mk{width:24px;height:34px;flex:none;background:#d6ead0;-webkit-mask:url(img/fv-tree.png) center/contain no-repeat;mask:url(img/fv-tree.png) center/contain no-repeat}
+.logo b{font:500 22px/1 Corm,Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font:600 34px/1.05 Corm,Georgia,serif;margin-top:12px}
+.hero p{color:#cfe3cf;font-size:13.5px;margin-top:4px}
+.mine{display:flex;gap:14px;margin-top:14px}
+.mine button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#dcebdc;width:66px}
+.mine i{width:58px;height:58px;border-radius:50%;background:#2a4a37 center/cover;border:2.5px solid transparent;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.mine button.on{color:#fff;font-weight:700}
+.mine button.on i{border-color:var(--gd);box-shadow:0 0 0 2.5px #a9d6a0}
+.card{background:var(--card);border-radius:22px;margin:14px 14px 0;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.h2{font:600 25px/1.1 Corm,Georgia,serif}
+.mut{color:var(--mut)}
+.small{font-size:12.5px}
+/* карточка растения */
+.pl{padding:0;overflow:hidden}
+.pl .ph{height:230px;background:#dfe7da center/cover;position:relative}
+.pl .ph .badge{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--g)}
+.pl .bd{padding:14px 16px 16px}
+.pl .kind{font-size:12.5px;color:var(--mut)}
+.pl .nm{font:600 30px/1.05 Corm,Georgia,serif;margin-top:2px}
+.pl .feat{font-size:13.5px;color:#3a4a3f;margin-top:8px}
+.season{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--sage);border-radius:14px;padding:10px 12px;font-size:13px}
+.season b{display:block;font-size:13.5px}
+.seg{display:flex;background:#fff;border-radius:99px;padding:3px;flex:none;margin-left:auto}
+.seg button{padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--g);color:#fff}
+/* счётчик */
+.cnt{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{width:118px;height:118px;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.ring .big{font-size:30px;font-weight:800;color:var(--water)}
+.ring .un{font-size:12px;color:var(--mut);margin-top:3px}
+.ring .due{font-size:15px;font-weight:800;color:var(--water)}
+.cnt .tx b{display:block;font-size:16px;margin-bottom:3px}
+.cnt .tx p{font-size:13px;color:var(--mut)}
+.rule{margin-top:12px;background:var(--wsoft);border-radius:14px;padding:10px 12px;font-size:13px;color:#24435a;display:flex;gap:10px}
+.rule svg{width:20px;height:20px;flex:none;margin-top:1px}
+/* сегодня */
+.task{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.task .ic svg{width:21px;height:21px}
+.task .b{flex:1;min-width:0}
+.task .b b{display:block;font-size:14.5px}
+.task .b p{font-size:13px;color:var(--mut);margin-top:2px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bt{height:42px;padding:0 16px;border-radius:13px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.bt svg{width:17px;height:17px}
+.bt.p{background:var(--water);color:#fff}
+.bt.s{background:var(--wsoft);color:#24435a}
+.bt.g{background:var(--sage);color:var(--g)}
+.bt.done{background:#eef4ea;color:var(--g);pointer-events:none}
+.tip{margin-top:12px;border-radius:14px;padding:11px 12px;font-size:13px;background:#f6efe1;color:#5e4a26}
+.tip b{display:block;margin-bottom:2px;font-size:13.5px}
+/* телеграм */
+.tg{background:#dfe9e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 6c-4 6-4 10 0 14c4-4 4-8 0-14z' fill='%23c8d8ca' fill-opacity='.6'/%3E%3C/svg%3E");border-radius:18px;padding:12px;margin-top:10px}
+.tg .who{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:#3d5546}
+.tg .who i{width:26px;height:26px;border-radius:50%;background:#fff url(img/fv-avatar.jpg) center/cover}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px;max-width:92%;white-space:pre-line}
+.bub .tm{display:block;text-align:right;font-size:11px;color:#9aa69d;margin-top:2px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;max-width:92%}
+.kb span{background:rgba(255,255,255,.75);border-radius:10px;text-align:center;font-size:13px;font-weight:600;padding:8px 4px;color:#2a6aa0}
+.kb span.w{grid-column:1/-1}
+/* календарь */
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calh button{width:36px;height:36px;border-radius:50%;background:var(--sage);display:grid;place-items:center}
+.calh button svg{width:16px;height:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:11px;color:var(--mut);text-align:center;padding-bottom:2px}
+.day{aspect-ratio:1/1.12;border-radius:12px;background:#f7f5ef;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;font-size:13px;font-weight:600;position:relative}
+.day.out{visibility:hidden}
+.day.past{color:#8b968e}
+.day.today{background:var(--g);color:#fff}
+.day.sel{box-shadow:0 0 0 2px var(--water)}
+.day .mk{display:flex;gap:2px;margin-top:4px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.day .mk i{width:7px;height:7px;border-radius:50%}
+.m-w{background:var(--water)}
+.m-c{border:1.5px solid var(--water);background:#fff}
+.m-d{background:#c9b48a}
+.m-r{background:#9aa69d}
+.m-l{background:var(--leaf)}
+.m-f{background:var(--gold)}
+.m-x{background:#cf9a8c}
+.day.today .m-c{background:transparent;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dinfo{margin-top:12px;background:#f7f5ef;border-radius:14px;padding:11px 12px;font-size:13.5px}
+.dinfo b{display:block;margin-bottom:4px}
+.dinfo div{display:flex;gap:8px;align-items:center;padding:2px 0}
+.dinfo div i{width:9px;height:9px;border-radius:50%;flex:none}
+/* что-то не так */
+.pr{border-top:1px solid var(--line)}
+.pr:first-of-type{border-top:0}
+.pr>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 0;font-weight:600;font-size:14.5px}
+.pr>button svg{width:18px;height:18px;margin-left:auto;flex:none;transition:transform .2s;color:var(--mut)}
+.pr.on>button svg{transform:rotate(180deg)}
+.pr .sym{width:34px;height:34px;border-radius:11px;background:#f6ece6;display:grid;place-items:center;flex:none}
+.pr .sym svg{width:19px;height:19px;margin:0;transform:none!important;color:#a0583f}
+.pr .ans{display:none;padding:0 0 14px 46px;font-size:13.5px;color:#34443a}
+.pr.on .ans{display:block}
+.pr .ans ol{padding-left:18px;margin-top:4px}
+.pr .ans li{margin-top:3px}
+.ask{display:flex;align-items:center;gap:10px;margin-top:6px;background:var(--sage);border-radius:14px;padding:12px;font-size:13.5px;width:100%;text-align:left}
+.ask svg{width:22px;height:22px;flex:none;color:var(--g)}
+/* правила */
+.rows div{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.rows div:first-child{border-top:0}
+.rows span{width:92px;flex:none;color:var(--mut)}
+.src{font-size:12px;color:var(--mut);margin-top:10px}
+/* дальше */
+.next div.it{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.next div.it:first-of-type{border-top:0}
+.next .when{width:84px;flex:none;font-weight:700;color:var(--g);font-size:13px}
+.next .shop{display:none;margin-top:5px;font-size:12.5px;font-weight:700;color:#8a6a32;background:#f6efe1;border-radius:99px;padding:3px 10px;width:max-content}
+.next.yes .shop{display:block}
+.sw{display:flex;align-items:center;gap:12px;margin-top:12px;background:#f7f5ef;border-radius:14px;padding:11px 12px;font-size:13px;width:100%;text-align:left}
+.sw i{width:44px;height:26px;border-radius:99px;background:#cfd6cf;position:relative;flex:none;transition:.2s}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on i{background:var(--g)}
+.sw.on i:after{left:21px}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin:18px 18px 0}
+.foot button{color:var(--g);text-decoration:underline;font-size:12px}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:rgba(29,43,34,.95);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;z-index:60;max-width:90%;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.ring.pop{animation:pulse .5s ease}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="demo">Образец · вымышленная покупка</span>
+  <div class="logo"><span class="mk"></span><b>Forma Verde</b></div>
+  <h1>Мой цветок</h1>
+  <p>Подскажем, что сделать сегодня, и напомним в Telegram</p>
+  <div class="mine" id="mine"></div>
+</header>
+
+<section class="card pl">
+  <div class="ph" id="ph"><span class="badge" id="badge"></span></div>
+  <div class="bd">
+    <div class="kind" id="kind"></div>
+    <div class="nm" id="nm"></div>
+    <div class="feat" id="feat"></div>
+    <div class="season">
+      <div><b id="sznT"></b><span id="sznS" class="mut"></span></div>
+      <div class="seg" id="seg"><button data-s="w">Зима</button><button data-s="s">Лето</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="cnt">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3eef6" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#3f7fb0" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" style="transition:stroke-dashoffset .6s ease"/></svg>
+      <div class="in" id="ringIn"></div>
+    </div>
+    <div class="tx"><b id="cntT"></b><p id="cntS"></p></div>
+  </div>
+  <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7fb0" stroke-width="2"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg><span>Поливаем не по календарю, а по земле: в день проверки опустите палец в грунт на 2–3 см. Сухо — полейте, влажно — подождите. Так цветок не зальют.</span></div>
+</section>
+
+<section class="card">
+  <div class="h2" id="todayT">Сегодня</div>
+  <div id="tasks" style="margin-top:6px"></div>
+  <div class="tip" id="adapt"></div>
+</section>
+
+<section class="card">
+  <div class="h2">Напоминание в Telegram</div>
+  <p class="small mut" style="margin-top:4px">Так придёт утром, в 10:00. Кнопки работают прямо в сообщении — открывать приложение не нужно.</p>
+  <div class="tg"><div class="who"><i></i>Forma Verde · бот магазина</div><div class="bub" id="tgText"></div><div class="kb" id="tgKb"></div></div>
+</section>
+
+<section class="card">
+  <div class="calh"><button id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div class="h2" id="calT"></div><button id="next" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i class="m-w"></i>полито</span><span><i class="m-c" style="border:1.5px solid #3f7fb0"></i>проверить землю</span><span><i class="m-d"></i>была влажной</span><span><i class="m-r"></i>повернуть горшок</span><span><i class="m-l"></i>протереть листья</span><span><i class="m-f"></i>подкормка</span><span><i class="m-x"></i>батарея и стекло</span></div>
+  <div class="dinfo" id="dinfo"></div>
+</section>
+
+<section class="card">
+  <div class="h2">Что-то не так?</div>
+  <p class="small mut" style="margin:4px 0 4px">Нажмите на то, что видите.</p>
+  <div id="probs"></div>
+  <button class="ask" id="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span><b>Не нашли своё?</b><br>Пришлите фото в бот — ответит Мария</span></button>
+</section>
+
+<section class="card">
+  <div class="h2" id="rulesT"></div>
+  <div class="rows" id="rules" style="margin-top:8px"></div>
+  <div class="src" id="src"></div>
+</section>
+
+<section class="card next" id="nextBox">
+  <div class="h2">Что дальше</div>
+  <div id="nextList" style="margin-top:6px"></div>
+  <button class="sw" id="sw"><i></i><span>Подсказывать, что из этого есть в Forma Verde. Без вашего согласия — только советы, без товаров.</span></button>
+</section>
+
+<div class="foot">Образец для показа: покупка, даты и отметки вымышленные, хранятся только на этом телефоне.<br><button id="reset">Начать образец заново</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var MS=864e5, KEY='fv-moy-cvetok-v1';
+function d0(x){var d=new Date(x);d.setHours(0,0,0,0);return d;}
+var TODAY=d0(new Date());
+function add(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return d0(r);}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function fromIso(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]);}
+function diff(a,b){return Math.round((d0(a)-d0(b))/MS);}
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var MONN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function dm(d){return d.getDate()+' '+MON[d.getMonth()];}
+function plural(n,a,b,c){n=Math.abs(n)%100;var m=n%10;return n>10&&n<20?c:m==1?a:m>1&&m<5?b:c;}
+
+/* Правила: RHS (алоказия), NC State Extension (алоказия, банан), Missouri Botanical Garden (банан); числа — из инструкций магазина. */
+var ALO_PROBS=[
+ ['Желтеют листья','<ol><li>Один нижний старый лист, а новые растут — это нормальная смена листьев: алоказия держит 3–5 листьев. Срежьте его, когда засохнет.</li><li>Желтеют несколько листьев и земля всё время мокрая — перелив. Не поливайте, пока верхние 2–3 см не просохнут, и слейте воду из поддона. Стебли у основания мягкие — пришлите фото Марии.</li><li>Растение стоит далеко от окна — может не хватать света: переставьте ближе, зимой поможет лампа.</li></ol>'],
+ ['Сохнут кончики и края листьев','Сухой воздух — чаще всего зимой, когда работают батареи. Отставьте горшок от батареи, поставьте рядом увлажнитель или поддон с мокрым керамзитом (дно горшка не в воде). Сухие края можно аккуратно подрезать, не задевая зелёное.'],
+ ['Мошки над землёй','Это почвенные мушки: они заводятся, когда земля долго мокрая. Дайте верхнему слою просохнуть, не оставляйте воду в поддоне, повесьте жёлтую клеевую ловушку. Если мушек много — средство от почвенных мушек по инструкции.'],
+ ['Светлые точки и паутинка снизу листа','Паутинный клещ — главный вредитель алоказий, любит сухой воздух. Отставьте растение от других, промойте листья тёплым душем с обеих сторон и обработайте средством от клещей по инструкции 2–3 раза с перерывом 5–7 дней.'],
+ ['Сбросила листья или поникла','Земля сухая — растению не хватило воды: полейте, через несколько часов листья поднимутся. Земля мокрая или стоит у холодного стекла — холод или перелив: переставьте в тепло и не поливайте до подсыхания. Зимой алоказия может сбросить листья и «уснуть» — клубень живой, весной пойдут новые листья.']];
+var MUSA_PROBS=[
+ ['Желтеет нижний лист','Банан быстро растёт и сбрасывает старые нижние листья — это нормально. Срежьте лист у основания, когда пожелтеет. Желтеют сразу несколько и земля мокрая — перелив: подождите, пока подсохнут верхние 2–3 см.'],
+ ['Буреют края листьев','Сухой воздух или батарея рядом. Переставьте подальше от батареи, поставьте увлажнитель или поддон с мокрым керамзитом. И проверьте, не пересыхает ли ком: банан любит, чтобы земля не высыхала целиком.'],
+ ['Лист рвётся полосками','Так устроен банан: лист рвётся вдоль жилок от сквозняка и касаний. Растению это не вредит. Уберите горшок с прохода и от форточки.'],
+ ['Мошки над землёй','Почвенные мушки — земля слишком долго мокрая. Дайте верхнему слою просохнуть, слейте воду из поддона, повесьте жёлтую клеевую ловушку. Если мушек много — средство от почвенных мушек по инструкции.'],
+ ['Светлые точки и паутинка','Паутинный клещ. Промойте листья тёплым душем с обеих сторон, поднимите влажность и обработайте средством от клещей по инструкции 2–3 раза с перерывом 5–7 дней.']];
+var SRC_ALO='Правила сверены с <a href="https://www.rhs.org.uk/plants/alocasia/growing-guide" target="_blank" rel="noopener">RHS</a> (Королевское садоводческое общество) и <a href="https://plants.ces.ncsu.edu/plants/alocasia/" target="_blank" rel="noopener">NC State Extension</a> (университет Северной Каролины).';
+var SRC_MUSA='Правила сверены с <a href="https://plants.ces.ncsu.edu/plants/musa-acuminata/" target="_blank" rel="noopener">NC State Extension</a> (университет Северной Каролины) и <a href="https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a529" target="_blank" rel="noopener">Missouri Botanical Garden</a> (ботанический сад Миссури).';
+var ALO_RULES={
+ s:[['Свет','яркий рассеянный, без прямого солнца — оно обжигает листья'],['Проверка земли','каждые 2 дня; сухие верхние 2–3 см — полить до капель из дна, через 15 минут слить поддон'],['Влажность','от 60 %: поддон с мокрым керамзитом или увлажнитель'],['Тепло','18–27 °C, не ниже 16 °C'],['Подкормка','с апреля по октябрь, раз в 3 недели, половина дозы удобрения для декоративно-лиственных']],
+ w:[['Свет','самое светлое окно; света мало — лампа для растений 10–12 часов в день'],['Проверка земли','каждые 3 дня: зимой земля сохнет медленнее. Сухие 2–3 см — полить понемногу'],['Влажность','батареи сушат воздух: увлажнитель или поддон, не ставить над батареей'],['Тепло','не ниже 16 °C, без холодного стекла и сквозняков'],['Подкормка','не нужна до апреля']]};
+var P={
+ wentii:{name:'Wentii',kind:'Алоказия · Ø 6 см',img:'178_2',av:'178_2_t',feat:'Идеальна для новичков: прощает небольшие ошибки с поливом и светом лучше других алоказий. Выращена у Марии из клубня.',
+  iv:{s:2,w:3},re:{s:1,w:2},feed:21,rules:ALO_RULES,probs:ALO_PROBS,src:SRC_ALO,
+  seed:[[-5,'got'],[-5,'dry'],[-3,'water']],
+  next:[['Весной','первая подкормка после зимы','Удобрение для декоративно-лиственных'],['Когда корни оплетут стаканчик','пересадка в горшок на 1–2 см шире, обычно весной','Горшок Ø 8 см и грунт для ароидных'],['Через год','Wentii станет пышным кустом — можно разделить и подарить','Подарочная упаковка']]},
+ venom:{name:'Venom',kind:'Коллекционная алоказия · Ø 6 см',img:'209_1',av:'209_1',feat:'Листья без пёстрых участков, поэтому Venom спокойнее переносит место потемнее, но в тени вытягивается. Пыль на листьях заметна — протирайте их раз в две недели.',
+  iv:{s:2,w:3},re:{s:1,w:2},feed:21,rules:ALO_RULES,probs:ALO_PROBS,src:SRC_ALO,
+  seed:[[-5,'got'],[-4,'water'],[-1,'dry']],
+  next:[['Весной','первая подкормка после зимы','Удобрение для декоративно-лиственных'],['Когда корни оплетут стаканчик','пересадка в горшок на 1–2 см шире','Горшок Ø 8 см и грунт для ароидных'],['Зимой','если света мало — лампа над растением','Лампа для растений']]},
+ musa:{name:'Musa Pink Variegated',kind:'Вариегатный банан · Ø 6 см',img:'217_1',av:'217_1',feat:'Банан быстро растёт и любит воду: ком не должен пересыхать целиком. Но стоячая вода в поддоне губит корни так же, как у любого растения.',
+  iv:{s:2,w:2},re:{s:1,w:1},feed:14,probs:MUSA_PROBS,src:SRC_MUSA,
+  rules:{s:[['Свет','максимум света: утреннее и вечернее солнце — хорошо, полуденное — через тюль'],['Проверка земли','каждые 2 дня; сухие верхние 2–3 см — полить обильно, слить поддон'],['Влажность','от 60 %; раз в две недели протирать листья или ополаскивать тёплым душем'],['Тепло','20–30 °C, не ниже 16 °C'],['Подкормка','с апреля по октябрь, раз в 2 недели, комплексное удобрение по инструкции']],
+   w:[['Свет','самая светлая комната и лампа для растений 10–12 часов в день'],['Проверка земли','каждые 2 дня: поливать реже и меньше, но ком не пересушивать'],['Влажность','подальше от батареи, поддон с мокрым керамзитом'],['Тепло','не ниже 16 °C, не ставить к холодному стеклу и под форточку'],['Подкормка','не нужна; если растёт под лампой — раз в месяц']]},
+  seed:[[-5,'got'],[-4,'water'],[-2,'water'],[0,'water']],
+  next:[['Весной','подкормки раз в 2 недели — банан много ест','Комплексное удобрение'],['Когда корни полезут в дырочки','пересадка на 2–3 см шире, у молодого банана — бывает несколько раз за сезон','Горшок Ø 9 см и универсальный грунт'],['Через полгода','банан станет главным растением в комнате — подумайте о месте и устойчивом кашпо','Кашпо']]}
+};
+var ORDER=['wentii','venom','musa'];
+var CHK=null;
+var S={};
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+ if(!S.v||S.start!==iso(TODAY)){S={v:1,start:iso(TODAY),cur:'wentii',szn:null,yes:false,log:{}};
+  ORDER.forEach(function(id){S.log[id]=P[id].seed.map(function(e){return [iso(add(TODAY,e[0])),e[1]];});});save();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function autoSzn(d){var m=d.getMonth();return m>=3&&m<=9?'s':'w';}
+function szn(){return S.szn||autoSzn(TODAY);}
+function cur(){return P[S.cur];}
+function log(){return S.log[S.cur];}
+function got(){var l=log();for(var i=0;i<l.length;i++)if(l[i][1]=='got')return fromIso(l[i][0]);return TODAY;}
+/* следующая проверка земли: после полива — через iv, после «ещё влажная» — через re */
+function nextCheck(z){z=z||szn();var p=cur(),l=log(),last=null;
+ for(var i=0;i<l.length;i++)if(l[i][1]=='water'||l[i][1]=='dry'||l[i][1]=='got')last=l[i];
+ if(!last)return TODAY;var d=fromIso(last[0]);
+ if(last[1]=='water')return add(d,p.iv[z]);if(last[1]=='dry')return add(d,p.re[z]);return add(d,1);}
+function lastWater(){var l=log(),r=null;for(var i=0;i<l.length;i++)if(l[i][1]=='water')r=fromIso(l[i][0]);return r;}
+function has(date,t){var s=iso(date),l=log();for(var i=0;i<l.length;i++)if(l[i][0]==s&&l[i][1]==t)return true;return false;}
+/* регулярные дела от дня получения */
+function periodic(date){var p=cur(),n=diff(date,got()),z=S.szn&&diff(date,TODAY)>=0?S.szn:autoSzn(date),r=[];
+ if(n<=0)return r;
+ if(n%7==5)r.push('rot');
+ if(n%14==13)r.push('wipe');
+ if(z=='w'&&n%7==2)r.push('heat');
+ if(z=='s'&&n>=30&&(n-30)%p.feed==0)r.push('feed');
+ return r;}
+var TT={
+ rot:{t:'Поверните горшок на четверть оборота',d:'Куст будет расти ровно, а не клониться к окну.',c:'m-r',bg:'#eef0ec',ic:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke="#6d7a70"/>'},
+ wipe:{t:'Протрите листья и загляните под них',d:'Мягкой влажной тканью с обеих сторон. Заодно проверьте, нет ли светлых точек и паутинки.',c:'m-l',bg:'#eef4ea',ic:'<path d="M5 19c0-8 5-13 14-14c0 9-5 14-14 14zm0 0l8-8" stroke="#4f8a5b"/>'},
+ heat:{t:'Проверьте место: батарея и стекло',d:'Зимой горшок не должен стоять над батареей и касаться холодного стекла.',c:'m-x',bg:'#f6ece6',ic:'<path d="M6 4v16M10 4v16M14 4v16M18 4v16M4 8h16M4 16h16" stroke="#a0583f"/>'},
+ feed:{t:'Подкормка',d:'Жидкое удобрение во влажный грунт, после полива.',c:'m-f',bg:'#f6efe1',ic:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" stroke="#b8955a"/>'}};
+var DROP='<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>';
+function ico(inner,bg){return '<div class="ic" style="background:'+bg+'"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">'+inner+'</svg></div>';}
+var $=function(id){return document.getElementById(id);};
+var calM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),selDay=TODAY;
+
+function render(){var p=cur(),z=szn();
+ $('mine').innerHTML=ORDER.map(function(id){return '<button data-id="'+id+'" class="'+(id==S.cur?'on':'')+'"><i style="background-image:url(img/'+P[id].av+'.jpg)"></i>'+(id=='musa'?'Банан':P[id].name)+'</button>';}).join('');
+ $('ph').style.backgroundImage='url(img/'+p.img+'.jpg)';
+ var n=diff(TODAY,got())+1;$('badge').textContent='У вас '+n+'-й день';
+ $('kind').textContent=p.kind;$('nm').textContent=p.name;$('feat').textContent=p.feat;
+ $('sznT').textContent=z=='w'?'Зимний уход':'Летний уход';
+ $('sznS').textContent=z=='w'?'растёт медленно — поливаем реже, без подкормок':'активный рост — чаще проверяем землю, подкармливаем';
+ [].forEach.call($('seg').children,function(b){b.className=b.dataset.s==z?'on':'';});
+ renderCount();renderToday();renderTg();renderCal();renderProbs();renderRules();renderNext();}
+
+function renderCount(){var nc=nextCheck(),lw=lastWater(),dd=diff(nc,TODAY),p=cur(),z=szn();
+ var total=p.iv[z],gone=lw?diff(TODAY,lw):total,frac=Math.max(0,Math.min(1,dd<=0?1:gone/(gone+dd)));
+ $('arc').style.strokeDashoffset=(326.7*(1-frac)).toFixed(1);
+ if(dd<=0){$('ringIn').innerHTML='<span class="due">Сегодня</span><span class="un">пора проверить</span>';
+  $('cntT').textContent=dd<0?'Проверить землю — уже '+(dd==-1?'вчера':(-dd)+' '+plural(-dd,'день','дня','дней')+' назад'):'Сегодня проверяем землю';
+  $('cntS').textContent='Палец в грунт на 2–3 см: сухо — полейте, влажно — не поливайте.';}
+ else{var now=new Date(),target=new Date(nc);target.setHours(10,0,0,0);var h=Math.max(0,Math.round((target-now)/36e5));
+  $('ringIn').innerHTML='<span class="big">'+dd+'</span><span class="un">'+plural(dd,'день','дня','дней')+'<br>до проверки</span>';
+  $('cntT').textContent='Проверка земли — '+(dd==1?'завтра':dm(nc));
+  $('cntS').textContent='Через '+h+' '+plural(h,'час','часа','часов')+'. '+(lw?'Последний полив — '+(diff(TODAY,lw)==0?'сегодня':dm(lw))+'.':'');}}
+
+function renderToday(){var p=cur(),nc=nextCheck(),dd=diff(nc,TODAY),h='';
+ $('todayT').textContent='Сегодня, '+dm(TODAY);
+ var watered=has(TODAY,'water'),dry=has(TODAY,'dry');
+ if(watered)h+='<div class="task">'+ico(DROP.replace('/>',' fill="#3f7fb0" stroke="#3f7fb0"/>'),'#e3eef6')+'<div class="b"><b>Полито</b><p>Следующая проверка — '+(diff(nc,TODAY)==1?'завтра':dm(nc))+'. До неё землю не трогаем.</p></div></div>';
+ else if(dry)h+='<div class="task">'+ico(DROP.replace('/>',' stroke="#3f7fb0"/>'),'#e3eef6')+'<div class="b"><b>Земля ещё влажная — не поливаем</b><p>Хорошо, что проверили. Посмотрим снова '+(diff(nc,TODAY)==1?'завтра':dm(nc))+'.</p></div></div>';
+ else if(dd<=0)h+='<div class="task">'+ico(DROP.replace('/>',' stroke="#3f7fb0"/>'),'#e3eef6')+'<div class="b"><b>Проверьте землю</b><p>Опустите палец в грунт на 2–3 см у края горшка.</p><div class="btns"><button class="bt p" data-a="water"><svg viewBox="0 0 24 24" fill="#fff">'+DROP+'</svg>Сухая — полито</button><button class="bt s" data-a="dry">Ещё влажная</button></div></div></div>';
+ else h+='<div class="task">'+ico(DROP.replace('/>',' stroke="#9aa69d"/>'),'#f2f1ec')+'<div class="b"><b>Землю сегодня не трогаем</b><p>Проверка — '+(dd==1?'завтра':dm(nc))+'. Лишний полив опаснее пропущенного.</p></div></div>';
+ periodic(TODAY).forEach(function(k){var t=TT[k],done=has(TODAY,k);
+  h+='<div class="task">'+ico(t.ic,t.bg)+'<div class="b"><b>'+t.t+'</b><p>'+t.d+'</p><div class="btns"><button class="bt '+(done?'done':'g')+'" data-a="'+k+'">'+(done?'Сделано':'Отметить')+'</button></div></div></div>';});
+ $('tasks').innerHTML=h;
+ var n=diff(TODAY,got());
+ if(n<14){$('adapt').style.display='';$('adapt').innerHTML='<b>Первые две недели — привыкание</b>Растение переехало, ему нужно время. Не пересаживайте и не подкармливайте до '+dm(add(got(),30))+'. Если пожелтеет один старый лист — это нормально. Осталось '+(14-n)+' '+plural(14-n,'день','дня','дней')+'.';}
+ else $('adapt').style.display='none';}
+
+function renderTg(){var p=cur(),nc=nextCheck(),dd=diff(nc,TODAY),nm=S.cur=='musa'?'банана':p.name,lines=[],kb=[];
+ if(dd<=0&&!has(TODAY,'water')&&!has(TODAY,'dry')){lines.push('— проверить землю: палец на 2–3 см. Сухая — полейте, влажная — не поливайте');kb=['Полито','Ещё влажная'];}
+ periodic(TODAY).forEach(function(k){if(!has(TODAY,k))lines.push('— '+TT[k].t.toLowerCase());});
+ if(lines.length){$('tgText').innerHTML='Доброе утро! Сегодня у '+nm+':\n'+lines.join('\n')+'<span class="tm">10:00</span>';
+  if(!kb.length)kb=['Сделано'];kb=kb.concat(['Напомнить вечером','Открыть «Мой цветок»']);
+  $('tgKb').innerHTML=kb.map(function(b,i){return '<span'+(i==kb.length-1&&kb.length%2?' class="w"':'')+'>'+b+'</span>';}).join('');}
+ else{$('tgText').innerHTML='Сегодня у '+nm+' всё сделано. Следующая проверка земли — '+(dd==1?'завтра':dm(nc))+'. В такие дни бот не пишет.<span class="tm">10:00</span>';$('tgKb').innerHTML='';}}
+
+function marks(date){var p=cur(),r=[],dd=diff(date,TODAY),s=iso(date);
+ log().forEach(function(e){if(e[0]==s){if(e[1]=='water')r.push('m-w');else if(e[1]=='dry')r.push('m-d');else if(TT[e[1]])r.push(TT[e[1]].c);}});
+ if(dd>=0&&!has(date,'water')){var nc=nextCheck(),z=szn(),c=nc;
+  if(diff(c,TODAY)<0)c=TODAY;
+  for(var k=0;k<60&&diff(c,date)<=0;k++){if(iso(c)==s){r.push('m-c');break;}c=add(c,p.iv[z]);}}
+ periodic(date).forEach(function(k){if(dd>=0&&!has(date,k))r.push(TT[k].c);else if(dd<0&&r.indexOf(TT[k].c)<0)r.push(TT[k].c);});
+ return r;}
+var LBL={'m-w':'полито','m-d':'земля была влажной — не поливали','m-c':'проверить землю','m-r':'повернуть горшок','m-l':'протереть листья','m-f':'подкормка','m-x':'батарея и стекло'};
+function renderCal(){var y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),h='';
+ $('calT').textContent=MONN[m]+(y!=TODAY.getFullYear()?' '+y:'');
+ ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(w){h+='<div class="wd">'+w+'</div>';});
+ for(var i=0;i<off;i++)h+='<div class="day out"></div>';
+ for(var d=1;d<=days;d++){var dt=new Date(y,m,d),dd=diff(dt,TODAY),g=diff(dt,got()),mk=g>=0?marks(dt):[];
+  h+='<button class="day'+(dd<0?' past':'')+(dd==0?' today':'')+(iso(dt)==iso(selDay)?' sel':'')+'" data-d="'+iso(dt)+'">'+d+'<span class="mk">'+mk.map(function(c){return '<i class="'+c+'"></i>';}).join('')+'</span></button>';}
+ $('cal').innerHTML=h;renderDay();}
+function renderDay(){var dt=selDay,dd=diff(dt,TODAY),g=diff(dt,got()),mk=g>=0?marks(dt):[],t=(dd==0?'Сегодня, ':dd==1?'Завтра, ':'')+dm(dt);
+ if(g==0)mk=['got'].concat(mk);
+ $('dinfo').innerHTML='<b>'+t+'</b>'+(g<0?'<span class="mut">Растение ещё не у вас.</span>':mk.length?mk.map(function(c){return c=='got'?'<div><i style="background:#2f5d43"></i>растение приехало</div>':'<div><i class="'+c+'"'+(c=='m-c'?' style="border:1.5px solid #3f7fb0"':'')+'></i>'+LBL[c]+(dd<0&&c!='m-w'&&c!='m-d'?' — сделано':'')+'</div>';}).join(''):'<span class="mut">Дел нет — отдых.</span>');}
+
+function renderProbs(){$('probs').innerHTML=cur().probs.map(function(x,i){return '<div class="pr"><button data-p="'+i+'"><span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c0-8 5-13 14-14c0 9-5 14-14 14z"/><path d="M9 15l3-3"/></svg></span>'+x[0]+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans">'+x[1]+'</div></div>';}).join('');}
+function renderRules(){var p=cur(),z=szn();$('rulesT').textContent=(z=='w'?'Уход зимой':'Уход летом')+' — '+(S.cur=='musa'?'банан':p.name);
+ $('rules').innerHTML=p.rules[z].map(function(r){return '<div><span>'+r[0]+'</span><b style="font-weight:500">'+r[1]+'</b></div>';}).join('');
+ $('src').innerHTML=p.src+' Зима — с ноября по март, лето — с апреля по октябрь.';}
+function renderNext(){var p=cur();$('nextBox').className='card next'+(S.yes?' yes':'');$('sw').className='sw'+(S.yes?' on':'');
+ $('nextList').innerHTML=p.next.map(function(x){return '<div class="it"><div class="when">'+x[0]+'</div><div>'+x[1]+'<span class="shop">Есть в Forma Verde: '+x[2].toLowerCase()+'</span></div></div>';}).join('');}
+
+var tt;function toast(s){var e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on');},2600);}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.id){S.cur=b.dataset.id;save();selDay=TODAY;calM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);render();window.scrollTo({top:0,behavior:'smooth'});return;}
+ if(b.dataset.s){S.szn=b.dataset.s==autoSzn(TODAY)?null:b.dataset.s;save();render();toast(b.dataset.s=='w'?'Показываем зимний уход':'Показываем летний уход: так приложение перестроится в апреле');return;}
+ if(b.dataset.a){var a=b.dataset.a;log().push([iso(TODAY),a]);save();
+  if(a=='water'){render();$('ring').classList.remove('pop');void $('ring').offsetWidth;$('ring').classList.add('pop');toast('Записали полив. Следующая проверка — '+dm(nextCheck()));}
+  else if(a=='dry'){render();toast('Не поливаем. Посмотрим снова '+dm(nextCheck()));}
+  else{render();toast('Отмечено');}return;}
+ if(b.dataset.d){selDay=fromIso(b.dataset.d);renderCal();return;}
+ if(b.dataset.p!=null){b.parentNode.classList.toggle('on');return;}
+ if(b.id=='prev'){calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal();return;}
+ if(b.id=='next'){calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal();return;}
+ if(b.id=='sw'){S.yes=!S.yes;save();renderNext();toast(S.yes?'Будем подсказывать товары к советам':'Только советы, без товаров');return;}
+ if(b.id=='ask'){toast('В магазине здесь откроется бот: фото уйдёт Марии');return;}
+ if(b.id=='reset'){localStorage.removeItem(KEY);load();selDay=TODAY;render();toast('Образец начат заново');return;}
+});
+load();render();
+})();
+</script>
+</body>
+</html>

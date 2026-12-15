@@ -35,7 +35,7 @@ svg{display:block}
 .small{font-size:12.5px}
 /* карточка растения */
 .pl{padding:0;overflow:hidden}
-.pl .ph{height:230px;background:#dfe7da center/cover;position:relative}
+.pl .ph{height:200px;background:#dfe7da center/cover no-repeat;position:relative}
 .pl .ph .badge{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--g)}
 .pl .bd{padding:14px 16px 16px}
 .pl .kind{font-size:12.5px;color:var(--mut)}
@@ -48,12 +48,12 @@ svg{display:block}
 .seg button.on{background:var(--g);color:#fff}
 /* счётчик */
 .cnt{display:flex;align-items:center;gap:16px}
-.ring{position:relative;width:118px;height:118px;flex:none}
-.ring svg{width:118px;height:118px;transform:rotate(-90deg)}
-.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.ring{position:relative;width:126px;height:126px;flex:none}
+.ring svg{width:126px;height:126px;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
 .ring .big{font-size:30px;font-weight:800;color:var(--water)}
-.ring .un{font-size:12px;color:var(--mut);margin-top:3px}
-.ring .due{font-size:15px;font-weight:800;color:var(--water)}
+.ring .un{font-size:11px;color:var(--mut);margin-top:3px}
+.ring .due{font-size:17px;font-weight:800;color:var(--water)}
 .cnt .tx b{display:block;font-size:16px;margin-bottom:3px}
 .cnt .tx p{font-size:13px;color:var(--mut)}
 .rule{margin-top:12px;background:var(--wsoft);border-radius:14px;padding:10px 12px;font-size:13px;color:#24435a;display:flex;gap:10px}
@@ -257,15 +257,15 @@ var ALO_RULES={
  s:[['Свет','яркий рассеянный, без прямого солнца — оно обжигает листья'],['Проверка земли','каждые 2 дня; сухие верхние 2–3 см — полить до капель из дна, через 15 минут слить поддон'],['Влажность','от 60 %: поддон с мокрым керамзитом или увлажнитель'],['Тепло','18–27 °C, не ниже 16 °C'],['Подкормка','с апреля по октябрь, раз в 3 недели, половина дозы удобрения для декоративно-лиственных']],
  w:[['Свет','самое светлое окно; света мало — лампа для растений 10–12 часов в день'],['Проверка земли','каждые 3 дня: зимой земля сохнет медленнее. Сухие 2–3 см — полить понемногу'],['Влажность','батареи сушат воздух: увлажнитель или поддон, не ставить над батареей'],['Тепло','не ниже 16 °C, без холодного стекла и сквозняков'],['Подкормка','не нужна до апреля']]};
 var P={
- wentii:{name:'Wentii',kind:'Алоказия · Ø 6 см',img:'178_2',av:'178_2_t',feat:'Идеальна для новичков: прощает небольшие ошибки с поливом и светом лучше других алоказий. Выращена у Марии из клубня.',
+ wentii:{name:'Wentii',kind:'Алоказия · Ø 6 см',img:'178_0',av:'178_0',pos:'center 80%',feat:'Идеальна для новичков: прощает небольшие ошибки с поливом и светом лучше других алоказий. Выращена у Марии из клубня.',
   iv:{s:2,w:3},re:{s:1,w:2},feed:21,rules:ALO_RULES,probs:ALO_PROBS,src:SRC_ALO,
   seed:[[-5,'got'],[-5,'dry'],[-3,'water']],
   next:[['Весной','первая подкормка после зимы','Удобрение для декоративно-лиственных'],['Когда корни оплетут стаканчик','пересадка в горшок на 1–2 см шире, обычно весной','Горшок Ø 8 см и грунт для ароидных'],['Через год','Wentii станет пышным кустом — можно разделить и подарить','Подарочная упаковка']]},
- venom:{name:'Venom',kind:'Коллекционная алоказия · Ø 6 см',img:'209_1',av:'209_1',feat:'Листья без пёстрых участков, поэтому Venom спокойнее переносит место потемнее, но в тени вытягивается. Пыль на листьях заметна — протирайте их раз в две недели.',
+ venom:{name:'Venom',kind:'Коллекционная алоказия · Ø 6 см',img:'209_1',av:'209_1',pos:'center 45%',feat:'Листья без пёстрых участков, поэтому Venom спокойнее переносит место потемнее, но в тени вытягивается. Пыль на листьях заметна — протирайте их раз в две недели.',
   iv:{s:2,w:3},re:{s:1,w:2},feed:21,rules:ALO_RULES,probs:ALO_PROBS,src:SRC_ALO,
   seed:[[-5,'got'],[-4,'water'],[-1,'dry']],
   next:[['Весной','первая подкормка после зимы','Удобрение для декоративно-лиственных'],['Когда корни оплетут стаканчик','пересадка в горшок на 1–2 см шире','Горшок Ø 8 см и грунт для ароидных'],['Зимой','если света мало — лампа над растением','Лампа для растений']]},
- musa:{name:'Musa Pink Variegated',kind:'Вариегатный банан · Ø 6 см',img:'217_1',av:'217_1',feat:'Банан быстро растёт и любит воду: ком не должен пересыхать целиком. Но стоячая вода в поддоне губит корни так же, как у любого растения.',
+ musa:{name:'Musa Pink Variegated',kind:'Вариегатный банан · Ø 6 см',img:'217_3',av:'217_3',pos:'center 40%',feat:'Банан быстро растёт и любит воду: ком не должен пересыхать целиком. Но стоячая вода в поддоне губит корни так же, как у любого растения.',
   iv:{s:2,w:2},re:{s:1,w:1},feed:14,probs:MUSA_PROBS,src:SRC_MUSA,
   rules:{s:[['Свет','максимум света: утреннее и вечернее солнце — хорошо, полуденное — через тюль'],['Проверка земли','каждые 2 дня; сухие верхние 2–3 см — полить обильно, слить поддон'],['Влажность','от 60 %; раз в две недели протирать листья или ополаскивать тёплым душем'],['Тепло','20–30 °C, не ниже 16 °C'],['Подкормка','с апреля по октябрь, раз в 2 недели, комплексное удобрение по инструкции']],
    w:[['Свет','самая светлая комната и лампа для растений 10–12 часов в день'],['Проверка земли','каждые 2 дня: поливать реже и меньше, но ком не пересушивать'],['Влажность','подальше от батареи, поддон с мокрым керамзитом'],['Тепло','не ниже 16 °C, не ставить к холодному стеклу и под форточку'],['Подкормка','не нужна; если растёт под лампой — раз в месяц']]},
@@ -310,8 +310,8 @@ var $=function(id){return document.getElementById(id);};
 var calM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),selDay=TODAY;
 
 function render(){var p=cur(),z=szn();
- $('mine').innerHTML=ORDER.map(function(id){return '<button data-id="'+id+'" class="'+(id==S.cur?'on':'')+'"><i style="background-image:url(img/'+P[id].av+'.jpg)"></i>'+(id=='musa'?'Банан':P[id].name)+'</button>';}).join('');
- $('ph').style.backgroundImage='url(img/'+p.img+'.jpg)';
+ $('mine').innerHTML=ORDER.map(function(id){return '<button data-id="'+id+'" class="'+(id==S.cur?'on':'')+'"><i style="background-image:url(img/'+P[id].av+'.jpg);background-position:'+P[id].pos+'"></i>'+(id=='musa'?'Банан':P[id].name)+'</button>';}).join('');
+ $('ph').style.backgroundImage='url(img/'+p.img+'.jpg)';$('ph').style.backgroundPosition=p.pos;
  var n=diff(TODAY,got())+1;$('badge').textContent='У вас '+n+'-й день';
  $('kind').textContent=p.kind;$('nm').textContent=p.name;$('feat').textContent=p.feat;
  $('sznT').textContent=z=='w'?'Зимний уход':'Летний уход';
@@ -322,7 +322,7 @@ function render(){var p=cur(),z=szn();
 function renderCount(){var nc=nextCheck(),lw=lastWater(),dd=diff(nc,TODAY),p=cur(),z=szn();
  var total=p.iv[z],gone=lw?diff(TODAY,lw):total,frac=Math.max(0,Math.min(1,dd<=0?1:gone/(gone+dd)));
  $('arc').style.strokeDashoffset=(326.7*(1-frac)).toFixed(1);
- if(dd<=0){$('ringIn').innerHTML='<span class="due">Сегодня</span><span class="un">пора проверить</span>';
+ if(dd<=0){$('ringIn').innerHTML='<span class="due">Сегодня</span><span class="un">пора<br>проверить</span>';
   $('cntT').textContent=dd<0?'Проверить землю — уже '+(dd==-1?'вчера':(-dd)+' '+plural(-dd,'день','дня','дней')+' назад'):'Сегодня проверяем землю';
   $('cntS').textContent='Палец в грунт на 2–3 см: сухо — полейте, влажно — не поливайте.';}
  else{var now=new Date(),target=new Date(nc);target.setHours(10,0,0,0);var h=Math.max(0,Math.round((target-now)/36e5));
@@ -345,7 +345,7 @@ function renderToday(){var p=cur(),nc=nextCheck(),dd=diff(nc,TODAY),h='';
  else $('adapt').style.display='none';}
 
 function renderTg(){var p=cur(),nc=nextCheck(),dd=diff(nc,TODAY),nm=S.cur=='musa'?'банана':p.name,lines=[],kb=[];
- if(dd<=0&&!has(TODAY,'water')&&!has(TODAY,'dry')){lines.push('— проверить землю: палец на 2–3 см. Сухая — полейте, влажная — не поливайте');kb=['Полито','Ещё влажная'];}
+ if(dd<=0&&!has(TODAY,'water')&&!has(TODAY,'dry')){lines.push('— проверьте землю: палец на 2–3 см. Сухая — полейте, влажная — не поливайте');kb=['Полито','Ещё влажная'];}
  periodic(TODAY).forEach(function(k){if(!has(TODAY,k))lines.push('— '+TT[k].t.toLowerCase());});
  if(lines.length){$('tgText').innerHTML='Доброе утро! Сегодня у '+nm+':\n'+lines.join('\n')+'<span class="tm">10:00</span>';
   if(!kb.length)kb=['Сделано'];kb=kb.concat(['Напомнить вечером','Открыть «Мой цветок»']);

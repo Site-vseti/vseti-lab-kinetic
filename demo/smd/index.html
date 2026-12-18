@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
 <meta name="theme-color" content="#ffffff">
 <title>СМД+ — запись к врачу (показ)</title>
 <style>
@@ -183,7 +184,7 @@ function drawTabs(){
   TABS.innerHTML=L.map(function(x){return '<button type="button" data-tab="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+ic(x[2])+'<span>'+x[1]+'</span></button>';}).join('');
 }
 function vHome(){
-  var pr=(D.promos||[]).map(function(p){return '<div class="promo">'+esc(p)+'</div>';}).join('');
+  var pr=(D.promos||[]).map(function(p){return '<div class="promo">'+esc(p).replace(/(\d) (?=\d|₽|руб)/g,'$1\u00A0').replace(/(\d) (?=\d|₽|руб)/g,'$1\u00A0')+'</div>';}).join('');
   return '<div class="hero"><h1>СМД+ — стоматология и медицинская диагностика</h1>'+
    '<p class="m">Коломяжский пр.,&nbsp;20 · м.&nbsp;«Пионерская» · ежедневно 9:00–21:00</p>'+
    '<div class="gap"></div><button type="button" class="btn" data-act="rec">Записаться к врачу</button></div>'+

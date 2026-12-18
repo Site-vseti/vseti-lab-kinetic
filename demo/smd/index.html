@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>СМД+ — запись к врачу (показ)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#EAF7E6;overflow-x:hidden}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2b36}
+:root{--b:#41A0DA;--bd:#2b86bf;--g:#D7EFCF;--g2:#EAF7E6;--t:#1d2b36;--m:#5d6f7c;--ln:#dfe9ea;--bar:34px;--tab:62px}
+.col{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;position:relative;overflow-x:hidden}
+.demo{position:sticky;top:0;z-index:30;height:var(--bar);background:#1d2b36;color:#fff;font-size:12px;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;padding-top:env(safe-area-inset-top);box-sizing:content-box}
+main{padding:16px 16px calc(var(--tab) + 24px + env(safe-area-inset-bottom))}
+h1{font-size:22px;line-height:1.2;margin:4px 0 8px}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:16px;margin:0}
+p{margin:0 0 8px}
+.m{color:var(--m);font-size:14px}
+.nw{white-space:nowrap}
+a{color:var(--bd)}
+button{font:inherit;color:inherit}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;border:0;border-radius:14px;background:var(--b);color:#fff;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;padding:10px 16px;text-align:center}
+.btn:active{background:var(--bd)}
+.btn[disabled]{background:#b9d9ec;cursor:default}
+.btn.sec{background:var(--g);color:#1d4a2a}
+.btn.sec:active{background:#c5e5bb}
+.hero{background:linear-gradient(160deg,var(--g2),var(--g));border-radius:20px;padding:20px 16px;margin-bottom:14px}
+.hero .m{color:#3d5a45}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 20px}
+.tile{display:flex;align-items:center;gap:10px;min-height:56px;border:1px solid var(--ln);background:#fff;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--t);font-weight:600;cursor:pointer;text-align:left;width:100%}
+.tile svg{flex:none;width:26px;height:26px;stroke:var(--b);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.promo{background:var(--g2);border-left:4px solid var(--b);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:500;overflow-wrap:anywhere}
+.card{border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
+.doc{display:flex;gap:12px;align-items:flex-start}
+.ph{flex:none;width:68px;height:68px;border-radius:50%;background:var(--g);object-fit:cover;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#2f6a3c;font-weight:700;font-size:22px}
+.doc .in{min-width:0;flex:1}
+.doc .nm{font-weight:700;overflow-wrap:anywhere}
+.doc .rl{color:var(--m);font-size:14px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{background:var(--g2);color:#2f6a3c;border-radius:999px;font-size:13px;padding:3px 10px}
+.tag.w{background:#fff3d6;color:#8a5a00}
+.pick{width:100%;text-align:left;cursor:pointer}
+.steps{display:flex;gap:4px;margin:0 0 6px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--g)}
+.steps i.on{background:var(--b)}
+.back{min-height:44px;border:0;background:none;color:var(--bd);font-weight:600;font-size:16px;padding:0 8px 0 0;cursor:pointer}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:76px;padding:8px 14px;border:1.5px solid var(--b);background:#fff;color:var(--bd);border-radius:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:active,.chip.on{background:var(--b);color:#fff}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:14px;color:var(--m);margin-bottom:4px}
+.fld input{width:100%;min-height:48px;border:1.5px solid #c9dbe3;border-radius:12px;padding:8px 12px;font-size:16px;background:#fff;color:var(--t)}
+.fld input:focus{outline:2px solid var(--b);border-color:var(--b)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;min-height:44px}
+.chk input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--b)}
+.note{background:#fff3d6;color:#6b4a00;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0 14px}
+.info{background:var(--g2);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;margin:8px auto 12px}
+.ok svg{width:34px;height:34px;stroke:#2f8a45;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.search{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:20;background:#fff;margin:0 -16px 10px;padding:8px 16px;border-bottom:1px solid var(--ln)}
+.search input{width:100%;min-height:48px;border:1.5px solid #c9dbe3;border-radius:12px;padding:8px 12px;font-size:16px;color:var(--t)}
+.search input:focus{outline:2px solid var(--b);border-color:var(--b)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0;flex:1;overflow-wrap:anywhere}
+.row .pr{flex:none;font-weight:700;white-space:nowrap;color:#1d4a6a}
+.row .du{font-size:13px;color:var(--m)}
+.acc{border:1px solid var(--ln);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.acc>button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border:0;background:var(--g2);text-align:left;font-weight:600;cursor:pointer}
+.acc>button span.c{flex:none;background:#fff;border-radius:999px;font-size:13px;padding:2px 10px;color:var(--m);font-weight:500}
+.acc .bd{padding:0 14px;display:none}
+.acc.open .bd{display:block}
+.empty{color:var(--m);text-align:center;padding:20px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{min-height:var(--tab);height:var(--tab);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--m);cursor:pointer;padding:0 2px}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--b);font-weight:700}
+.map{width:100%;height:300px;border:0;border-radius:14px;margin:12px 0;background:var(--g2)}
+.kv{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.kv b{flex:none;width:84px;color:var(--m);font-weight:500}
+.kv div{min-width:0;overflow-wrap:anywhere}
+.tel{display:flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap}
+.gap{height:10px}
+</style>
+</head>
+<body>
+<div class="col">
+<div class="demo">Показ от веб-агентства «Всети» · запись в клинику не уходит</div>
+<main id="app"><p class="empty">Загрузка…</p></main>
+<div class="tabs"><nav id="tabs" aria-label="Разделы"></nav></div>
+</div>
+<script>
+(function(){
+'use strict';
+var H=location.hash||'';
+var inTG=/tgWebApp(Data|Platform|Version)=/.test(H)||!!window.TelegramWebviewProxy;
+function tgPost(t,d){
+  d=d||{};
+  try{
+    if(window.TelegramWebviewProxy&&window.TelegramWebviewProxy.postEvent){window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true;}
+    if(window.external&&'notify' in window.external){window.external.notify(JSON.stringify({eventType:t,eventData:d}));return true;}
+    if(window.parent&&window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'*');return true;}
+  }catch(e){}
+  return false;
+}
+if(inTG){
+  tgPost('web_app_ready');tgPost('web_app_expand');
+  tgPost('web_app_set_header_color',{color:'#ffffff'});tgPost('web_app_set_background_color',{color:'#ffffff'});
+  tgPost('web_app_set_bottom_bar_color',{color:'#ffffff'});tgPost('web_app_setup_swipe_behavior',{allow_vertical_swipe:false});
+}
+var wa=inTG?{openLink:function(u){if(!tgPost('web_app_open_link',{url:u}))throw 0;}}:null;
+var mx=null;
+function mxInit(){try{var m=window.WebApp;if(m&&(m.initData||m.platform)){mx=m;try{mx.ready();}catch(e){}}}catch(e){}}
+if(!inTG&&/WebAppData=/.test(location.hash||'')){
+  try{var ms=document.createElement('script');ms.src='https://st.max.ru/js/max-web-app.js';ms.onload=mxInit;document.head.appendChild(ms);}catch(e){}
+}
+function openExt(u){
+  try{
+    if(mx&&typeof mx.openLink==='function'){mx.openLink(u);return;}
+    if(inTG&&wa){wa.openLink(u);return;}
+  }catch(e){}
+  window.open(u,'_blank','noopener');
+}
+
+var APP=document.getElementById('app'),TABS=document.getElementById('tabs');
+var D=null,tab='home',S={step:0,dir:null,doc:null,day:null,time:null,noslots:false,name:'',phone:'',agree:false},q='',open={};
+var PHONE1='+7 (812) 250-54-25',PHONE2='+7 (969) 204-16-39';
+var MAP='https://yandex.ru/maps/org/smd_/146619498025/',SITE='https://cmd.spb.ru/',POL='https://vseti-site.ru/politika.html';
+var IC={
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+ rec:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 13v4M10 15h4"/>',
+ price:'<path d="M20.5 13.2 13.2 20.5a2 2 0 0 1-2.8 0L3.5 13.6V3.5h10.1l6.9 6.9a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.3"/>',
+ doc:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',
+ pin:'<path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ gift:'<rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M12 9v11M3.5 13h17M12 9c-3 0-5-1-5-3s3-2.5 5 3c2-5.5 5-5 5-3s-2 3-5 3Z"/>',
+ call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function nb(s){return esc(s).replace(/ /g,' ');}
+function ini(n){var p=String(n).split(' ');return (p[0]||'?').charAt(0)+(p[1]||'').charAt(0);}
+function parts(d){var a=d.split('.');return new Date(+a[2],+a[1]-1,+a[0]);}
+var WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+function dayLbl(d){return WD[parts(d).getDay()]+', '+d.slice(0,5);}
+function dayFull(d){return WD[parts(d).getDay()]+', '+d;}
+function sortDays(o){return Object.keys(o||{}).filter(function(k){return o[k]&&o[k].length;}).sort(function(a,b){return parts(a)-parts(b);});}
+function hasSlots(d){return sortDays(d.slots).length>0;}
+function isStom(d){return /стоматолог/i.test(d.prof);}
+function isUro(d){return /уролог|ультразвук/i.test(d.prof);}
+function role(d){
+  return d.prof;
+}
+function photo(d){
+  return '<div class="ph"><img src="'+esc(d.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(ini(d.name))+'\'" style="width:100%;height:100%;object-fit:cover;display:block"></div>';
+}
+function docInfo(d,withTags){
+  var t='';
+  if(d.stag)t+='<span class="tag">Стаж '+nb(d.stag)+'</span>';
+  if(d.price)t+='<span class="tag">Первичный приём '+nb(d.price)+'</span>';
+  if(!hasSlots(d))t+='<span class="tag w">по звонку</span>';
+  return '<div class="in"><div class="nm">'+esc(d.name)+'</div><div class="rl">'+esc(role(d))+'</div>'+(withTags!==false&&t?'<div class="tags">'+t+'</div>':'')+'</div>';
+}
+
+function render(){
+  var h='';
+  if(!D){APP.innerHTML='<p class="empty">Загрузка…</p>';}
+  else if(tab==='home')h=vHome();
+  else if(tab==='rec')h=vRec();
+  else if(tab==='price')h=vPrice();
+  else if(tab==='docs')h=vDocs();
+  else h=vCont();
+  if(D)APP.innerHTML=h;
+  drawTabs();
+  if(D&&tab==='price')drawSearch();
+}
+function drawTabs(){
+  var L=[['home','Главная','home'],['rec','Запись','rec'],['price','Цены','price'],['docs','Врачи','doc'],['cont','Контакты','pin']];
+  TABS.innerHTML=L.map(function(x){return '<button type="button" data-tab="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+ic(x[2])+'<span>'+x[1]+'</span></button>';}).join('');
+}
+function vHome(){
+  var pr=(D.promos||[]).map(function(p){return '<div class="promo">'+esc(p)+'</div>';}).join('');
+  return '<div class="hero"><h1>СМД+ — стоматология и медицинская диагностика</h1>'+
+   '<p class="m">Коломяжский пр.,&nbsp;20 · м.&nbsp;«Пионерская» · ежедневно 9:00–21:00</p>'+
+   '<div class="gap"></div><button type="button" class="btn" data-act="rec">Записаться к врачу</button></div>'+
+   '<div class="tiles">'+
+   '<button type="button" class="tile" data-tab="price">'+ic('price')+'Цены</button>'+
+   '<button type="button" class="tile" data-tab="docs">'+ic('doc')+'Врачи</button>'+
+   '<button type="button" class="tile" data-act="promos">'+ic('gift')+'Акции</button>'+
+   '<a class="tile" href="tel:+78122505425">'+ic('call')+'Позвонить</a></div>'+
+   '<h2 id="promos">Акции</h2>'+(pr||'<p class="m">Сейчас акций нет.</p>')+
+   '<p class="m" style="margin-top:14px">Данные с сайта cmd.spb.ru, обновлено '+esc(D.updated)+'</p>';
+}
+/* ---- запись ---- */
+function steps(n){var s='';for(var i=1;i<=5;i++)s+='<i'+(i<=n?' class="on"':'')+'></i>';return '<div class="steps">'+s+'</div>';}
+function head(n,title,backTo){
+  return steps(n)+'<div class="sh"><button type="button" class="back" data-back="'+backTo+'">‹ Назад</button><span class="m">Шаг '+n+' из 5</span></div><h2>'+title+'</h2>';
+}
+function vRec(){
+  var d=S.doc,st=S.step,h='';
+  if(st===0){
+    var ns=D.doctors.filter(isStom).length,nu=D.doctors.filter(isUro).length;
+    return steps(1)+'<div class="sh"><span class="m">Шаг 1 из 5</span></div><h2>Выберите направление</h2>'+
+     '<button type="button" class="card pick" data-dir="stom"><h3>Стоматология</h3><p class="m">Врачей: '+ns+'</p></button>'+
+     '<button type="button" class="card pick" data-dir="uro"><h3>Урология и УЗИ</h3><p class="m">Врачей: '+nu+'</p></button>';
+  }
+  if(st===1){
+    var list=D.doctors.filter(S.dir==='stom'?isStom:isUro);
+    return head(2,'Выберите врача',0)+list.map(function(x){
+      return '<button type="button" class="card pick doc" data-pick="'+esc(x.id)+'">'+photo(x)+docInfo(x)+'</button>';}).join('');
+  }
+  if(st===2){
+    var ds=sortDays(d.slots);
+    return head(3,'Выберите день',1)+'<p class="m">'+esc(d.name)+'</p><div class="chips">'+
+     ds.map(function(k){return '<button type="button" class="chip" data-day="'+k+'">'+esc(dayLbl(k))+'</button>';}).join('')+'</div>';
+  }
+  if(st===3){
+    return head(4,'Выберите время',2)+'<p class="m">'+esc(d.name)+', '+esc(dayFull(S.day))+'</p><div class="chips">'+
+     d.slots[S.day].map(function(k){return '<button type="button" class="chip" data-time="'+k+'">'+k+'</button>';}).join('')+'</div>';
+  }
+  if(st===4){
+    var back=S.noslots?1:3;
+    return head(S.noslots?3:5,'Ваши данные',back)+
+     '<div class="info"><div class="nm"><b>'+esc(d.name)+'</b></div>'+(S.noslots?'':'<div>'+esc(dayFull(S.day))+', <span class="nw">'+esc(S.time)+'</span></div>')+'</div>'+
+     (S.noslots?'<div class="note">Свободного времени на сайте сейчас нет — оставьте телефон, администратор перезвонит</div>':'')+
+     '<label class="fld"><span>Имя</span><input id="fn" type="text" autocomplete="name" value="'+esc(S.name)+'" placeholder="Как к вам обращаться"></label>'+
+     '<label class="fld"><span>Телефон</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(S.phone)+'" placeholder="+7 (___) ___-__-__"></label>'+
+     '<label class="chk"><input id="fa" type="checkbox"'+(S.agree?' checked':'')+'><span>Согласен на обработку персональных данных. <a href="'+POL+'" data-ext>Политика</a></span></label>'+
+     '<p class="m">Это показ: можно ввести любые данные</p><div class="gap"></div>'+
+     '<button type="button" class="btn" id="fgo" data-act="send"'+(formOk()?'':' disabled')+'>Отправить заявку</button>';
+  }
+  return '';
+}
+function formOk(){return S.name.trim().length>0&&S.phone.replace(/\D/g,'').length>=11&&S.agree;}
+function vDone(){
+  var d=S.doc;
+  return '<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 style="text-align:center">Готово</h2>'+
+   '<div class="info"><div><b>'+esc(d.name)+'</b></div>'+(S.noslots?'<div>Администратор перезвонит по номеру <span class="nw">'+esc(S.phone)+'</span></div>':'<div>'+esc(dayFull(S.day))+', <span class="nw">'+esc(S.time)+'</span></div>')+'</div>'+
+   '<p>В настоящем приложении заявка сразу ушла бы администратору клиники, а за день до приёма пришло бы напоминание. Это показ: в клинику ничего не отправлено.</p><div class="gap"></div>'+
+   '<button type="button" class="btn sec" data-act="reset">Вернуться на главную</button>';
+}
+/* ---- цены ---- */
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е');}
+function words(s){return norm(s).split(/[^a-zа-я0-9]+/).filter(Boolean);}
+function hit(ws,qw){return qw.every(function(w){return ws.some(function(x){return x.indexOf(w)===0;});});}
+function vPrice(){
+  return '<div class="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Найти услугу: кариес, имплант…" value="'+esc(q)+'"></div><div id="pres"></div>';
+}
+function row(it){
+  return '<div class="row"><div class="l">'+esc(it.name)+(it.dur?'<div class="du">'+esc(it.dur)+'</div>':'')+'</div><div class="pr">'+nb(it.price)+'</div></div>';
+}
+function drawSearch(){
+  var box=document.getElementById('pres');if(!box)return;
+  var qw=words(q),h='';
+  if(qw.length){
+    var res=[];
+    D.prices.forEach(function(sec){
+      var sw=words(sec.title);
+      sec.items.forEach(function(it){
+        var nw=words(it.name),fw=words(it.full+' '+sec.title);
+        if(hit(nw,qw))res.push({it:it,s:2});
+        else if(hit(fw.concat(sw),qw))res.push({it:it,s:1});
+      });
+    });
+    res.sort(function(a,b){return b.s-a.s;});
+    h='<h2>Найдено: '+res.length+'</h2>'+(res.length?'<div class="card">'+res.map(function(r){return row(r.it);}).join('')+'</div>':'<p class="empty">Ничего не найдено. Попробуйте другое слово.</p>');
+  }else{
+    h='<h2>Разделы</h2>'+D.prices.map(function(sec,i){
+      return '<div class="acc'+(open[i]?' open':'')+'"><button type="button" data-acc="'+i+'" aria-expanded="'+(open[i]?'true':'false')+'"><span>'+esc(sec.title)+'</span><span class="c">'+sec.items.length+'</span></button><div class="bd">'+sec.items.map(row).join('')+'</div></div>';
+    }).join('');
+  }
+  box.innerHTML=h;
+}
+function vDocs(){
+  return '<h2>Наши врачи</h2>'+D.doctors.map(function(x){
+    return '<div class="card"><div class="doc">'+photo(x)+docInfo(x)+'</div><div class="gap"></div><button type="button" class="btn" data-book="'+esc(x.id)+'">Записаться</button></div>';}).join('');
+}
+function vCont(){
+  return '<h2>Контакты</h2>'+
+   '<div class="kv"><b>Адрес</b><div>Санкт-Петербург, Коломяжский пр.,&nbsp;20</div></div>'+
+   '<div class="kv"><b>Метро</b><div>«Пионерская»</div></div>'+
+   '<div class="kv"><b>Часы</b><div>Ежедневно 9:00–21:00</div></div>'+
+   '<div class="kv"><b>Телефоны</b><div><a class="tel" href="tel:+78122505425">'+PHONE1.replace(/ /g,' ')+'</a><a class="tel" href="tel:+79692041639">'+PHONE2.replace(/ /g,' ')+'</a></div></div>'+
+   '<div class="gap"></div><a class="btn" href="'+MAP+'" data-ext>Открыть на Яндекс Картах</a>'+
+   '<iframe class="map" title="Карта" src="https://yandex.ru/map-widget/v1/org/smd_/146619498025/" loading="lazy"></iframe>'+
+   '<a class="tel" href="'+SITE+'" data-ext>Сайт клиники cmd.spb.ru</a>';
+}
+/* ---- события ---- */
+function setTab(t){tab=t;render();window.scrollTo(0,0);}
+function startRec(docId){
+  S={step:0,dir:null,doc:null,day:null,time:null,noslots:false,name:'',phone:'',agree:false};
+  if(docId){
+    var d=D.doctors.filter(function(x){return x.id===docId;})[0];
+    S.doc=d;S.dir=isStom(d)?'stom':'uro';
+    if(hasSlots(d)){S.step=2;}else{S.noslots=true;S.step=4;}
+    S.direct=true;
+  }
+  setTab('rec');
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest?ev.target:ev.target.parentNode;
+  var a=t.closest('a[data-ext]');
+  if(a){ev.preventDefault();openExt(a.getAttribute('href'));return;}
+  var e;
+  if((e=t.closest('[data-tab]'))){setTab(e.getAttribute('data-tab'));return;}
+  if((e=t.closest('[data-act]'))){
+    var k=e.getAttribute('data-act');
+    if(k==='rec'){startRec();}
+    else if(k==='promos'){var p=document.getElementById('promos');if(p)p.scrollIntoView({behavior:'smooth'});}
+    else if(k==='reset'){S.step=0;S.doc=null;setTab('home');}
+    else if(k==='send'){if(!formOk())return;APP.innerHTML=vDone();window.scrollTo(0,0);drawTabs();}
+    return;
+  }
+  if((e=t.closest('[data-book]'))){startRec(e.getAttribute('data-book'));return;}
+  if((e=t.closest('[data-dir]'))){S.dir=e.getAttribute('data-dir');S.step=1;render();window.scrollTo(0,0);return;}
+  if((e=t.closest('[data-pick]'))){
+    S.doc=D.doctors.filter(function(x){return x.id===e.getAttribute('data-pick');})[0];
+    if(hasSlots(S.doc)){S.noslots=false;S.step=2;}else{S.noslots=true;S.step=4;}
+    render();window.scrollTo(0,0);return;
+  }
+  if((e=t.closest('[data-day]'))){S.day=e.getAttribute('data-day');S.step=3;render();window.scrollTo(0,0);return;}
+  if((e=t.closest('[data-time]'))){S.time=e.getAttribute('data-time');S.step=4;render();window.scrollTo(0,0);return;}
+  if((e=t.closest('[data-back]'))){
+    var n=+e.getAttribute('data-back');
+    if(S.direct&&(S.step===2||(S.step===4&&S.noslots))){S.direct=false;S.step=0;S.doc=null;}
+    else S.step=n;
+    render();window.scrollTo(0,0);return;
+  }
+  if((e=t.closest('[data-acc]'))){var i=e.getAttribute('data-acc');open[i]=!open[i];var box=e.parentNode;box.classList.toggle('open',!!open[i]);e.setAttribute('aria-expanded',open[i]?'true':'false');return;}
+});
+function fmtPhone(v){
+  var d=v.replace(/\D/g,'');
+  if(d.charAt(0)==='8'||d.charAt(0)==='7')d=d.slice(1);
+  d=d.slice(0,10);
+  if(!d.length)return '';
+  var r='+7 ('+d.slice(0,3);
+  if(d.length>=3)r+=')';
+  if(d.length>3)r+=' '+d.slice(3,6);
+  if(d.length>6)r+='-'+d.slice(6,8);
+  if(d.length>8)r+='-'+d.slice(8,10);
+  return r;
+}
+function sync(){var b=document.getElementById('fgo');if(b){if(formOk())b.removeAttribute('disabled');else b.setAttribute('disabled','');}}
+document.addEventListener('input',function(ev){
+  var t=ev.target;
+  if(t.id==='q'){q=t.value;drawSearch();}
+  else if(t.id==='fn'){S.name=t.value;sync();}
+  else if(t.id==='fp'){var f=fmtPhone(t.value);t.value=f;S.phone=f;sync();}
+  else if(t.id==='fa'){S.agree=t.checked;sync();}
+});
+document.addEventListener('change',function(ev){if(ev.target.id==='fa'){S.agree=ev.target.checked;sync();}});
+
+render();
+fetch('data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){D=j;render();})
+ .catch(function(){APP.innerHTML='<p class="empty">Не удалось загрузить данные. Обновите страницу.</p>';});
+})();
+</script>
+</body>
+</html>

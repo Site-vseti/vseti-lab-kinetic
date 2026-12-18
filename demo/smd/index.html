@@ -130,7 +130,7 @@ button{font:inherit;color:inherit}
 <body>
 <div class="col">
 <div class="demo">Показ от веб-агентства «Всети» · запись в клинику не уходит</div>
-<div class="top"><img src="https://cmd.spb.ru/bitrix/templates/CMD/img/header_logo.webp" alt="СМД+" referrerpolicy="no-referrer"><a class="call" href="tel:+78122505425"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Позвонить</a></div>
+<div class="top"><img src="../smd-site/assets/img/header_logo.webp" alt="СМД+"><a class="call" href="tel:+78122505425"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Позвонить</a></div>
 <main id="app"><p class="empty">Загрузка…</p></main>
 <div class="tabs"><nav id="tabs" aria-label="Разделы"></nav></div>
 </div>
@@ -192,19 +192,19 @@ function sortDays(o){return Object.keys(o||{}).filter(function(k){return o[k]&&o
 function hasSlots(d){return sortDays(d.slots).length>0;}
 function isStom(d){return /стоматолог/i.test(d.prof);}
 function isUro(d){return /уролог|ультразвук/i.test(d.prof);}
-var IMG='https://cmd.spb.ru/bitrix/';
+var IMG='../smd-site/assets/';
 var SITEDOC=[
- ['Райц','Главный врач, стоматолог-ортопед-терапевт',IMG+'templates/CMD/img/rajc.webp'],
- ['Орлова','Врач-уролог, врач УЗИ, к. м. н.',IMG+'templates/CMD/img/orlova.webp'],
- ['Бубенец','Стоматолог-терапевт',IMG+'templates/CMD/img/bubenec.webp'],
- ['Ленская','Стоматолог-хирург-имплантолог',IMG+'images/lenskayaP.webp'],
- ['Вязовский','Стоматолог-хирург',IMG+'images/vyazovskij-hirurg.webp'],
- ['Липатов','Стоматолог-хирург, имплантолог',IMG+'templates/CMD/img/lipatov1.jpg']
+ ['Райц','Главный врач, стоматолог-ортопед-терапевт',IMG+'photos/rajc.webp'],
+ ['Орлова','Врач-уролог, врач УЗИ, к. м. н.',IMG+'photos/orlova.webp'],
+ ['Бубенец','Стоматолог-терапевт',IMG+'photos/bubenec.webp'],
+ ['Ленская','Стоматолог-хирург-имплантолог',IMG+'photos/lenskaya.webp'],
+ ['Вязовский','Стоматолог-хирург',IMG+'photos/vyazovskij.webp'],
+ ['Липатов','Стоматолог-хирург, имплантолог',IMG+'photos/lipatov.webp']
 ];
 function sd(d){for(var i=0;i<SITEDOC.length;i++)if(String(d.name).indexOf(SITEDOC[i][0])===0)return SITEDOC[i];return null;}
 function role(d){var x=sd(d);return x?x[1]:d.prof;}
-var BAN={karies:'slider-8-karies.webp',uro:'slider-5-urolog.jpg',mass:'slider-5-massage.webp',impl:'slider-7-impl.jpg'};
-function banner(p){var k=/уролог/i.test(p)?'uro':/массаж/i.test(p)?'mass':/имплант/i.test(p)?'impl':'karies';return IMG+'templates/CMD/img/slider/'+BAN[k];}
+var BAN={karies:'img/karies.webp',uro:'photos/urolog.webp',mass:'img/massage.webp',impl:'img/impl.webp'};
+function banner(p){var k=/уролог/i.test(p)?'uro':/массаж/i.test(p)?'mass':/имплант/i.test(p)?'impl':'karies';return IMG+BAN[k];}
 function photo(d){
   var x=sd(d),src=x?x[2]:d.photo;
   return '<div class="ph"><img src="'+esc(src)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src!==\''+esc(d.photo||'')+'\'&&\''+esc(d.photo||'')+'\'){this.src=\''+esc(d.photo||'')+'\';}else{this.parentNode.textContent=\''+esc(ini(d.name))+'\';}"></div>';

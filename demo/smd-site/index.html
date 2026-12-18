@@ -71,7 +71,7 @@ section[id],#bk{scroll-margin-top:calc(var(--hh) + 8px)}
 #lNear{right:3%;bottom:-3%;width:min(36vw,66svh);z-index:5}
 #lNear img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba(31,101,146,.25))}
 #lGlass{inset:0;z-index:6}
-#lGround{left:-3%;right:-3%;bottom:-100svh;height:calc(100svh + var(--gh));z-index:7}
+#lGround{left:-80px;right:-80px;bottom:-100svh;height:calc(100svh + var(--gh));z-index:7}
 #lGround svg{display:block;width:100%;height:var(--gh)}
 #lGround:after{content:"";position:absolute;left:0;right:0;top:calc(var(--gh) - 1px);bottom:0;background:var(--g2)}
 .txtw{position:absolute;inset:0;z-index:6;pointer-events:none}
@@ -282,6 +282,7 @@ h2{font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:.5em}
   .kv{flex-direction:column;gap:2px}
   .kv b{width:auto}
   .rev iframe{height:520px}
+  .dph{aspect-ratio:4/3.3}
   .map{height:320px}
   .acc>button{padding:10px 14px}
   .acc .bd{padding:0 14px}
@@ -498,7 +499,7 @@ function frame(){
   mid.style.transform=`translate3d(${mx*-40}px,${-p*vh*.26+my*-14}px,0) scale(${1+p*.2})`;
   glass.style.transform=`translate3d(${mx*-48}px,${-p*vh*.36+my*-16}px,0)`;
   near.style.transform=`translate3d(${mx*-60}px,${-p*vh*.5+my*-20}px,0) scale(${1+p*.1})`;
-  ground.style.transform=`translate3d(${mx*-90}px,${-p*vh*.92+my*-28}px,0)`;
+  ground.style.transform=`translate3d(${mx*-40}px,${-p*vh*.92+my*-28}px,0)`;
   txt.style.transform=`translate3d(${mx*-10}px,calc(${small?'0px':'-50%'} + ${-p*vh*.4}px),0)`;
   txt.style.opacity=(1-clamp(p/.4,0,1)).toFixed(3);
   const o=clamp((p-.5)/.4,0,1);

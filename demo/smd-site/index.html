@@ -104,7 +104,7 @@ section[id],#bk{scroll-margin-top:calc(var(--hh) + 8px)}
   .txt h1{font-size:clamp(1.7rem,8vw,2.6rem)}
   .txt .lead,.btns .ghost{display:none}
   .btns .btn{padding:12px 20px}
-  #lMid{left:auto;right:6%;top:auto;bottom:34%;width:min(26vw,24svh)}
+  #lMid{left:auto;right:7%;top:33%;bottom:auto;width:min(26vw,24svh)}
   #lNear{right:-8%;width:min(76vw,48svh)}
   .glass{font-size:.85rem;padding:9px 12px;border-radius:16px;gap:9px}
   .glass svg{width:24px;height:24px}
@@ -476,7 +476,7 @@ mnav.addEventListener('click',e=>{if(e.target.closest('a')){mnav.classList.remov
 
 /* ---------- параллакс ---------- */
 const stage=$('#stage'),scroller=$('#scroller'),back=$('#lBack'),blobs=$('#lBlobs'),mid=$('#lMid'),near=$('#lNear'),glass=$('#lGlass'),ground=$('#lGround'),txt=$('#txt'),inn=$('#afterIn');
-let tx=0,ty=0,mx=0,my=0;
+let tx=0,ty=0,MX=0,my=0;
 if(!RM){
   if(matchMedia('(pointer: fine)').matches)
     addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
@@ -492,8 +492,9 @@ function frame(){
   const r=scroller.getBoundingClientRect(),vh=stage.clientHeight,vw=stage.clientWidth;
   const p=RM?0:clamp(-r.top/Math.max(1,r.height-vh),0,1);
   window.__par.p=p;
-  mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+  MX+=(tx-MX)*.08;my+=(ty-my)*.08;
   const small=innerWidth<900||innerWidth<innerHeight;
+  const mx=small?MX*.3:MX;
   back.style.transform=`translate3d(${mx*-12}px,${-p*vh*.03+my*-8}px,0) scale(${1+p*.05})`;
   blobs.style.transform=`translate3d(${mx*-26}px,${-p*vh*.14+my*-12}px,0) scale(${1+p*.12})`;
   mid.style.transform=`translate3d(${mx*-40}px,${-p*vh*.26+my*-14}px,0) scale(${1+p*.2})`;

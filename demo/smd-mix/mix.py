@@ -71,7 +71,7 @@ CSS = '''
 .s-net{position:absolute;inset:0;pointer-events:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.mx-bg{opacity:.5}}
 .scn{width:min(320px,84%);height:180px;margin:14px auto 0;pointer-events:none}.scn svg{width:100%!important;height:100%!important}
-.scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}
+.scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}#booking .scn{margin-bottom:16px}
 @media(min-width:900px){.scn{height:210px}}
 '''
 s = s.replace('</style>', CSS + '</style>', 1)

@@ -55,10 +55,10 @@ s = s.replace('<a class="btn tg" href="https://t.me/+79692041639" target="_blank
 s = s.replace('<h2 class="ph3">Акции</h2>', '<h2 class="ph3">Акции</h2>' + scn('1046973'), 1)
 CSS = '''
 /* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
-.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
+section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
 /* кардиограмма — над заголовком, в белой полосе: та же лотти №1, по высоте сжата в 2,5 раза (kardio.json) */
-.mx-bg{position:absolute;left:0;right:0;top:calc(var(--hh) - 111px);height:306px;opacity:.6;pointer-events:none}
-@media(min-width:900px){.mx{padding-top:calc(var(--hh) + 18px)}.mx-bg{top:calc(var(--hh) - 152px);height:408px}}
+.mx-bg{position:absolute;left:16px;top:calc(var(--hh) - 104px);width:361px;height:292px;opacity:.75;pointer-events:none}
+@media(min-width:900px){section.mx{padding-top:calc(var(--hh) + 18px)}.mx-bg{left:max(24px,calc((100vw - 1200px)/2 + 24px));top:calc(var(--hh) - 101px);width:370px;height:299px}}
 .mx-bg svg{width:100%!important;height:100%!important}
 .mx-in{position:relative;display:grid;gap:22px;align-items:center}
 .mx h1 em{font-style:normal;color:var(--b)}
@@ -82,6 +82,7 @@ CSS = '''
 @media (prefers-reduced-motion:reduce){.mx-bg{opacity:.5}}
 .scn{width:min(320px,84%);height:180px;margin:14px auto 0;pointer-events:none}.scn svg{width:100%!important;height:100%!important}
 .scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}#doctors .scn{margin-top:-18px}
+.bigprice .scn{align-self:center;margin-top:22px}.about .scn{align-self:center}
 .scn-a{width:min(320px,90%);height:190px;margin:0 auto}
 .ci-big{height:auto;aspect-ratio:900/572;max-height:340px;background:#00c57d}.ci-big img{object-fit:contain;object-position:50% 50%}
 .side{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:center;text-align:left;margin-bottom:24px}
@@ -90,7 +91,7 @@ CSS = '''
 .ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:#fff;flex:none;transition:transform .15s}
 .ic svg{width:26px;height:26px;fill:currentColor}.ic.wa{background:#25D366}.ic.tg{background:#26A5E4}.ic:hover{transform:translateY(-2px)}
 .msg{align-items:center}
-@media(min-width:900px){.side{grid-template-columns:1fr 280px;gap:40px;max-width:940px;margin:0 auto 34px}.side-l{grid-template-columns:280px 1fr}.side .scn{height:190px}.scn-a{height:240px}}
+@media(min-width:900px){.side{grid-template-columns:1fr 280px;gap:40px;max-width:940px;margin:0 auto 34px}.side-l{grid-template-columns:280px 1fr}.side .scn{height:190px}.scn-a{height:240px}.bigprice .scn{width:min(380px,100%);height:250px}}
 @media(min-width:900px){.scn{height:210px}}
 '''
 s = s.replace('</style>', CSS + '</style>', 1)

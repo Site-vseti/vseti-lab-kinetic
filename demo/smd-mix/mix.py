@@ -6,7 +6,7 @@ s = open('../smd-site/index.html', encoding='utf-8').read()
 s = s.replace('assets/', '../smd-site/assets/')
 a = s.index('<div class="scroller" id="scroller">'); b = s.index('<main id="top">')
 HERO = '''<section class="mx" id="hero" aria-label="«СМД+» — запись к врачу">
-  <div class="mx-bg sbg" data-l="kardio.json" aria-hidden="true"></div>
+  <div class="mx-bg sbg" data-l="kardio-wide.json" data-lm="kardio-wide-m.json" aria-hidden="true"></div>
   <div class="wrap mx-in">
     <div class="mx-t">
       <span class="eb">Санкт-Петербург · м.&nbsp;«Пионерская» · ежедневно <span class="nw">9:00–21:00</span></span>
@@ -56,9 +56,9 @@ s = s.replace('<h2 class="ph3">Акции</h2>', '<h2 class="ph3">Акции</h2
 CSS = '''
 /* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
 section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
-/* кардиограмма — над заголовком, в белой полосе: та же лотти №1, по высоте сжата в 2,5 раза (kardio.json) */
-.mx-bg{position:absolute;left:16px;top:calc(var(--hh) - 104px);width:361px;height:292px;opacity:.75;pointer-events:none}
-@media(min-width:900px){section.mx{padding-top:calc(var(--hh) + 18px)}.mx-bg{left:max(24px,calc((100vw - 1200px)/2 + 24px));top:calc(var(--hh) - 101px);width:370px;height:299px}}
+/* кардиограмма — бегущая линия через весь экран до фото, в белой полосе над заголовком: удар из лотти №1, повторён 6 раз (на телефоне 3) и сжат по высоте (kardio-wide*.json); размер и место задаёт fitK() */
+.mx-bg{position:absolute;left:0;top:calc(var(--hh) + 10px);width:100%;height:calc(100vw / 5.5);opacity:.8;pointer-events:none}
+@media(min-width:900px){section.mx{padding-top:calc(var(--hh) + 18px)}}
 .mx-bg svg{width:100%!important;height:100%!important}
 .mx-in{position:relative;display:grid;gap:22px;align-items:center}
 .mx h1 em{font-style:normal;color:var(--b)}
@@ -106,7 +106,7 @@ addEventListener('load',function(){
   function lib(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s);}
   function start(el){
     if(el.dataset.l){var a=live.get(el);
-      if(!a&&window.lottie){a=lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,path:el.dataset.l,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}});
+      if(!a&&window.lottie){a=lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,path:(innerWidth<900&&el.dataset.lm)||el.dataset.l,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}});
         a.addEventListener('DOMLoaded',function(){if(still||!vis.has(el))a.goToAndStop(Math.floor(a.totalFrames*.35),true);else a.play();});live.set(el,a);}
       else if(a&&a.isLoaded&&!still)a.play();
     }else if(!still&&!live.get(el)){
@@ -114,6 +114,12 @@ addEventListener('load',function(){
       if(window.VANTA&&VANTA.NET)go();else if(!three){three=1;lib('../smd-anim/three.r134.min.js',function(){lib('../smd-anim/vanta.net.min.js',go);});}
     }
   }
+  function fitK(){var bg=document.querySelector('#hero .mx-bg'),hero=document.getElementById('hero');if(!bg||!hero)return;
+    var eb=hero.querySelector('.eb'),ph=hero.querySelector('.mx-ph'),hr=hero.getBoundingClientRect(),wide=innerWidth>=900,
+      w=wide?Math.max(240,ph.getBoundingClientRect().left-hr.left-14):hr.width,h=w/(wide?11:5.5),hd=document.querySelector('.hdr').getBoundingClientRect().height,
+      top=(hd+eb.getBoundingClientRect().top-hr.top)/2-h/2;
+    bg.style.width=w+'px';bg.style.height=h+'px';bg.style.top=top+'px';}
+  fitK();addEventListener('resize',fitK);
   function stop(el){var a=live.get(el);if(!a)return;if(el.dataset.l)a.pause();else{a.destroy();live.delete(el);}}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vis.add(e.target);start(e.target);}else{vis.delete(e.target);stop(e.target);}});},{rootMargin:'100px 0px'});
   document.querySelectorAll('.sbg').forEach(function(el){io.observe(el);});

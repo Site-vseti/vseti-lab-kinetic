@@ -34,7 +34,7 @@ rep("APP.innerHTML=vDone();", "killAnims();APP.innerHTML=vDone();setupAnims();")
 # главная: вид нового сайта
 a = s.index("function vHome(){"); b = s.index("/* ---- запись ---- */")
 s = s[:a] + r"""function vHome(){
-  var pr=(D.promos||[]).map(function(p){return '<div class="promo"><div class="pt">'+esc(p).replace(/(\d) (?=\d|₽|руб)/g,'$1 ').replace(/(\d) (?=\d|₽|руб)/g,'$1 ')+'</div></div>';}).join('');
+  var pr=(D.promos||[]).map(function(p){return '<div class="promo"><div class="pt">'+esc(p).replace(/(\d) (?=\d|₽|руб)/g,'$1 ').replace(/(\d) (?=\d|₽|руб)/g,'$1 ')+'</div></div>';}).join('');
   var ns=D.doctors.filter(isStom).length,ni=D.doctors.filter(isImpl).length,nu=D.doctors.filter(isUro).length;
   return '<div class="hero hx"><div class="kd sbg" data-l="'+MX+'kardio-wide-m.json" aria-hidden="true"></div>'+
    '<div class="tx"><span class="eb">м.&nbsp;«Пионерская» · ежедневно 9:00–21:00</span><h1>Запишитесь к&nbsp;нужному врачу <em>за&nbsp;1&nbsp;минуту</em></h1>'+
@@ -77,14 +77,15 @@ rep("if((e=t.closest('[data-book]'))){", """if((e=t.closest('[data-qdir]'))){sta
 rep("<title>", "<title>«СМД+» — запись к врачу за 1 минуту · ")
 CSS = r"""
 /* вид нового сайта (20.12) */
-.hx{min-height:0;padding-bottom:132px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 62%,#eaf7e6 100%)}
+.hx{min-height:0;padding-bottom:150px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 62%,#eaf7e6 100%)}
 .hx:before{display:none}
-.hx .kd{width:100%;aspect-ratio:5.5;margin:6px 0 -4px;opacity:.8;pointer-events:none}.hx .kd svg{width:100%!important;height:100%!important}
+.hx .kd{width:100%;aspect-ratio:5.5;margin:6px 0 -4px;opacity:.65;pointer-events:none}.hx .kd svg{width:100%!important;height:100%!important}
 .hx .tx{padding:4px 18px 0}.hx h1{font-size:26px;max-width:9.5em}.hx .ad{font-weight:700;max-width:11em;margin-top:6px}
 .hx .eb{display:inline-block;font-size:12.5px;font-weight:800;color:var(--bd);margin-bottom:6px}
-.hx .woman{width:52%;right:-4%;bottom:0}
-.hx .hb{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
-.hx .hb .btn{position:static;min-width:0;width:100%;font-size:15px;padding:0 10px;min-height:50px}
+.hx .woman{width:48%;right:-4%;bottom:96px}
+.hx .hb{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:grid;grid-template-columns:1fr;gap:8px}
+.hx .hb .btn{position:static;min-width:0;width:100%;font-size:16px;padding:0 14px;min-height:50px;white-space:nowrap}
+.hx .hb .sec{background:rgba(255,255,255,.92);color:var(--bdd);border:1.5px solid var(--ln);min-height:46px}
 .hx .hb .go{box-shadow:0 10px 22px rgba(42,127,184,.35)}
 .qd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
 .qt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--ln);background:#fff;border-radius:20px;padding:0 0 12px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--t);box-shadow:var(--sh)}

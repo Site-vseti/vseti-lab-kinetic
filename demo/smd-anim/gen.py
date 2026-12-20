@@ -1,6 +1,9 @@
 # Витрина готовых анимаций для заднего фона «СМД+»: каждая — фоном первого экрана клиники. Источник и лицензия — у номера.
 import json, sys
 SEL = json.load(open(sys.argv[1], encoding='utf-8'))  # [{k:'lottie'|'vanta', ...}]
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
+TITLE = sys.argv[3] if len(sys.argv) > 3 else '«СМД+»: анимации для заднего фона'
+INTRO = sys.argv[4] if len(sys.argv) > 4 else 'Готовые анимации, не нарисованные нами: каждая показана фоном первого экрана клиники. Под номером — откуда она и можно ли её на коммерческом сайте. Двигается только тот экран, что на виду; если в телефоне включено «уменьшить движение» или нажата кнопка ниже — неподвижный кадр. На сайт ставится одна выбранная анимация: её файл (размер указан у номера) и проигрыватель грузятся после страницы.'
 LIC_L = 'LottieFiles{a} — Lottie Simple License: бесплатно, можно на коммерческом сайте'
 LIC_V = 'Vanta.js (эффект {e}) — лицензия MIT: бесплатно, можно на коммерческом сайте'
 items = ''
@@ -17,7 +20,7 @@ for i, a in enumerate(SEL, 1):
 <a href="#" class="go">Записаться онлайн</a></div></section>
 <p class="lic">{lic}. <a href="{src}" target="_blank" rel="noopener">Источник ↗</a></p></article>'''
 html = '''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>«СМД+»: анимации для заднего фона</title><link rel="stylesheet" href="../smd-20/b.css?v=1"><style>
+<title>''' + TITLE + '''</title><link rel="stylesheet" href="../smd-20/b.css?v=1"><style>
 body{background:#e9eef2;color:#16242d;font-family:Manrope}
 .tp{max-width:760px;margin:0 auto;padding:22px 16px 6px}.tools{margin-top:12px}.tools button{border:0;border-radius:30px;background:#16242d;color:#fff;font:700 14px Manrope;padding:11px 18px;cursor:pointer}.tools button[aria-pressed=true]{background:#41A0DA}.tp h1{font:800 26px/1.15 Manrope}.tp p{color:#51636f;font-size:14.5px;margin-top:8px}
 .it{max-width:760px;margin:0 auto;padding:18px 16px 6px}
@@ -34,8 +37,8 @@ body{background:#e9eef2;color:#16242d;font-family:Manrope}
 .in:before{content:"";position:absolute;inset:-40px 0 0;z-index:-1}.lt .in:before{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 34%)}.dk .in:before{background:linear-gradient(rgba(6,20,32,0),rgba(6,20,32,.9) 34%)}
 .lic{font-size:12.5px;color:#55707a;padding:9px 4px 0;line-height:1.4}.lic a{color:#2a7fb8;font-weight:700}
 .ft{text-align:center;font-size:12.5px;color:#6b7c88;padding:22px 16px 34px}
-</style></head><body><header class="tp"><h1>«СМД+»: анимации для заднего фона</h1>
-<p>Готовые анимации, не нарисованные нами: каждая показана фоном первого экрана клиники. Под номером — откуда она и можно ли её на коммерческом сайте. Двигается только тот экран, что на виду; если в телефоне включено «уменьшить движение» или нажата кнопка ниже — неподвижный кадр. На сайт ставится одна выбранная анимация: её файл (размер указан у номера) и проигрыватель грузятся после страницы.</p><div class="tools"><button id="still" aria-pressed="false">Без движения</button></div></header>''' + items + '''<p class="ft">Показ от веб-агентства «Всети» · <a href="https://vseti-site.ru/">vseti-site.ru</a></p>
+</style></head><body><header class="tp"><h1>''' + TITLE + '''</h1>
+<p>''' + INTRO + '''</p><div class="tools"><button id="still" aria-pressed="false">Без движения</button></div></header>''' + items + '''<p class="ft">Показ от веб-агентства «Всети» · <a href="https://vseti-site.ru/">vseti-site.ru</a></p>
 <script src="lottie_svg.min.js"></script><script>
 (function(){
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,still=RM,live=new Map(),vis=new Set(),three=null;
@@ -64,5 +67,5 @@ b.addEventListener('click',function(){still=!still;b.setAttribute('aria-pressed'
   if(!still)vis.forEach(function(el){start(el);});});
 })();
 </script></body></html>'''
-open('index.html', 'w', encoding='utf-8').write(html)
+open(OUT, 'w', encoding='utf-8').write(html)
 print('ok', len(SEL))

@@ -1,6 +1,6 @@
 import sys
-MOLF = sys.argv[1] if len(sys.argv) > 1 else '../smd-anim/l/122950.json'
-MOLN = sys.argv[2] if len(sys.argv) > 2 else '№3 «Молекула»'
+MOLF = sys.argv[1] if len(sys.argv) > 1 else "../smd-anim/l/135736.json"
+MOLN = sys.argv[2] if len(sys.argv) > 2 else "«Молекула со связями» (замена №3)"
 # «СМД+»: варианты 1 и 3 вместе — полный сайт на основе демо smd-site (тот не трогаем). Собирает index.html.
 s = open('../smd-site/index.html', encoding='utf-8').read()
 s = s.replace('assets/', '../smd-site/assets/')

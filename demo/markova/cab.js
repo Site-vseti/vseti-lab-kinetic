@@ -3,7 +3,7 @@
    сообщения никуда не уходят. */
 (function(){
 'use strict';
-var OWNERS=[942905889]; /* Сергей; когда приложение перейдёт Анне — её id */
+var OWNERS=[942905889,630357989]; /* Сергей; Анна Маркова @AnnaMarkovaEmbroidery (с 20.12) */
 function tgUser(){
   try{
     var d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');
@@ -13,7 +13,7 @@ function tgUser(){
 }
 var U=tgUser(),MK=window.MK;
 if(!MK||!U||OWNERS.indexOf(U.id)<0)return;
-var esc=MK.esc,KEY='mk-cab-1';
+var esc=MK.esc,KEY='mk-cab-2'; /* новый ключ = показ с начала на всех телефонах */
 
 var CRS={nv:'«Нить времени»',st:'«Строчевая вышивка»'};
 var ST={new:['yel','Новая'],wait:['amb','Ждёт оплату'],late:['red','Просрочена 2-я часть'],free:['grn','Видео отправлено'],paid:['grn','Оплачено'],off:['gry','В архиве']};

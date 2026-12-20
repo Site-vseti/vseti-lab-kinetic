@@ -12,7 +12,7 @@ rep("var list=D.doctors.filter(S.dir==='stom'?isStom:isUro);", "var list=D.docto
 # сценки и картинки нового сайта
 rep("function render(){", r"""var SC='../smd-anim/l/',MX='../smd-mix/';
 function scn(id,c){return '<div class="scn sbg'+(c?' '+c:'')+'" data-l="'+SC+id+'.json" aria-hidden="true"></div>';}
-function qimg(k){return k==='uro'?'<div class="sbg" data-l="'+MX+'v/uzi.json" aria-hidden="true"></div>':'<img src="'+MX+'v/'+({stom:'stom',impl:'implant',mass:'massazh'})[k]+'.webp" alt="" loading="lazy">';}
+function qimg(k){return '<img src="'+MX+'v/'+({stom:'stom',impl:'implant',mass:'massazh',uro:'pochki'})[k]+'.webp" alt="" loading="lazy">';}
 function qtile(k,t,n,att){return '<button type="button" class="qt kb" '+att+'><span class="qi">'+qimg(k)+'</span><span class="qn">'+t+'</span><span class="m">'+n+'</span></button>';}
 var ANIMS=[],LIO=null,LQ=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function killAnims(){ANIMS.forEach(function(a){try{a.destroy();}catch(e){}});ANIMS=[];if(LIO)LIO.disconnect();}

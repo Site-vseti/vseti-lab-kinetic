@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#FAF3EE">
+<title>Школа вышивки Анны Марковой</title>
+<style>
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:300 700;font-display:swap;src:url(f/cormorant-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:300 700;font-display:swap;src:url(f/cormorant-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cormorant-i-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cormorant-i-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(f/manrope-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(f/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#FAF3EE;--card:#fff;--t:#414042;--m:#6E6A6B;--g:#8A6A30;--g2:#B0894A;--pk:#EFD8CC;--ln:#eadfd6;--fh:'Cormorant',Georgia,serif;--fb:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--tab:62px;--sh:0 10px 28px rgba(65,64,66,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#f1e7df;overflow-x:hidden}
+body{font:15px/1.5 var(--fb);color:var(--t)}
+.col{max-width:520px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;overflow-x:hidden}
+.demo{background:var(--t);color:#f3ebe4;font-size:11.5px;line-height:1.3;text-align:center;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top))}
+.demo a{color:#f3ebe4}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(250,243,238,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;flex-direction:column;line-height:1.05;text-decoration:none;color:var(--t);min-width:0}
+.brand b{font:500 21px/1 var(--fh);letter-spacing:.01em;white-space:nowrap}
+.brand small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-top:4px;white-space:nowrap}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:50px;background:var(--t);color:#fff;font-weight:600;font-size:13.5px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+main{padding:16px 16px calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--fh);font-weight:400;color:var(--t);line-height:1.05;margin:0}
+h1 em,h2 em{color:var(--g);font-style:italic}
+h2{font-size:31px;margin:0 0 6px}
+h3{font-size:23px;font-weight:500}
+p{margin:0 0 10px}
+.m{color:var(--m)}
+.sm{font-size:13px}
+.nw{white-space:nowrap}
+.eb{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin:0 0 10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;width:100%;border:0;border-radius:50px;background:var(--t);color:#fff;font:600 15.5px var(--fb);text-decoration:none;cursor:pointer;padding:10px 22px;text-align:center}
+.btn:active{background:#2b2a2c}
+.btn.gold{background:var(--g)}
+.btn.gold:active{background:#735826}
+.btn.line{background:transparent;color:var(--t);border:1.5px solid var(--t)}
+.btn.line:active{background:#efe5dd}
+.btn+.btn{margin-top:10px}
+section{margin:0 0 30px}
+.hero{position:relative;border-radius:22px;overflow:hidden;background:#f6ece4 url(i/hero.webp) 70% 0/cover no-repeat;box-shadow:var(--sh);margin-bottom:18px;padding:22px 18px 18px}
+.hero h1{font-size:39px;margin:0 0 12px}
+.hero p{color:var(--m);font-size:14.5px;margin-bottom:14px}
+.hero .ph2{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin:0 0 16px}
+.hero .ph2 div{border-radius:16px;background:#e9dccf center/cover no-repeat;aspect-ratio:3/4}
+.hero .ph2 div+div{margin-top:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 30px}
+.st{background:var(--card);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--sh)}
+.st b{display:block;font:400 38px/1 var(--fh);color:var(--g)}
+.st span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-top:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 30px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:124px;border-radius:18px;overflow:hidden;background:#d9c8b8 center/cover no-repeat;color:#fff;text-decoration:none;border:0;padding:12px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--sh)}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,30,0) 30%,rgba(40,34,30,.72) 100%)}
+.tile b,.tile small{position:relative}
+.tile b{font:500 22px/1.05 var(--fh)}
+.tile small{font-size:12px;opacity:.9;margin-top:3px}
+.tile.plain{background:var(--card);color:var(--t);border:1px solid var(--ln)}
+.tile.plain:before{display:none}
+.tile.plain small{color:var(--m)}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.card .ph{aspect-ratio:4/3;background:#e9dccf center/cover no-repeat}
+.card .bd{padding:16px 16px 18px}
+.card+.card{margin-top:14px}
+.ann{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start}
+.ann .ph{aspect-ratio:3/4;border-radius:16px;background:#e9dccf center/cover no-repeat}
+ul.tri{list-style:none;padding:0;margin:10px 0 0}
+ul.tri li{position:relative;padding-left:20px;margin:0 0 8px;font-size:14px}
+ul.tri li:before{content:"▷";position:absolute;left:0;top:0;color:var(--g);font-size:11px;line-height:21px}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.step i{font:italic 400 30px/1 var(--fh);color:var(--g)}
+.step b{display:block;font-weight:600;margin-bottom:2px}
+.step span{font-size:13.5px;color:var(--m)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--ln);background:var(--card);color:var(--t);border-radius:50px;padding:8px 14px;font:600 13px var(--fb);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--t);border-color:var(--t);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gi{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#e9dccf;border:0;padding:0;cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gi.w{grid-column:span 2;aspect-ratio:16/10}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.price b{font:500 30px/1 var(--fh);color:var(--t)}
+.price s{color:var(--m);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--pk);color:#6b4d22;border-radius:50px;padding:5px 11px;margin:0 6px 8px 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.facts div{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
+.facts b{display:block;font:500 22px/1 var(--fh);color:var(--g)}
+.facts span{display:block;font-size:10.5px;line-height:1.25;color:var(--m);margin-top:4px}
+details{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin:0 0 8px;overflow:hidden}
+summary{list-style:none;display:grid;grid-template-columns:40px 1fr 18px;gap:10px;align-items:center;padding:14px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary i{font:italic 400 26px/1 var(--fh);color:var(--g)}
+summary b{font-weight:600;font-size:14.5px;line-height:1.3}
+summary small{display:block;font-weight:400;color:var(--m);font-size:12.5px;margin-top:2px}
+summary:after{content:"";width:9px;height:9px;border-right:1.8px solid var(--m);border-bottom:1.8px solid var(--m);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+details .in{padding:0 16px 14px 64px}
+details .in ul{margin:0}
+.tar{border:1.5px solid var(--ln);border-radius:18px;padding:16px;background:var(--card)}
+.tar+.tar{margin-top:10px}
+.tar.best{border-color:var(--g);position:relative}
+.tar.best:before{content:"Можно зарабатывать";position:absolute;top:-11px;left:16px;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:50px;padding:3px 10px}
+.tar h4{margin:0 0 2px;font:600 15px var(--fb)}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:14px;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.ev+.ev{margin-top:10px}
+.ev .d{border-radius:12px;background:var(--pk);text-align:center;padding:8px 4px;align-self:start}
+.ev .d b{display:block;font:500 28px/1 var(--fh);color:#5b4120}
+.ev .d span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a5a2c;margin-top:2px}
+.ev.past{opacity:.82}
+.ev.past .d{background:#efe7e0}
+.ev h3{font-size:21px;margin:0 0 4px}
+.ev p{font-size:13.5px;color:var(--m);margin:0 0 8px}
+.lnk{display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:600;font-size:14px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--fb)}
+.ct{display:grid;grid-template-columns:44px 1fr 14px;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);text-decoration:none;color:var(--t);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.ct+.ct{margin-top:8px}
+.ct .ic{width:44px;height:44px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.ct svg{width:22px;height:22px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ct b{display:block;font-weight:600}
+.ct small{display:block;color:var(--m);font-size:12.5px}
+.ct:after{content:"";width:8px;height:8px;border-top:1.8px solid var(--m);border-right:1.8px solid var(--m);transform:rotate(45deg)}
+.quiz{background:var(--card);border-radius:20px;padding:18px 16px;box-shadow:var(--sh)}
+.quiz .q{font:400 26px/1.1 var(--fh);margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--ln);background:var(--bg);color:var(--t);border-radius:14px;padding:13px 14px;font:600 14.5px var(--fb);cursor:pointer}
+.opt+.opt{margin-top:8px}
+.opt:active{border-color:var(--g)}
+.dots{display:flex;gap:6px;margin:0 0 12px}
+.dots i{width:22px;height:4px;border-radius:4px;background:var(--ln)}
+.dots i.on{background:var(--g)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+.tabs nav{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:520px;height:var(--tab)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9a9294;font:600 10.5px var(--fb);cursor:pointer;padding:0}
+.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--g)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(28,24,22,.96);display:none;flex-direction:column;touch-action:pan-y}
+.lb.on{display:flex}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;color:#eee;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));font-size:13px}
+.lb .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:40px;cursor:pointer}
+.lb .im{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.lb .im img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s,opacity .25s}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.lb .pv{left:8px}.lb .nx{right:8px}
+.lb .cap{color:#e9e1da;text-align:center;font-size:13px;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+.lb .cap b{display:block;font:italic 400 20px/1.2 var(--fh);color:#fff}
+.foot{text-align:center;font-size:12px;color:var(--m);margin-top:8px}
+.foot a{color:var(--m)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--m);font:600 13.5px var(--fb);padding:0 0 12px;cursor:pointer}
+.fade{animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="col">
+<div class="demo">Показ от веб-агентства «Всети» · <a href="https://vseti-site.ru/" target="_blank" rel="noopener">vseti-site.ru</a></div>
+<header class="top">
+  <a class="brand" href="#" data-go="home"><b>Анна Маркова</b><small>Школа русской вышивки</small></a>
+  <button class="pill" data-go="quiz">Подобрать курс</button>
+</header>
+<main id="app"></main>
+</div>
+<div class="tabs"><nav id="tabs"></nav></div>
+<div class="lb" id="lb">
+  <div class="bar"><span id="lbn"></span><button class="x" id="lbx" aria-label="Закрыть">×</button></div>
+  <div class="im" id="lbim"><img id="lbimg" alt=""><button class="nav pv" id="lbp" aria-label="Назад">‹</button><button class="nav nx" id="lbnx" aria-label="Дальше">›</button></div>
+  <div class="cap" id="lbc"></div>
+</div>
+<script src="gallery.js"></script>
+<script>
+(function(){
+'use strict';
+var H=location.hash||'';
+var inTG=/tgWebApp(Data|Platform|Version)=/.test(H)||!!window.TelegramWebviewProxy;
+function tgPost(t,d){
+  d=d||{};
+  try{
+    if(window.TelegramWebviewProxy&&window.TelegramWebviewProxy.postEvent){window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true;}
+    if(window.external&&'notify' in window.external){window.external.notify(JSON.stringify({eventType:t,eventData:d}));return true;}
+    if(window.parent&&window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'*');return true;}
+  }catch(e){}
+  return false;
+}
+if(inTG){
+  tgPost('web_app_ready');tgPost('web_app_expand');
+  tgPost('web_app_set_header_color',{color:'#FAF3EE'});tgPost('web_app_set_background_color',{color:'#FAF3EE'});
+  tgPost('web_app_set_bottom_bar_color',{color:'#ffffff'});tgPost('web_app_setup_swipe_behavior',{allow_vertical_swipe:false});
+}
+function openExt(u){
+  if(inTG){
+    var m=u.match(/^https:\/\/t\.me\/(.+)$/);
+    try{
+      if(m&&tgPost('web_app_open_tg_link',{path_full:'/'+m[1]}))return;
+      if(!m&&tgPost('web_app_open_link',{url:u}))return;
+    }catch(e){}
+  }
+  window.open(u,'_blank','noopener');
+}
+function haptic(){if(inTG)tgPost('web_app_trigger_haptic_feedback',{type:'selection_change'});}
+
+var SITE='https://embroiderycourse.ru/';
+var L={
+ tg:'https://t.me/AnnaMarkovaEmbroidery',
+ ch:'https://t.me/annamarkova_embroidery',
+ wa:'https://wa.me/79112940687',
+ vk:'https://vk.com/club_annamarkova_embroidery',
+ yt:'https://www.youtube.com/c/%D0%90%D0%BD%D0%BD%D0%B0%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0',
+ mail:'mailto:info@markovaline.com',
+ nv:SITE+'page157',
+ st:SITE+'page68',
+ vMst:SITE+'video_registration',
+ vKr:SITE+'ks_embroidery_video_registration',
+ vFil:'https://sbsite.pro//big_guipure_1'
+};
+var IC={
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+ works:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="12" r="4.2"/><path d="M12 7.8v8.4M7.8 12h8.4"/>',
+ courses:'<path d="M3 7.5 12 4l9 3.5-9 3.5Z"/><path d="M6.5 9v5.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V9"/><path d="M21 7.5V13"/>',
+ events:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9.5 14.5 1.8 1.8 3.6-3.6"/>',
+ chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z"/>',
+ tg:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 9-6"/>',
+ wa:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2Z"/>',
+ vk:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M7 9c.5 4 2.5 6 5.5 6V12.5c1 0 2 1 2.5 2.5M12.5 12.5V9M17 9c-.4 1.6-1.4 3-2.5 3.5"/>',
+ yt:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/>',
+ ch:'<path d="M4 10v4h3l6 4V6L7 10Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/>',
+ mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>'
+};
+function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var TABS=[['home','Главная'],['works','Работы'],['courses','Курсы'],['events','События'],['contact','Связь']];
+var APP=document.getElementById('app'),TB=document.getElementById('tabs');
+TB.innerHTML=TABS.map(function(t){return '<button data-go="'+t[0]+'">'+svg(t[0]==='contact'?'chat':t[0])+t[1]+'</button>';}).join('');
+
+var NV_MODS=[
+ ['01','Простые швы','Салфетка-образец с простыми швами',['Более 15 простых швов: «вперёд иголку», стебельчатый, тамбурный, шевронный, «козлик», «косичка», петельный, зигзаг и др.','Как закреплять нитку на ткани без узелка','Первая «ботаническая» вышивка']],
+ ['02','Шов «Набор»','Сумка, декоративное полотенце или салфетка',['Старинный славянский узор традиционным швом «набор»','Вышивка двусторонняя: как незаметно прятать нитку','Обработка края изделия ажурным швом']],
+ ['03','Мережка и шов «Роспись»','Салфетка',['Две мережки: «столбик» и «зигзаг»','Шов «Роспись» и его соединение в уголках','Обработка края салфетки']],
+ ['04','Вышивка гладью','Салфетка с цветной гладью и воротничок с белой гладью',['Как плавно менять направление стежков','Стяговые швы для ажурного эффекта','Гладь в прикреп, теневая гладь, французский узелок']],
+ ['05','Крестецкая сетка','Обложка для книги или ежедневника',['Строчевой шов «паучок» на сетке','Украшение вышивки фурнитурой','Пошив обложки']],
+ ['06','Ришелье','Мешочек, салфетка или воротничок',['Бриды, декоративные дырочки и «поддувной» шов','Как построить схему и перевести рисунок на ткань']],
+ ['07','Как продавать изделия с вышивкой','План продаж и продвижения',['Продукт, который точно будут покупать','Где найти первых заказчиков','Как отвечать на «дорого»']]
+];
+var ST_MODS=[
+ ['01','Нижегородский гипюр','2 декоративные наволочки',['Старинная техника вышивки по сетке конца XIX века, крупный промысел Горьковской области']],
+ ['02','Крестецкая строчка','Салфетка или наволочка и чокер',['Узоры, участвовавшие в мировых выставках начала XX века']],
+ ['03','Белая строчка','Лента для волос или бант',['Тверская, Ивановская, Ярославская строчка — по мелкой перевитой сетке']],
+ ['04','Крестецкая сетка','Серьги и воротник',['Множество узоров и вариантов выполнения']],
+ ['05','Цветная перевить','Салфетка или наволочка',['Яркая техника Калужской губернии (Таруса), приёмы не похожи на другие']],
+ ['06','Мережки','Дополняют каждую композицию',['Уроки по составлению композиций на основе полученных схем']]
+];
+var TECH=[
+ ['p-mst','Мстёрская гладь','Счётные техники, мережки и строчевое шитьё — прочная основа традиционного русского рукоделия.',L.vMst],
+ ['p-fil','Филейно-гипюрная вышивка','Воздушные узоры по сетке-филе, напоминающие невесомое кружево.',L.vFil],
+ ['p-kr','Крестецкая строчка','Ажурная белая вышивка по выдернутой сетке — «русское кружево» иглой, гордость новгородской земли.',L.vKr]
+];
+
+function mods(list){return list.map(function(m){
+  return '<details><summary><i>'+m[0]+'</i><b>'+esc(m[1])+'<small>Результат: '+esc(m[2])+'</small></b></summary><div class="in"><ul class="tri">'+m[3].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></details>';}).join('');}
+
+var V={};
+V.home=function(){
+  var w=G.filter(function(g){return g.home;});
+  return ''+
+  '<div class="hero">'+
+   '<span class="eb">― Школа русской ручной вышивки · с 2016 года</span>'+
+   '<h1>Древнее искусство русской вышивки — <em>в ваших руках</em></h1>'+
+   '<p>Учим традиционным техникам ручной вышивки онлайн — бережно, по шагам, с нуля.</p>'+
+   '<div class="ph2"><div style="background-image:url(i/h1.webp);background-position:center 20%"></div><div style="background-image:url(i/h2.webp)"></div></div>'+
+   '<button class="btn" data-go="courses">Посмотреть программы ⭢</button>'+
+  '</div>'+
+  '<div class="stats"><div class="st"><b>10</b><span>лет школе</span></div><div class="st"><b>3000+</b><span>учеников</span></div><div class="st"><b>15+</b><span>авторских курсов</span></div><div class="st"><b>50+</b><span>мастер-классов</span></div></div>'+
+  '<div class="tiles">'+
+   '<button class="tile" data-go="works" style="background-image:url('+(w[0]?w[0].s:'')+')"><b>Работы учениц</b><small>'+G.length+' фото</small></button>'+
+   '<button class="tile" data-go="courses" style="background-image:url(i/p-kr.webp)"><b>Курсы</b><small>онлайн, в своём темпе</small></button>'+
+   '<button class="tile plain" data-go="events"><b>Ближайшие события</b><small>мастер-классы и ярмарки</small></button>'+
+   '<button class="tile plain" data-go="contact"><b>Написать Анне</b><small>Telegram, WhatsApp, ВК</small></button>'+
+  '</div>'+
+  '<section><span class="eb">― Об Анне Марковой</span><div class="ann"><div class="ph" style="background-image:url(i/anna.webp)"></div><div>'+
+   '<h3 style="margin-bottom:8px">Здравствуйте! Меня зовут Анна Маркова</h3>'+
+   '<p class="sm m">Я вышиваю с детства — и хочу, чтобы в русскую вышивку влюблялись так же, как когда-то влюбилась я.</p></div></div>'+
+   '<ul class="tri"><li>Практикующий педагог по старинным техникам русской вышивки</li><li>Автор более 20 курсов и 50 мастер-классов</li><li>Красный диплом ВШНИ по направлению «Художественная вышивка»</li><li>Мои работы находятся в фонде Русского музея</li></ul></section>'+
+  '<section><span class="eb">― Новичкам</span><div class="card"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd">'+
+   '<span class="tag">Можно с нуля</span><span class="tag">8 изделий</span>'+
+   '<h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">Базовый курс: 6 старинных техник и 8 изделий с ручной вышивкой — для себя, близких или на продажу.</p>'+
+   '<div class="price"><b>от 29 990 ₽</b><span class="m sm nw">или от 2 500 ₽ в месяц</span></div>'+
+   '<button class="btn gold" data-go="course:nv" style="margin-top:12px">Подробнее о курсе ⭢</button></div></div></section>'+
+  '<section><span class="eb">― Как проходит обучение</span><h2>Спокойно, по шагам, <em>из любой точки мира</em></h2><div class="steps" style="margin-top:14px">'+
+   [['01','Выбираете программу','Подбираем технику и курс под ваш уровень.'],['02','Учитесь онлайн','Видеоуроки крупным планом, занимаетесь когда удобно.'],['03','Получаете поддержку','Анна разбирает работы и отвечает на вопросы.'],['04','Создаёте своё','В финале — изделие, которое можно передать по наследству.']].map(function(s){return '<div class="step"><i>'+s[0]+'</i><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></div>';}).join('')+
+  '</div></section>'+
+  '<button class="btn" data-go="quiz">Подобрать курс за 2 вопроса ⭢</button>'+
+  '<p class="foot" style="margin-top:18px">©2016–2026 Школа вышивки Марковой Анны</p>';
+};
+
+var wf='all';
+V.works=function(){
+  var cats=[['all','Все'],['nv','«Нить времени»'],['st','Строчевая вышивка'],['home','С главной сайта']];
+  var list=G.filter(function(g){return wf==='all'||g.c===wf||(wf==='home'&&g.home);});
+  return '<span class="eb">― Галерея</span><h2>Работы <em>учениц</em></h2><p class="m sm">Большинство начинали без опыта. Нажмите на фото, чтобы рассмотреть.</p>'+
+  '<div class="chips">'+cats.map(function(c){return '<button class="chip'+(wf===c[0]?' on':'')+'" data-wf="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>'+
+  '<div class="grid">'+list.map(function(g,i){return '<button class="gi'+(i%7===0?' w':'')+'" data-lb="'+G.indexOf(g)+'" data-set="'+wf+'"><img loading="lazy" src="'+g.s+'" alt="Работа ученицы"></button>';}).join('')+'</div>'+
+  '<button class="btn gold" data-go="courses" style="margin-top:18px">Хочу так же — к курсам ⭢</button>';
+};
+
+V.courses=function(){
+  return '<span class="eb">― Программы обучения</span><h2>Традиционные техники, <em>которым мы учим</em></h2><p class="m sm">От первого стежка до сложного авторского изделия. Уроки в записи, доступ из любой точки мира.</p>'+
+  '<div class="card" style="margin-top:14px"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd"><span class="tag">Базовый</span><span class="tag">Можно с нуля</span><h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">6 старинных техник и модуль о продаже изделий. Каждый модуль заканчивается готовой работой.</p><div class="price"><b>от 29 990 ₽</b><s>44 990 ₽</s></div><button class="btn gold" data-go="course:nv" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
+  '<div class="card"><div class="ph" style="background-image:url(i/st.webp)"></div><div class="bd"><span class="tag">Вышивка по сетке</span><h3>«Строчевая вышивка»</h3><p class="m sm" style="margin-top:6px">6 видов строчевой вышивки и минимум 8 работ: от нижегородского гипюра до цветной перевити.</p><div class="price"><b>от 34 900 ₽</b></div><button class="btn gold" data-go="course:st" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
+  '<section style="margin-top:28px"><span class="eb">― Попробовать бесплатно</span><h2>Видео <em>о методе</em></h2><p class="m sm">Анна пришлёт бесплатный урок по технике, которая вам нравится.</p>'+
+  TECH.map(function(t){return '<div class="card" style="margin-top:12px"><div class="ph" style="background-image:url(i/'+t[0]+'.webp);aspect-ratio:16/9"></div><div class="bd"><h3>'+t[1]+'</h3><p class="m sm" style="margin-top:6px">'+t[2]+'</p><button class="lnk" data-url="'+t[3]+'">Получить видео ⭢</button></div></div>';}).join('')+
+  '</section>';
+};
+
+V['course:nv']=function(){
+  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Базовый курс</span><h2>«Нить <em>времени»</em></h2><p class="m sm">Освойте 6 старинных техник и создайте 8 изделий — без опыта, без особой усидчивости и огромных затрат времени.</p>'+
+  '<div class="facts"><div><b>1 год</b><span>на все модули</span></div><div><b>3–4 ч</b><span>в неделю</span></div><div><b>0 %</b><span>рассрочка до 12 мес.</span></div></div>'+
+  '<span class="eb" style="margin-top:20px">― Программа</span>'+mods(NV_MODS)+
+  '<span class="eb" style="margin-top:22px">― Тарифы</span>'+
+  '<div class="tar"><h4>«Хочу только вышивать»</h4><div class="price"><b>29 990 ₽</b><s>44 990 ₽</s></div><p class="m sm">6 модулей по технике вышивки, проверка заданий, чат участниц.</p></div>'+
+  '<div class="tar best" style="margin-top:18px"><h4>«Хочу зарабатывать на вышивке»</h4><div class="price"><b>39 990 ₽</b><s>54 990 ₽</s></div><p class="m sm">Плюс модуль о продажах: где найти первых покупателей и как отвечать на «дорого».</p></div>'+
+  '<p class="m sm" style="margin-top:12px">Рассрочка банка 0 % на 3, 6 или 12 месяцев, или от школы: 50 % сейчас и 50 % через 2 недели.</p>'+
+  '<button class="btn gold" data-url="'+L.nv+'" style="margin-top:6px">Записаться на курс ⭢</button><button class="btn line" data-go="contact">Задать вопрос Анне</button>';
+};
+V['course:st']=function(){
+  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Русская вышивка по сетке</span><h2>«Строчевая <em>вышивка»</em></h2><p class="m sm">Изучите редкие техники и создайте уникальные аксессуары для себя и своего дома.</p>'+
+  '<div class="facts"><div><b>6</b><span>видов строчевой вышивки</span></div><div><b>50</b><span>практических уроков</span></div><div><b>8+</b><span>готовых работ</span></div></div>'+
+  '<span class="eb" style="margin-top:20px">― Что вы создадите</span>'+mods(ST_MODS)+
+  '<span class="eb" style="margin-top:22px">― Тарифы</span>'+
+  '<div class="tar"><h4>«Стандартный»</h4><div class="price"><b>34 900 ₽</b></div><p class="m sm">5 модулей, конспекты, общий чат и обратная связь. Доступ на 1 год.</p></div>'+
+  '<div class="tar"><h4>«Продвинутый»</h4><div class="price"><b>38 900 ₽</b></div><p class="m sm">Всё то же, доступ бессрочный. В обоих тарифах — печатная рабочая тетрадь с доставкой по России.</p></div>'+
+  '<button class="btn gold" data-url="'+L.st+'" style="margin-top:14px">Записаться на курс ⭢</button><button class="btn line" data-go="contact">Задать вопрос Анне</button>';
+};
+
+V.events=function(){
+  return '<span class="eb">― Мастер-классы и встречи</span><h2>Ближайшие <em>события</em></h2>'+
+  '<span class="eb" style="margin-top:16px">― Скоро</span>'+
+  '<div class="ev"><div class="d"><b>❄</b><span>к Новому году</span></div><div><h3>Дистанционный мастер-класс «Снежинка»</h3><p>Анна перезаписывает уроки, чтобы снежинку можно было вышить дома. Напишите, если хотите участвовать.</p><button class="lnk" data-url="'+L.tg+'">Хочу участвовать ⭢</button></div></div>'+
+  '<span class="eb" style="margin-top:22px">― Недавно</span>'+
+  '<div class="ev past"><div class="d"><b>13</b><span>дек</span></div><div><h3>Очный мастер-класс «Снежинка»</h3><p>Москва, ярмарка «Светлица», 13:00–15:00. В Москве уже складывается постоянная группа.</p></div></div>'+
+  '<div class="ev past"><div class="d"><b>12</b><span>дек</span></div><div><h3>Ярмарка «Светлица»</h3><p>Москва, 12 и 13 декабря. Анна привозила свои работы — их можно было рассмотреть и примерить.</p></div></div>'+
+  '<div class="card" style="margin-top:18px"><div class="bd"><h3>Не пропустить анонсы</h3><p class="m sm" style="margin-top:6px">Новые потоки, мастер-классы и разборы швов — в Telegram-канале школы.</p><button class="btn" data-url="'+L.ch+'">Подписаться на канал ⭢</button></div></div>';
+};
+
+V.contact=function(){
+  function row(k,t,s,u){return '<button class="ct" data-url="'+u+'"><span class="ic">'+svg(k)+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>';}
+  return '<span class="eb">― Связь</span><h2>Есть вопрос? <em>Напишите мне</em></h2><p class="m sm">Подскажу, с какой программы начать и что понадобится для первых стежков.</p>'+
+  '<div style="margin-top:14px">'+
+   row('tg','Написать Анне в Telegram','ответ лично от Анны',L.tg)+
+   row('wa','Написать в WhatsApp','если удобнее так',L.wa)+
+   row('vk','Сообщество ВКонтакте','24 тысячи участников',L.vk)+
+   row('ch','Telegram-канал школы','процесс работы и новости потоков',L.ch)+
+   row('yt','YouTube','бесплатные уроки и разборы',L.yt)+
+   row('mail','Написать на почту','для документов и оплаты из-за рубежа',L.mail)+
+  '</div>'+
+  '<button class="btn gold" data-go="quiz" style="margin-top:20px">Подобрать курс за 2 вопроса ⭢</button>';
+};
+
+var QZ={a:null};
+V.quiz=function(){
+  if(QZ.a===null) return '<span class="eb">― Подбор курса</span><div class="quiz"><div class="dots"><i class="on"></i><i></i></div><div class="q">Вы уже вышивали?</div>'+
+    '<button class="opt" data-q1="0">Никогда не держала иголку</button><button class="opt" data-q1="1">Немного, сама по книгам и видео</button><button class="opt" data-q1="2">Да, вышиваю уверенно</button></div>';
+  if(QZ.b==null) return '<span class="eb">― Подбор курса</span><div class="quiz"><div class="dots"><i class="on"></i><i class="on"></i></div><div class="q">Чего хочется больше?</div>'+
+    '<button class="opt" data-q2="0">Освоить основу и сделать первые изделия</button><button class="opt" data-q2="1">Ажурную вышивку по сетке, «русское кружево»</button><button class="opt" data-q2="2">Сначала попробовать бесплатно</button><button class="opt" data-q2="3">Вышивать на продажу</button></div>';
+  var r;
+  if(QZ.b===2) r=['Начните с бесплатного видео','Выберите технику, которая нравится, и Анна пришлёт урок о методе.','courses','Выбрать технику ⭢'];
+  else if(QZ.b===1&&QZ.a>0) r=['Вам подойдёт «Строчевая вышивка»','6 видов вышивки по сетке: гипюр, крестецкая строчка, белая строчка, сетка и цветная перевить.','course:st','Смотреть курс ⭢'];
+  else if(QZ.b===3) r=['Вам подойдёт «Нить времени», тариф «Хочу зарабатывать»','Базовые техники плюс модуль о продажах: что будут покупать и где найти первых заказчиков.','course:nv','Смотреть курс ⭢'];
+  else r=['Вам подойдёт «Нить времени»','Базовый курс с нуля: 6 техник, 8 изделий, проверка каждого задания.','course:nv','Смотреть курс ⭢'];
+  return '<span class="eb">― Подбор курса</span><div class="quiz"><div class="q">'+r[0]+'</div><p class="m sm">'+r[1]+'</p><button class="btn gold" data-go="'+r[2]+'">'+r[3]+'</button><button class="btn line" data-qr="1">Пройти заново</button></div>'+
+   '<p class="m sm" style="margin-top:14px;text-align:center">Сомневаетесь? <button class="lnk" data-url="'+L.tg+'">Спросите Анну ⭢</button></p>';
+};
+
+var cur='home',hist=[];
+function render(v,push){
+  if(!V[v])v='home';
+  if(push&&v!==cur)hist.push(cur);
+  cur=v;APP.innerHTML='<div class="fade">'+V[v]()+'</div>';
+  var tab=v.indexOf('course')===0?'courses':v;
+  Array.prototype.forEach.call(TB.children,function(b){b.classList.toggle('on',b.getAttribute('data-go')===tab);});
+  window.scrollTo(0,0);
+  if(inTG)tgPost('web_app_setup_back_button',{is_visible:hist.length>0});
+}
+function back(){if(lbOn){lbClose();return;}if(hist.length){var v=hist.pop();cur=null;render(v,false);}}
+window.addEventListener('message',function(e){try{var d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(d&&d.eventType==='back_button_pressed')back();}catch(x){}});
+window.Telegram=window.Telegram||{};window.Telegram.WebView=window.Telegram.WebView||{};
+window.Telegram.WebView.receiveEvent=function(t){if(t==='back_button_pressed')back();};
+window.TelegramGameProxy={receiveEvent:function(t){if(t==='back_button_pressed')back();}};
+
+/* lightbox */
+var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbOn=false,set=[],pos=0;
+function lbShow(){var g=set[pos];lbimg.src=g.f;document.getElementById('lbn').textContent=(pos+1)+' из '+set.length;document.getElementById('lbc').innerHTML='<b>'+esc(g.t)+'</b>Работа ученицы школы';}
+function lbOpen(i,s){set=G.filter(function(g){return s==='all'||g.c===s||(s==='home'&&g.home);});pos=Math.max(0,set.indexOf(G[i]));lbOn=true;lb.classList.add('on');lbShow();if(inTG)tgPost('web_app_setup_back_button',{is_visible:true});}
+function lbClose(){lbOn=false;lb.classList.remove('on');if(inTG)tgPost('web_app_setup_back_button',{is_visible:hist.length>0});}
+function lbStep(d){pos=(pos+d+set.length)%set.length;lbShow();haptic();}
+document.getElementById('lbx').onclick=lbClose;
+document.getElementById('lbp').onclick=function(){lbStep(-1);};
+document.getElementById('lbnx').onclick=function(){lbStep(1);};
+var sx=null;
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)lbStep(dx<0?1:-1);sx=null;});
+document.addEventListener('keydown',function(e){if(!lbOn)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1);});
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go],[data-url],[data-wf],[data-lb],[data-q1],[data-q2],[data-qr]');
+  if(!t)return;
+  e.preventDefault();
+  if(t.hasAttribute('data-url')){openExt(t.getAttribute('data-url'));return;}
+  haptic();
+  if(t.hasAttribute('data-wf')){wf=t.getAttribute('data-wf');APP.innerHTML='<div>'+V.works()+'</div>';return;}
+  if(t.hasAttribute('data-lb')){lbOpen(+t.getAttribute('data-lb'),t.getAttribute('data-set'));return;}
+  if(t.hasAttribute('data-q1')){QZ.a=+t.getAttribute('data-q1');QZ.b=null;render('quiz',false);return;}
+  if(t.hasAttribute('data-q2')){QZ.b=+t.getAttribute('data-q2');render('quiz',false);return;}
+  if(t.hasAttribute('data-qr')){QZ.a=null;QZ.b=null;render('quiz',false);return;}
+  var go=t.getAttribute('data-go');
+  if(go==='quiz'&&cur!=='quiz'){QZ.a=null;QZ.b=null;}
+  var isTab=t.parentNode===TB;
+  if(isTab){hist=[];cur=null;render(go,false);}else render(go,true);
+});
+render('home',false);
+})();
+</script>
+</body>
+</html>

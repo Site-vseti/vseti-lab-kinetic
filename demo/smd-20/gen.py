@@ -400,11 +400,11 @@ EXTRA = {
  6: '.ph{min-height:180px}',
  7: '.w2{min-height:100svh;display:flex;flex-direction:column}.big{margin-top:auto}.ft{margin-top:auto;padding-top:18px}',
  8: 'body{min-height:100svh;display:flex;flex-direction:column}.hero{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}',
- 9: '.mp{height:max(300px,50svh)}',
+ 9: '.mp{height:max(300px,58svh)}',
  13: 'body{min-height:100svh;display:flex;flex-direction:column}.ch{flex:1;justify-content:flex-end;width:100%}',
  14: '.w2{min-height:100svh;display:flex;flex-direction:column}.mn{flex:1;display:flex;flex-direction:column;justify-content:center}',
  15: 'body{min-height:100svh;display:flex;flex-direction:column}.w2{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}.g b{font-size:56px}',
- 16: '.c{height:max(330px,56svh)}',
+ 16: '.c{height:max(330px,64svh)}',
  18: '.w2{min-height:100svh;display:flex;flex-direction:column}.go{margin-top:auto}h1{font-size:44px}',
 }
 HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'

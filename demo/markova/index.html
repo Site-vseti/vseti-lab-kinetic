@@ -144,7 +144,7 @@ details .in ul{margin:0}
 .lb .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:40px;cursor:pointer}
 .lb .im{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .lb .im img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s,opacity .25s}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:22px;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(28,24,22,.55);color:#fff;font-size:30px;line-height:44px;cursor:pointer}
 .lb .pv{left:8px}.lb .nx{right:8px}
 .lb .cap{color:#e9e1da;text-align:center;font-size:13px;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
 .lb .cap b{display:block;font:italic 400 20px/1.2 var(--fh);color:#fff}
@@ -284,7 +284,7 @@ V.home=function(){
    '<h3 style="margin-bottom:8px">Здравствуйте! Меня зовут Анна Маркова</h3>'+
    '<p class="sm m">Я вышиваю с детства — и хочу, чтобы в русскую вышивку влюблялись так же, как когда-то влюбилась я.</p></div></div>'+
    '<ul class="tri"><li>Практикующий педагог по старинным техникам русской вышивки</li><li>Автор более 20 курсов и 50 мастер-классов</li><li>Красный диплом ВШНИ по направлению «Художественная вышивка»</li><li>Мои работы находятся в фонде Русского музея</li></ul></section>'+
-  '<section><span class="eb">― Новичкам</span><div class="card"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd">'+
+  '<section><span class="eb">― Новичкам</span><div class="card"><div class="ph" style="background-image:url(i/nv.webp?v=2);background-position:center 22%"></div><div class="bd">'+
    '<span class="tag">Можно с нуля</span><span class="tag">8 изделий</span>'+
    '<h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">Базовый курс: 6 старинных техник и 8 изделий с ручной вышивкой — для себя, близких или на продажу.</p>'+
    '<div class="price"><b>от 29 990 ₽</b><span class="m sm nw">или от 2 500 ₽ в месяц</span></div>'+
@@ -308,7 +308,7 @@ V.works=function(){
 
 V.courses=function(){
   return '<span class="eb">― Программы обучения</span><h2>Традиционные техники, <em>которым мы учим</em></h2><p class="m sm">От первого стежка до сложного авторского изделия. Уроки в записи, доступ из любой точки мира.</p>'+
-  '<div class="card" style="margin-top:14px"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd"><span class="tag">Базовый</span><span class="tag">Можно с нуля</span><h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">6 старинных техник и модуль о продаже изделий. Каждый модуль заканчивается готовой работой.</p><div class="price"><b>от 29 990 ₽</b><s>44 990 ₽</s></div><button class="btn gold" data-go="course:nv" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
+  '<div class="card" style="margin-top:14px"><div class="ph" style="background-image:url(i/nv.webp?v=2);background-position:center 22%"></div><div class="bd"><span class="tag">Базовый</span><span class="tag">Можно с нуля</span><h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">6 старинных техник и модуль о продаже изделий. Каждый модуль заканчивается готовой работой.</p><div class="price"><b>от 29 990 ₽</b><s>44 990 ₽</s></div><button class="btn gold" data-go="course:nv" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
   '<div class="card"><div class="ph" style="background-image:url(i/st.webp)"></div><div class="bd"><span class="tag">Вышивка по сетке</span><h3>«Строчевая вышивка»</h3><p class="m sm" style="margin-top:6px">6 видов строчевой вышивки и минимум 8 работ: от нижегородского гипюра до цветной перевити.</p><div class="price"><b>от 34 900 ₽</b></div><button class="btn gold" data-go="course:st" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
   '<section style="margin-top:28px"><span class="eb">― Попробовать бесплатно</span><h2>Видео <em>о методе</em></h2><p class="m sm">Анна пришлёт бесплатный урок по технике, которая вам нравится.</p>'+
   TECH.map(function(t){return '<div class="card" style="margin-top:12px"><div class="ph" style="background-image:url(i/'+t[0]+'.webp);aspect-ratio:16/9"></div><div class="bd"><h3>'+t[1]+'</h3><p class="m sm" style="margin-top:6px">'+t[2]+'</p><button class="lnk" data-url="'+t[3]+'">Получить видео ⭢</button></div></div>';}).join('')+

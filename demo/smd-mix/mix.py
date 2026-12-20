@@ -53,15 +53,15 @@ s = side(s, 'prices', '88284', 'r'); s = side(s, 'booking', '40183', 'l'); s = s
 s = s.replace('<a class="btn wa" href="https://wa.me/79692041639" target="_blank" rel="noopener">WhatsApp</a>', '<a class="ic wa" href="https://wa.me/79692041639" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>', 1)
 s = s.replace('<a class="btn tg" href="https://t.me/+79692041639" target="_blank" rel="noopener">Telegram</a>', '<a class="ic tg" href="https://t.me/+79692041639" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>', 1)
 s = s.replace('<h2 class="ph3">Акции</h2>', '<h2 class="ph3">Акции</h2>' + scn('1046973'), 1)
-# Ролики вместо четырёх картинок (20.12): Mixkit, бесплатная лицензия Mixkit для видео; грузятся, только когда на виду; без движения — неподвижный кадр
-def vid(name, alt):
-    return '<video class="lv sbg" muted loop playsinline preload="none" poster="v/%s.jpg" data-src="v/%s.mp4" aria-label="%s"></video>' % (name, name, alt)
-for img, name, alt in (('../smd-site/assets/img/karies.webp', 'stom', 'Стоматологическая установка и инструменты'),
-                       ('../smd-site/assets/photos/urolog.webp', 'uzi', 'Аппарат УЗИ с изображением на экране'),
-                       ('../smd-site/assets/img/massage.webp', 'massazh', 'Руки массажиста во время массажа спины')):
+# Вместо четырёх картинок (20.12): «Стоматология», «Массаж» и «Имплантация» — картинки FLUX.1-schnell (лицензия Apache 2.0) с медленным наездом камеры, «Урология и УЗИ» — лотти с LottieFiles; движутся, только когда на виду
+def kb(name, alt, w, h, cls=''):
+    return '<div class="kbw sbg%s"><img src="v/%s.webp" alt="%s" width="%d" height="%d" loading="lazy"></div>' % (cls, name, alt, w, h)
+for img, html in (('../smd-site/assets/img/karies.webp', kb('stom', 'Светлый стоматологический кабинет', 900, 478)),
+                  ('../smd-site/assets/photos/urolog.webp', '<div class="cl sbg" data-l="v/uzi.json" aria-label="Урология и УЗИ"></div>'),
+                  ('../smd-site/assets/img/massage.webp', kb('massazh', 'Кабинет массажа и физиотерапии', 900, 478, ' kb2'))):
     i = s.index('<img src="%s"' % img); j = s.index('>', i) + 1
-    s = s[:i] + vid(name, alt) + s[j:]
-s = s.replace('<img src="impl-big.webp" alt="Челюсти с зубными имплантами" width="900" height="572" loading="lazy">', vid('implant', 'Модель челюсти с зубами: чистка ирригатором'), 1)
+    s = s[:i] + html + s[j:]
+s = s.replace('<img src="impl-big.webp" alt="Челюсти с зубными имплантами" width="900" height="572" loading="lazy">', kb('implant', 'Зубной имплант с коронкой между зубами', 900, 577), 1)
 CSS = '''
 /* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
 section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
@@ -93,8 +93,13 @@ section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34
 .scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}#doctors .scn{margin-top:-18px}
 .bigprice .scn{align-self:center;margin-top:22px}.about .scn{align-self:center}
 .scn-a{width:min(320px,90%);height:190px;margin:0 auto}
-.ci-big{height:auto;aspect-ratio:720/458;max-height:340px;background:#dfe7ea}
-.cimg video{width:100%;height:100%;object-fit:cover;display:block}
+.ci-big{height:auto;aspect-ratio:900/577;max-height:340px;background:#d9efe6}
+.kbw{width:100%;height:100%;overflow:hidden}.kbw img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);animation:kb 16s ease-in-out infinite alternate;animation-play-state:paused}
+.kbw.on img{animation-play-state:running}.kb2 img{animation-name:kb2}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.18) translate(-3%,-2%)}}
+@keyframes kb2{from{transform:scale(1.18) translate(3%,1%)}to{transform:scale(1.04) translate(0,0)}}
+.cl{width:100%;height:100%;background:#f3f9fc}.cl svg{width:100%!important;height:100%!important}
+@media (prefers-reduced-motion:reduce){.kbw img{animation:none}}
 .side{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:center;text-align:left;margin-bottom:24px}
 .side-l{grid-template-columns:128px 1fr}.side-l .scn{order:-1}
 .side .sub{margin:0!important;max-width:none}.side h2{margin-bottom:.35em}.side .scn{width:100%;height:128px;margin:0}
@@ -116,7 +121,7 @@ addEventListener('load',function(){
   function lib(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s);}
   var lite=!!(navigator.connection&&navigator.connection.saveData);
   function start(el){
-    if(el.tagName==='VIDEO'){if(still||lite)return;if(!el.getAttribute('src'))el.src=el.dataset.src;var pr=el.play();if(pr&&pr.catch)pr.catch(function(){});return;}
+    if(el.classList.contains('kbw')){if(!still&&!lite)el.classList.add('on');return;}
     if(el.dataset.l){var a=live.get(el);
       if(!a&&window.lottie){a=lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,path:(innerWidth<900&&el.dataset.lm)||el.dataset.l,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}});
         a.addEventListener('DOMLoaded',function(){if(still||!vis.has(el))a.goToAndStop(Math.floor(a.totalFrames*.35),true);else a.play();});live.set(el,a);}
@@ -132,7 +137,7 @@ addEventListener('load',function(){
       top=(hd+eb.getBoundingClientRect().top-hr.top)/2-h/2;
     bg.style.width=w+'px';bg.style.height=h+'px';bg.style.top=top+'px';}
   fitK();addEventListener('resize',fitK);
-  function stop(el){if(el.tagName==='VIDEO'){el.pause();return;}var a=live.get(el);if(!a)return;if(el.dataset.l)a.pause();else{a.destroy();live.delete(el);}}
+  function stop(el){if(el.classList.contains('kbw')){el.classList.remove('on');return;}var a=live.get(el);if(!a)return;if(el.dataset.l)a.pause();else{a.destroy();live.delete(el);}}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vis.add(e.target);start(e.target);}else{vis.delete(e.target);stop(e.target);}});},{rootMargin:'100px 0px'});
   document.querySelectorAll('.sbg').forEach(function(el){io.observe(el);});
   var pb=document.getElementById('promoBox');if(pb)new MutationObserver(function(){pb.querySelectorAll('.sbg').forEach(function(el){io.observe(el);});}).observe(pb,{childList:true});
@@ -140,7 +145,7 @@ addEventListener('load',function(){
 </script>
 '''
 s = s.replace('</body>', LOT + '</body>', 1)
-DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — №8 «Сеть нейронов». Ролики в карточках «Стоматология», «Урология и УЗИ», «Массаж и физиотерапия» и в «Имплантации» — Mixkit, бесплатная лицензия Mixkit для видео. Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
+DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — №8 «Сеть нейронов». Картинки «Стоматология», «Массаж и физиотерапия» и «Имплантация» созданы нейросетью FLUX.1-schnell (лицензия Apache 2.0), анимация «Урология и УЗИ» — LottieFiles, Lottie Simple License. Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
 k = s.rindex('</footer>')
 s = s[:k] + DEMO + s[k:]
 s = s.replace('<title>', '<title>Варианты 1 + 3 — ', 1)

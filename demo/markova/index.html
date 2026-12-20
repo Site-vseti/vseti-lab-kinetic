@@ -154,6 +154,7 @@ details .in ul{margin:0}
 .fade{animation:fd .25s ease}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="cab.css?v=1">
 </head>
 <body>
 <div class="col">
@@ -384,7 +385,7 @@ function render(v,push){
   window.scrollTo(0,0);
   if(inTG)tgPost('web_app_setup_back_button',{is_visible:hist.length>0});
 }
-function back(){if(lbOn){lbClose();return;}if(hist.length){var v=hist.pop();cur=null;render(v,false);}}
+function back(){if(window.CAB&&window.CAB.back())return;if(lbOn){lbClose();return;}if(hist.length){var v=hist.pop();cur=null;render(v,false);}}
 window.addEventListener('message',function(e){try{var d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(d&&d.eventType==='back_button_pressed')back();}catch(x){}});
 window.Telegram=window.Telegram||{};window.Telegram.WebView=window.Telegram.WebView||{};
 window.Telegram.WebView.receiveEvent=function(t){if(t==='back_button_pressed')back();};
@@ -420,8 +421,11 @@ document.addEventListener('click',function(e){
   var isTab=t.parentNode===TB;
   if(isTab){hist=[];cur=null;render(go,false);}else render(go,true);
 });
+/* для вкладок хозяйки (cab.js) */
+window.MK={tgPost:tgPost,inTG:inTG,haptic:haptic,esc:esc,mods:{nv:NV_MODS,st:ST_MODS},syncBack:function(){if(inTG)tgPost('web_app_setup_back_button',{is_visible:hist.length>0||lbOn});}};
 render('home',false);
 })();
 </script>
+<script src="cab.js?v=1"></script>
 </body>
 </html>

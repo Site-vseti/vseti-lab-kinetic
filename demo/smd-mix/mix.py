@@ -6,7 +6,7 @@ s = open('../smd-site/index.html', encoding='utf-8').read()
 s = s.replace('assets/', '../smd-site/assets/')
 a = s.index('<div class="scroller" id="scroller">'); b = s.index('<main id="top">')
 HERO = '''<section class="mx" id="hero" aria-label="«СМД+» — запись к врачу">
-  <div class="mx-bg sbg" data-l="../smd-anim/l/97068.json" aria-hidden="true"></div>
+  <div class="mx-bg sbg" data-l="kardio.json" aria-hidden="true"></div>
   <div class="wrap mx-in">
     <div class="mx-t">
       <span class="eb">Санкт-Петербург · м.&nbsp;«Пионерская» · ежедневно <span class="nw">9:00–21:00</span></span>
@@ -27,8 +27,9 @@ HERO = '''<section class="mx" id="hero" aria-label="«СМД+» — запись
 </section>
 '''
 s = s[:a] + HERO + s[b:]
-s = s.replace('<section class="blk" id="implant">', '<section class="blk" id="implant"><div class="s-mol sbg" data-l="' + MOLF + '" aria-hidden="true"></div>', 1)
-s = s.replace('<section class="blk alt" id="booking">', '<section class="blk alt" id="booking"><div class="s-net sbg" data-v="net" aria-hidden="true"></div>', 1)
+s = s.replace('<section class="blk" id="implant">', '<section class="blk" id="implant"><div class="s-net sbg" data-v="net" data-bg="ffffff" aria-hidden="true"></div>', 1)
+# картинка с челюстями: та же иллюстрация клиники (slider-7-impl.jpg с cmd.spb.ru) в большом размере, обрезана по рисунку
+s = s.replace('<div class="cimg"><img src="../smd-site/assets/img/impl.webp" alt="Схема дентального импланта" loading="lazy" referrerpolicy="no-referrer"></div>', '<div class="cimg ci-big"><img src="impl-big.webp" alt="Челюсти с зубными имплантами" width="900" height="572" loading="lazy"></div>', 1)
 
 # Сценки с врачами из витрины /demo/smd-anim/vrachi.html (20.12): в каждом разделе своя, по смыслу; грузятся, только когда раздел на виду
 def scn(f, cls=''):
@@ -39,15 +40,25 @@ def after_in(s, anchor, start, html):
 def into_center(s, sid, f):
     i = s.index('id="%s"' % sid); c = s.index('<div class="center">', i); j = s.index('</div>', c)
     return s[:j] + scn(f) + s[j:]
-s = after_in(s, '</p>', '<section class="after" id="about">', scn('119294', ' scn-l'))
+s = s.replace('<div class="circle"><b>6</b><span>врачей<br>в команде клиники</span></div>', scn('119294', ' scn-a'), 1)
 s = after_in(s, 'Записаться на консультацию</a>', '<section class="blk" id="implant">', scn('146041', ' scn-l'))
-for sid, f in (('doctors', '128356'), ('prices', '88284'), ('booking', '40183'), ('reviews', '114372'), ('contacts', '1047191')):
+def side(s, sid, f, lr):
+    i = s.index('id="%s"' % sid); c = s.index('<div class="center">', i); j = s.index('</div>', c)
+    inner = s[c + len('<div class="center">'):j]
+    return s[:c] + '<div class="center side side-%s"><div class="tx">%s</div>%s' % (lr, inner, scn(f)) + s[j:]
+for sid, f in (('doctors', '128356'), ('contacts', '1047191')):
     s = into_center(s, sid, f)
+s = side(s, 'prices', '88284', 'r'); s = side(s, 'booking', '40183', 'l'); s = side(s, 'reviews', '114372', 'r')
+# WhatsApp и Telegram — аккуратные круглые значки (Simple Icons, CC0)
+s = s.replace('<a class="btn wa" href="https://wa.me/79692041639" target="_blank" rel="noopener">WhatsApp</a>', '<a class="ic wa" href="https://wa.me/79692041639" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>', 1)
+s = s.replace('<a class="btn tg" href="https://t.me/+79692041639" target="_blank" rel="noopener">Telegram</a>', '<a class="ic tg" href="https://t.me/+79692041639" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>', 1)
 s = s.replace('<h2 class="ph3">Акции</h2>', '<h2 class="ph3">Акции</h2>' + scn('1046973'), 1)
 CSS = '''
 /* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
-.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 18px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
-.mx-bg{position:absolute;left:0;right:0;top:calc(var(--hh) - 30px);height:min(420px,60vw);opacity:.55;pointer-events:none}
+.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
+/* кардиограмма — над заголовком, в белой полосе: та же лотти №1, по высоте сжата в 2,5 раза (kardio.json) */
+.mx-bg{position:absolute;left:0;right:0;top:calc(var(--hh) - 111px);height:306px;opacity:.6;pointer-events:none}
+@media(min-width:900px){.mx{padding-top:calc(var(--hh) + 18px)}.mx-bg{top:calc(var(--hh) - 152px);height:408px}}
 .mx-bg svg{width:100%!important;height:100%!important}
 .mx-in{position:relative;display:grid;gap:22px;align-items:center}
 .mx h1 em{font-style:normal;color:var(--b)}
@@ -67,11 +78,19 @@ CSS = '''
 .mx-demo{font-size:.78rem;color:#6b7c88;text-align:center;padding:10px 16px 0}
 @media(min-width:900px){.mx-in{grid-template-columns:1.1fr .9fr}.mx-pr{display:grid;grid-template-columns:1fr 1.4fr;gap:8px 28px;align-items:center}.mx-pr .mx-sm,.mx-pr .mx-all{grid-column:2}}
 #implant,#booking{position:relative;overflow:hidden}#implant>.wrap,#booking>.wrap{position:relative;z-index:1}
-.s-mol{position:absolute;right:-6%;top:-4%;width:min(560px,80vw);aspect-ratio:1;opacity:.55;pointer-events:none}.s-mol svg,.mx-bg svg{width:100%!important;height:100%!important}
 .s-net{position:absolute;inset:0;pointer-events:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.mx-bg{opacity:.5}}
 .scn{width:min(320px,84%);height:180px;margin:14px auto 0;pointer-events:none}.scn svg{width:100%!important;height:100%!important}
-.scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}#booking .scn{margin-bottom:16px}
+.scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}#doctors .scn{margin-top:-18px}
+.scn-a{width:min(320px,90%);height:190px;margin:0 auto}
+.ci-big{height:auto;aspect-ratio:900/572;max-height:340px;background:#00c57d}.ci-big img{object-fit:contain;object-position:50% 50%}
+.side{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:center;text-align:left;margin-bottom:24px}
+.side-l{grid-template-columns:128px 1fr}.side-l .scn{order:-1}
+.side .sub{margin:0!important;max-width:none}.side h2{margin-bottom:.35em}.side .scn{width:100%;height:128px;margin:0}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:#fff;flex:none;transition:transform .15s}
+.ic svg{width:26px;height:26px;fill:currentColor}.ic.wa{background:#25D366}.ic.tg{background:#26A5E4}.ic:hover{transform:translateY(-2px)}
+.msg{align-items:center}
+@media(min-width:900px){.side{grid-template-columns:1fr 280px;gap:40px;max-width:940px;margin:0 auto 34px}.side-l{grid-template-columns:280px 1fr}.side .scn{height:190px}.scn-a{height:240px}}
 @media(min-width:900px){.scn{height:210px}}
 '''
 s = s.replace('</style>', CSS + '</style>', 1)
@@ -90,7 +109,7 @@ addEventListener('load',function(){
         a.addEventListener('DOMLoaded',function(){if(still||!vis.has(el))a.goToAndStop(Math.floor(a.totalFrames*.35),true);else a.play();});live.set(el,a);}
       else if(a&&a.isLoaded&&!still)a.play();
     }else if(!still&&!live.get(el)){
-      var go=function(){if(!vis.has(el)||live.get(el))return;live.set(el,VANTA.NET({el:el,mouseControls:true,touchControls:false,gyroControls:false,scale:1,scaleMobile:1,color:0x3f97cf,backgroundColor:0xeaf7e6,points:7,maxDistance:18,spacing:20}));};
+      var go=function(){if(!vis.has(el)||live.get(el))return;live.set(el,VANTA.NET({el:el,mouseControls:true,touchControls:false,gyroControls:false,scale:1,scaleMobile:1,color:0x3f97cf,backgroundColor:parseInt(el.dataset.bg||'eaf7e6',16),points:7,maxDistance:18,spacing:20}));};
       if(window.VANTA&&VANTA.NET)go();else if(!three){three=1;lib('../smd-anim/three.r134.min.js',function(){lib('../smd-anim/vanta.net.min.js',go);});}
     }
   }
@@ -102,7 +121,7 @@ addEventListener('load',function(){
 </script>
 '''
 s = s.replace('</body>', LOT + '</body>', 1)
-DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — ' + MOLN + ', «Запись на приём» — №8 «Сеть нейронов». Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
+DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — №8 «Сеть нейронов». Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
 k = s.rindex('</footer>')
 s = s[:k] + DEMO + s[k:]
 s = s.replace('<title>', '<title>Варианты 1 + 3 — ', 1)

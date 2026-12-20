@@ -16,8 +16,16 @@ def find(name):
     return None
 
 
-def save(src, dst, w, q=78, crop=None):
-    im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+def save(src, dst, w, q=78, crop=None, box=None):
+    im = ImageOps.exif_transpose(Image.open(src))
+    if box:
+        im = im.crop(tuple(box))
+    if im.mode in ('RGBA', 'LA', 'P'):  # прозрачное — на кремовый фон сайта, не на чёрный
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, (250, 243, 238))
+        bg.paste(im, mask=im.split()[3])
+        im = bg
+    im = im.convert('RGB')
     if crop:
         im = ImageOps.fit(im, crop, Image.LANCZOS)
     im.thumbnail((w, w), Image.LANCZOS)  # w — предел по длинной стороне
@@ -26,9 +34,9 @@ def save(src, dst, w, q=78, crop=None):
 
 
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pick.json')))
-for dst, (name, w) in CFG['single'].items():
+for dst, (name, w, *box) in CFG['single'].items():
     f = find(name)
-    print(dst, name, save(f, f'{OUT}/i/{dst}.webp', w) if f else 'НЕТ ИСХОДНИКА')
+    print(dst, name, save(f, f'{OUT}/i/{dst}.webp', w, box=box[0] if box else None) if f else 'НЕТ ИСХОДНИКА')
 
 G = []
 for cat, title, names in CFG['gallery']:

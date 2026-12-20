@@ -138,13 +138,13 @@ details .in ul{margin:0}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9a9294;font:600 10.5px var(--fb);cursor:pointer;padding:0}
 .tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:var(--g)}
-.lb{position:fixed;inset:0;z-index:60;background:rgba(28,24,22,.96);display:none;flex-direction:column;touch-action:pan-y}
+.lb{position:fixed;inset:0;z-index:60;background:#1c1816;display:none;flex-direction:column;touch-action:pan-y}
 .lb.on{display:flex}
 .lb .bar{display:flex;align-items:center;justify-content:space-between;color:#eee;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));font-size:13px}
 .lb .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:40px;cursor:pointer}
 .lb .im{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .lb .im img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s,opacity .25s}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:22px;cursor:pointer}
 .lb .pv{left:8px}.lb .nx{right:8px}
 .lb .cap{color:#e9e1da;text-align:center;font-size:13px;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
 .lb .cap b{display:block;font:italic 400 20px/1.2 var(--fh);color:#fff}
@@ -267,7 +267,7 @@ V.home=function(){
   var w=G.filter(function(g){return g.home;});
   return ''+
   '<div class="hero">'+
-   '<span class="eb">― Школа русской ручной вышивки · с 2016 года</span>'+
+   '<span class="eb">― Школа русской ручной вышивки · <span class="nw">с 2016 года</span></span>'+
    '<h1>Древнее искусство русской вышивки — <em>в ваших руках</em></h1>'+
    '<p>Учим традиционным техникам ручной вышивки онлайн — бережно, по шагам, с нуля.</p>'+
    '<div class="ph2"><div style="background-image:url(i/h1.webp);background-position:center 20%"></div><div style="background-image:url(i/h2.webp)"></div></div>'+
@@ -286,7 +286,7 @@ V.home=function(){
    '<ul class="tri"><li>Практикующий педагог по старинным техникам русской вышивки</li><li>Автор более 20 курсов и 50 мастер-классов</li><li>Красный диплом ВШНИ по направлению «Художественная вышивка»</li><li>Мои работы находятся в фонде Русского музея</li></ul></section>'+
   '<section><span class="eb">― Новичкам</span><div class="card"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd">'+
    '<span class="tag">Можно с нуля</span><span class="tag">8 изделий</span>'+
-   '<h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">Базовый курс: 6 старинных техник и 8 изделий с ручной вышивкой — для себя, близких или на продажу.</p>'+
+   '<h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">Базовый курс: 6 старинных техник и 8 изделий с ручной вышивкой — для себя, близких или на продажу.</p>'+
    '<div class="price"><b>от 29 990 ₽</b><span class="m sm nw">или от 2 500 ₽ в месяц</span></div>'+
    '<button class="btn gold" data-go="course:nv" style="margin-top:12px">Подробнее о курсе ⭢</button></div></div></section>'+
   '<section><span class="eb">― Как проходит обучение</span><h2>Спокойно, по шагам, <em>из любой точки мира</em></h2><div class="steps" style="margin-top:14px">'+
@@ -298,7 +298,7 @@ V.home=function(){
 
 var wf='all';
 V.works=function(){
-  var cats=[['all','Все'],['nv','«Нить времени»'],['st','Строчевая вышивка'],['home','С главной сайта']];
+  var cats=[['all','Все'],['nv','«Нить времени»'],['st','Строчевая вышивка'],['home','С главной сайта']];
   var list=G.filter(function(g){return wf==='all'||g.c===wf||(wf==='home'&&g.home);});
   return '<span class="eb">― Галерея</span><h2>Работы <em>учениц</em></h2><p class="m sm">Большинство начинали без опыта. Нажмите на фото, чтобы рассмотреть.</p>'+
   '<div class="chips">'+cats.map(function(c){return '<button class="chip'+(wf===c[0]?' on':'')+'" data-wf="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>'+
@@ -308,26 +308,26 @@ V.works=function(){
 
 V.courses=function(){
   return '<span class="eb">― Программы обучения</span><h2>Традиционные техники, <em>которым мы учим</em></h2><p class="m sm">От первого стежка до сложного авторского изделия. Уроки в записи, доступ из любой точки мира.</p>'+
-  '<div class="card" style="margin-top:14px"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd"><span class="tag">Базовый</span><span class="tag">Можно с нуля</span><h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">6 старинных техник и модуль о продаже изделий. Каждый модуль заканчивается готовой работой.</p><div class="price"><b>от 29 990 ₽</b><s>44 990 ₽</s></div><button class="btn gold" data-go="course:nv" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
-  '<div class="card"><div class="ph" style="background-image:url(i/st.webp)"></div><div class="bd"><span class="tag">Вышивка по сетке</span><h3>«Строчевая вышивка»</h3><p class="m sm" style="margin-top:6px">6 видов строчевой вышивки и минимум 8 работ: от нижегородского гипюра до цветной перевити.</p><div class="price"><b>от 34 900 ₽</b></div><button class="btn gold" data-go="course:st" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
+  '<div class="card" style="margin-top:14px"><div class="ph" style="background-image:url(i/nv.webp);background-position:center 22%"></div><div class="bd"><span class="tag">Базовый</span><span class="tag">Можно с нуля</span><h3>«Нить времени»</h3><p class="m sm" style="margin-top:6px">6 старинных техник и модуль о продаже изделий. Каждый модуль заканчивается готовой работой.</p><div class="price"><b>от 29 990 ₽</b><s>44 990 ₽</s></div><button class="btn gold" data-go="course:nv" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
+  '<div class="card"><div class="ph" style="background-image:url(i/st.webp)"></div><div class="bd"><span class="tag">Вышивка по сетке</span><h3>«Строчевая вышивка»</h3><p class="m sm" style="margin-top:6px">6 видов строчевой вышивки и минимум 8 работ: от нижегородского гипюра до цветной перевити.</p><div class="price"><b>от 34 900 ₽</b></div><button class="btn gold" data-go="course:st" style="margin-top:12px">Программа и тарифы ⭢</button></div></div>'+
   '<section style="margin-top:28px"><span class="eb">― Попробовать бесплатно</span><h2>Видео <em>о методе</em></h2><p class="m sm">Анна пришлёт бесплатный урок по технике, которая вам нравится.</p>'+
   TECH.map(function(t){return '<div class="card" style="margin-top:12px"><div class="ph" style="background-image:url(i/'+t[0]+'.webp);aspect-ratio:16/9"></div><div class="bd"><h3>'+t[1]+'</h3><p class="m sm" style="margin-top:6px">'+t[2]+'</p><button class="lnk" data-url="'+t[3]+'">Получить видео ⭢</button></div></div>';}).join('')+
   '</section>';
 };
 
 V['course:nv']=function(){
-  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Базовый курс</span><h2>«Нить <em>времени»</em></h2><p class="m sm">Освойте 6 старинных техник и создайте 8 изделий — без опыта, без особой усидчивости и огромных затрат времени.</p>'+
-  '<div class="facts"><div><b>1 год</b><span>на все модули</span></div><div><b>3–4 ч</b><span>в неделю</span></div><div><b>0 %</b><span>рассрочка до 12 мес.</span></div></div>'+
+  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Базовый курс</span><h2>«Нить <em>времени»</em></h2><p class="m sm">Освойте 6 старинных техник и создайте 8 изделий — без опыта, без особой усидчивости и огромных затрат времени.</p>'+
+  '<div class="facts"><div><b>1 год</b><span>на все модули</span></div><div><b>3–4 ч</b><span>в неделю</span></div><div><b>0 %</b><span>рассрочка</span></div></div>'+
   '<span class="eb" style="margin-top:20px">― Программа</span>'+mods(NV_MODS)+
   '<span class="eb" style="margin-top:22px">― Тарифы</span>'+
-  '<div class="tar"><h4>«Хочу только вышивать»</h4><div class="price"><b>29 990 ₽</b><s>44 990 ₽</s></div><p class="m sm">6 модулей по технике вышивки, проверка заданий, чат участниц.</p></div>'+
-  '<div class="tar best" style="margin-top:18px"><h4>«Хочу зарабатывать на вышивке»</h4><div class="price"><b>39 990 ₽</b><s>54 990 ₽</s></div><p class="m sm">Плюс модуль о продажах: где найти первых покупателей и как отвечать на «дорого».</p></div>'+
+  '<div class="tar"><h4>«Хочу только вышивать»</h4><div class="price"><b>29 990 ₽</b><s>44 990 ₽</s></div><p class="m sm">6 модулей по технике вышивки, проверка заданий, чат участниц.</p></div>'+
+  '<div class="tar best" style="margin-top:18px"><h4>«Хочу зарабатывать на вышивке»</h4><div class="price"><b>39 990 ₽</b><s>54 990 ₽</s></div><p class="m sm">Плюс модуль о продажах: где найти первых покупателей и как отвечать на «дорого».</p></div>'+
   '<p class="m sm" style="margin-top:12px">Рассрочка банка 0 % на 3, 6 или 12 месяцев, или от школы: 50 % сейчас и 50 % через 2 недели.</p>'+
   '<button class="btn gold" data-url="'+L.nv+'" style="margin-top:6px">Записаться на курс ⭢</button><button class="btn line" data-go="contact">Задать вопрос Анне</button>';
 };
 V['course:st']=function(){
-  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Русская вышивка по сетке</span><h2>«Строчевая <em>вышивка»</em></h2><p class="m sm">Изучите редкие техники и создайте уникальные аксессуары для себя и своего дома.</p>'+
-  '<div class="facts"><div><b>6</b><span>видов строчевой вышивки</span></div><div><b>50</b><span>практических уроков</span></div><div><b>8+</b><span>готовых работ</span></div></div>'+
+  return '<button class="back" data-go="courses">‹ Все курсы</button><span class="eb">― Русская вышивка по сетке</span><h2>«Строчевая <em>вышивка»</em></h2><p class="m sm">Изучите редкие техники и создайте уникальные аксессуары для себя и своего дома.</p>'+
+  '<div class="facts"><div><b>6</b><span>видов вышивки</span></div><div><b>50</b><span>уроков</span></div><div><b>8+</b><span>работ</span></div></div>'+
   '<span class="eb" style="margin-top:20px">― Что вы создадите</span>'+mods(ST_MODS)+
   '<span class="eb" style="margin-top:22px">― Тарифы</span>'+
   '<div class="tar"><h4>«Стандартный»</h4><div class="price"><b>34 900 ₽</b></div><p class="m sm">5 модулей, конспекты, общий чат и обратная связь. Доступ на 1 год.</p></div>'+
@@ -367,9 +367,9 @@ V.quiz=function(){
     '<button class="opt" data-q2="0">Освоить основу и сделать первые изделия</button><button class="opt" data-q2="1">Ажурную вышивку по сетке, «русское кружево»</button><button class="opt" data-q2="2">Сначала попробовать бесплатно</button><button class="opt" data-q2="3">Вышивать на продажу</button></div>';
   var r;
   if(QZ.b===2) r=['Начните с бесплатного видео','Выберите технику, которая нравится, и Анна пришлёт урок о методе.','courses','Выбрать технику ⭢'];
-  else if(QZ.b===1&&QZ.a>0) r=['Вам подойдёт «Строчевая вышивка»','6 видов вышивки по сетке: гипюр, крестецкая строчка, белая строчка, сетка и цветная перевить.','course:st','Смотреть курс ⭢'];
-  else if(QZ.b===3) r=['Вам подойдёт «Нить времени», тариф «Хочу зарабатывать»','Базовые техники плюс модуль о продажах: что будут покупать и где найти первых заказчиков.','course:nv','Смотреть курс ⭢'];
-  else r=['Вам подойдёт «Нить времени»','Базовый курс с нуля: 6 техник, 8 изделий, проверка каждого задания.','course:nv','Смотреть курс ⭢'];
+  else if(QZ.b===1&&QZ.a>0) r=['Вам подойдёт «Строчевая вышивка»','6 видов вышивки по сетке: гипюр, крестецкая строчка, белая строчка, сетка и цветная перевить.','course:st','Смотреть курс ⭢'];
+  else if(QZ.b===3) r=['Вам подойдёт «Нить времени», тариф «Хочу зарабатывать»','Базовые техники плюс модуль о продажах: что будут покупать и где найти первых заказчиков.','course:nv','Смотреть курс ⭢'];
+  else r=['Вам подойдёт «Нить времени»','Базовый курс с нуля: 6 техник, 8 изделий, проверка каждого задания.','course:nv','Смотреть курс ⭢'];
   return '<span class="eb">― Подбор курса</span><div class="quiz"><div class="q">'+r[0]+'</div><p class="m sm">'+r[1]+'</p><button class="btn gold" data-go="'+r[2]+'">'+r[3]+'</button><button class="btn line" data-qr="1">Пройти заново</button></div>'+
    '<p class="m sm" style="margin-top:14px;text-align:center">Сомневаетесь? <button class="lnk" data-url="'+L.tg+'">Спросите Анну ⭢</button></p>';
 };

@@ -23,7 +23,7 @@ body{background:#e9eef2;color:#16242d;font-family:Manrope}
 .it{max-width:760px;margin:0 auto;padding:18px 16px 6px}
 .nm{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.nm b{flex:none;width:44px;height:44px;border-radius:14px;background:#16242d;color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Unbounded}
 .nm h2{font:800 17px/1.2 Manrope}.nm p{font-size:13.5px;color:#51636f;margin-top:3px;line-height:1.35}
-.hero{position:relative;overflow:hidden;border-radius:22px;min-height:520px;display:flex;align-items:flex-end;box-shadow:0 10px 30px rgba(20,40,60,.14)}
+.hero{position:relative;overflow:hidden;border-radius:22px;min-height:560px;display:flex;align-items:flex-end;box-shadow:0 10px 30px rgba(20,40,60,.14)}
 .bg{position:absolute;inset:0;pointer-events:none}.bg svg{width:100%!important;height:100%!important}
 .in{position:relative;padding:24px 20px 26px;width:100%}
 .lg{font:800 20px Unbounded;letter-spacing:-.01em}
@@ -31,7 +31,7 @@ body{background:#e9eef2;color:#16242d;font-family:Manrope}
 .go{display:inline-block;text-decoration:none;font-weight:800;border-radius:14px;padding:15px 22px}
 .lt{color:#122634}.lt .lg{color:#41A0DA}.lt p{color:#3e5260}.lt .go{background:#41A0DA;color:#fff;box-shadow:0 8px 20px rgba(65,160,218,.35)}
 .dk{color:#fff}.dk .lg{color:#8fd6ff}.dk p{color:#cfe0ea}.dk .go{background:#fff;color:#123}
-.in:before{content:"";position:absolute;inset:-40px 0 0;z-index:-1}.lt .in:before{background:linear-gradient(transparent,rgba(255,255,255,.88) 45%)}.dk .in:before{background:linear-gradient(transparent,rgba(6,20,32,.78) 45%)}
+.in:before{content:"";position:absolute;inset:-40px 0 0;z-index:-1}.lt .in:before{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 34%)}.dk .in:before{background:linear-gradient(rgba(6,20,32,0),rgba(6,20,32,.9) 34%)}
 .lic{font-size:12.5px;color:#55707a;padding:9px 4px 0;line-height:1.4}.lic a{color:#2a7fb8;font-weight:700}
 .ft{text-align:center;font-size:12.5px;color:#6b7c88;padding:22px 16px 34px}
 </style></head><body><header class="tp"><h1>«СМД+»: анимации для заднего фона</h1>

@@ -39,7 +39,7 @@ h1{font:700 34px/1.1 Comfortaa;margin:14px 0 12px}h1 b{color:#41A0DA}
 .ph{position:relative;border-radius:200px 200px 28px 28px;background:linear-gradient(160deg,#cfe9f7,#D7EFCF);overflow:hidden;aspect-ratio:1/1;max-width:420px;justify-self:center;width:100%}
 .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:none}
 .chip{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 10px 26px rgba(20,60,90,.16);font-size:13px;line-height:1.25}
-.chip b{display:block;font-size:17px;color:#1d2b36}.c1{left:10px;bottom:22px}.c2{right:10px;top:28px}
+.chip b{display:block;font-size:17px;color:#1d2b36}.c1{left:10px;bottom:22px}.c2{right:10px;top:46%}
 @media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding-top:40px}h1{font-size:52px}}
 ''', f'''<div class="hd"><img src="{A}img/header_logo.webp" alt="{N}"><a href="{TEL}">{PH}</a></div>
 <section class="hero"><div><span class="k">{METRO} · {HRS}</span>
@@ -158,7 +158,7 @@ V.append(('Журнальная вёрстка', 'Огромное «СМД+», 
 body{background:#f3efe8;color:#1a1a1a;font-family:Manrope}
 .w2{max-width:1120px;margin:0 auto;padding:18px 20px 30px}
 .tp{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1.5px solid #1a1a1a;padding-bottom:10px}
-.big{font:800 clamp(64px,24vw,220px)/0.86 Unbounded;letter-spacing:-.04em;margin:22px 0 6px;white-space:nowrap}.big span{color:#41A0DA}
+.big{font:800 clamp(60px,20vw,220px)/0.86 Unbounded;letter-spacing:-.04em;margin:22px 0 6px;white-space:nowrap}.big span{color:#41A0DA}
 .sub{font:400 24px/1.15 Playfair;font-style:italic;margin-bottom:22px}
 .cols{display:grid;gap:0;border-top:1.5px solid #1a1a1a}
 .cols div{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #cfc7ba}
@@ -197,7 +197,7 @@ body{background:#fff;color:#18262f;font-family:Onest}
 .mp i{position:absolute;background:#fff}.r1{left:-10%;right:-10%;top:52%;height:22px;transform:rotate(-14deg)}.r2{top:-10%;bottom:-10%;left:32%;width:16px;transform:rotate(18deg)}.r3{left:-10%;right:-10%;top:20%;height:10px;transform:rotate(8deg)}.r4{top:-10%;bottom:-10%;left:72%;width:10px;transform:rotate(-6deg)}
 .pk{position:absolute;left:8%;top:8%;width:70px;height:56px;background:#d1e8d6;border-radius:12px}.pk2{position:absolute;right:6%;bottom:8%;width:90px;height:60px;background:#d1e8d6;border-radius:12px}
 .lb{position:absolute;font-size:11px;color:#55707a;font-weight:600}.lb1{left:6%;top:61%;transform:rotate(-14deg)}
-.m{position:absolute;left:20%;top:30%;display:flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:5px 10px 5px 5px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12)}.m b{background:#7b3fa0;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.m{position:absolute;left:5%;top:31%;display:flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:5px 10px 5px 5px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12)}.m b{background:#7b3fa0;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
 .pin{position:absolute;left:52%;top:38%;transform:translate(-50%,-100%)}.pin div{background:#41A0DA;color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(65,160,218,.45);white-space:nowrap}
 .pin div:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#41A0DA;border-bottom:0}
 .pin:before{content:"";position:absolute;left:50%;top:calc(100% + 10px);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#41A0DA;box-shadow:0 0 0 8px rgba(65,160,218,.25)}
@@ -301,14 +301,14 @@ body{min-height:100svh;background:radial-gradient(circle at 15% 10%,#bfe6ff 0,tr
 
 # 15 Крупные цифры
 V.append(('Крупные цифры', 'Факты вместо слов: стаж, часы, цена и число врачей огромными цифрами.', '''
-body{background:#fff;color:#0d1b24;font-family:Onest}
-.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.hd img{height:30px;width:auto}.hd a{font-weight:700;color:#2a7fb8;text-decoration:none;font-size:14px}
+body{background:#0d1b24;color:#fff;font-family:Onest}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.hd img{height:30px;width:auto;filter:brightness(0) invert(1)}.hd a{font-weight:700;color:#c6f36b;text-decoration:none;font-size:14px}
 .w2{max-width:1120px;margin:0 auto;padding:6px 18px 28px}
-h1{font:700 22px/1.25 Onest;max-width:560px;margin-bottom:16px}h1 span{color:#41A0DA}
-.g{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #0d1b24}
-.g div{padding:16px 6px 16px 0;border-bottom:1px solid #d6e2ea}.g div:nth-child(odd){border-right:1px solid #d6e2ea}.g div:nth-child(even){padding-left:14px}
-.g b{display:block;font:800 46px/1 Onest;letter-spacing:-.03em}.g b small{font-size:22px}.g span{color:#51636f;font-size:13px}
-.go{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#41A0DA;color:#fff;text-decoration:none;font-weight:800;border-radius:16px;padding:16px 18px}.go svg{width:22px;stroke:#fff;fill:none;stroke-width:2.4}
+h1{font:700 22px/1.25 Onest;max-width:560px;margin-bottom:16px}h1 span{color:#c6f36b}
+.g{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #c6f36b}
+.g div{padding:16px 6px 16px 0;border-bottom:1px solid #2a3c48}.g div:nth-child(odd){border-right:1px solid #2a3c48}.g div:nth-child(even){padding-left:14px}
+.g b{display:block;font:800 46px/1 Onest;letter-spacing:-.03em}.g b small{font-size:22px}.g span{color:#9fb1bd;font-size:13px}
+.go{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#c6f36b;color:#0d1b24;text-decoration:none;font-weight:800;border-radius:16px;padding:16px 18px}.go svg{width:22px;stroke:#0d1b24;fill:none;stroke-width:2.4}
 @media(min-width:860px){.g{grid-template-columns:repeat(4,1fr)}.g b{font-size:80px}h1{font-size:30px}}
 ''', f'''<div class="hd"><img src="{A}img/header_logo.webp" alt="{N}"><a href="{TEL}">{PH}</a></div>
 <div class="w2"><h1>{N} — <span>стоматология и диагностика</span> у метро «Пионерская» в цифрах</h1>
@@ -380,26 +380,38 @@ h1{font:800 28px/1.12 Manrope;text-align:center}.l{text-align:center;color:#5563
 
 # 20 Чек-ап и диагностика
 V.append(('Диагностика в фокусе', 'Вторая половина клиники выходит вперёд: УЗИ, анализы, check-up — понятным списком шагов.', '''
-body{background:#f1f7fb;color:#102230;font-family:Onest}
-.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.hd img{height:30px;width:auto}.hd a{font-weight:700;color:#2a7fb8;text-decoration:none;font-size:14px}
-.w2{max-width:1000px;margin:0 auto;padding:6px 18px 30px;display:grid;gap:18px}
+body{background:#eef7f0;color:#13291c;font-family:Onest}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1f6b45}.hd img{height:30px;width:auto;filter:brightness(0) invert(1)}.hd a{font-weight:700;color:#fff;text-decoration:none;font-size:14px}
+.w2{max-width:1000px;margin:0 auto;padding:16px 18px 30px;display:grid;gap:18px}
 .ph{border-radius:22px;overflow:hidden;height:170px;background:url(../smd-site/assets/photos/urolog.webp) center/cover}
-h1{font:700 30px/1.1 Onest}h1 span{color:#2a7fb8}.l{color:#51636f;margin-top:8px;font-size:15px}
-.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#cfe3f0}
-.tl div{position:relative;padding:4px 0 12px}.tl div:before{content:"";position:absolute;left:-23px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #41A0DA}
+h1{font:700 30px/1.1 Onest}h1 span{color:#1f8a55}.l{color:#4f6656;margin-top:8px;font-size:15px}
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#c4e2cf}
+.tl div{position:relative;padding:4px 0 12px}.tl div:before{content:"";position:absolute;left:-23px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #1f8a55}
 .tl b{display:block;font-size:15.5px}.tl small{color:#5c6e7a;font-size:13px}
-.go{display:block;text-align:center;background:#41A0DA;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px}
+.go{display:block;text-align:center;background:#1f6b45;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px}
 @media(min-width:860px){.w2{grid-template-columns:1fr 1fr}.ph{height:100%;min-height:360px;grid-row:span 3}}
 ''', f'''<div class="hd"><img src="{A}img/header_logo.webp" alt="{N}"><a href="{TEL}">{PH}</a></div>
 <div class="w2"><div class="ph"></div><div><h1>Проверить здоровье — <span>за&nbsp;один визит</span></h1><p class="l">Урология, УЗИ, анализы и функциональная диагностика рядом со стоматологией. {HRS}.</p></div>
 <div class="tl"><div><b>Приём врача-уролога</b><small>Орлова Надежда Валерьевна, к.&nbsp;м.&nbsp;н., стаж 19&nbsp;лет</small></div><div><b>УЗИ</b><small>ультразвуковая диагностика в клинике</small></div><div><b>Лабораторные анализы и check-up</b><small>в клинике</small></div><div><b>Функциональная диагностика</b><small>и процедурный кабинет, капельницы</small></div></div>
 <a class="go" href="#">Записаться на диагностику</a></div>'''))
 
+EXTRA = {
+ 5: 'body{min-height:100svh;display:flex;flex-direction:column}.w2{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}',
+ 6: '.ph{min-height:180px}',
+ 7: '.w2{min-height:100svh;display:flex;flex-direction:column}.big{margin-top:auto}.ft{margin-top:auto;padding-top:18px}',
+ 8: 'body{min-height:100svh;display:flex;flex-direction:column}.hero{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}',
+ 9: '.mp{height:max(300px,50svh)}',
+ 13: 'body{min-height:100svh;display:flex;flex-direction:column}.ch{flex:1;justify-content:flex-end;width:100%}',
+ 14: '.w2{min-height:100svh;display:flex;flex-direction:column}.mn{flex:1;display:flex;flex-direction:column;justify-content:center}',
+ 15: 'body{min-height:100svh;display:flex;flex-direction:column}.w2{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}.g b{font-size:56px}',
+ 16: '.c{height:max(330px,56svh)}',
+ 18: '.w2{min-height:100svh;display:flex;flex-direction:column}.go{margin-top:auto}h1{font-size:44px}',
+}
 HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'
 FOOT = '</body></html>'
 assert len(V) == 20
 for i, (t, line, css, body) in enumerate(V, 1):
-    open('v%02d.html' % i, 'w', encoding='utf-8').write(HEAD.format(t=t, n=i, css=css) + body + FOOT)
+    open('v%02d.html' % i, 'w', encoding='utf-8').write(HEAD.format(t=t, n=i, css=css + EXTRA.get(i, '')) + body + FOOT)
 items = ''.join(f'''<article class="it" id="v{i}"><div class="nm"><b>{i}</b><div><h2>{t}</h2><p>{line}</p></div></div>
 <div class="fr"><iframe src="v{i:02d}.html" loading="lazy" title="Вариант {i}"></iframe></div><a class="op" href="v{i:02d}.html" target="_blank" rel="noopener">Открыть вариант {i} целиком ↗</a></article>''' for i, (t, line, _, _) in enumerate(V, 1))
 open('index.html', 'w', encoding='utf-8').write('''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>«СМД+»: 20 вариантов нового сайта</title><link rel="stylesheet" href="b.css?v=1"><style>

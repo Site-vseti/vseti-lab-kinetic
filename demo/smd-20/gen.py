@@ -438,6 +438,7 @@ MCSS = {
  2: '.uv-gold svg{width:18px;height:18px;stroke:#5b4a03;fill:none;stroke-width:2}',
  9: '.pin:before{display:none}',
  10: '.h a.uv-glass{background:rgba(255,255,255,.14);color:#fff;border-radius:0;padding:13px 20px}',
+ 15: '.g b span{font-size:inherit;color:inherit}',
  16: '.mu-marq{padding:0 18px}.mu-marq span{flex:none;border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:7px 14px;font-size:13px;color:#cfe6f2;white-space:nowrap}',
  17: '.bt a.uv-brut{border:3px solid #fff;outline:3px solid #000;padding:14px 15px}',
  18: '.uv-glow svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;vertical-align:-4px}',

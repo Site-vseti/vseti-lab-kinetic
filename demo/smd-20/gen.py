@@ -158,14 +158,14 @@ V.append(('Журнальная вёрстка', 'Огромное «СМД+», 
 body{background:#f3efe8;color:#1a1a1a;font-family:Manrope}
 .w2{max-width:1120px;margin:0 auto;padding:18px 20px 30px}
 .tp{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1.5px solid #1a1a1a;padding-bottom:10px}
-.big{font:800 108px/0.86 Unbounded;letter-spacing:-.04em;margin:22px 0 6px}.big span{color:#41A0DA}
+.big{font:800 clamp(64px,24vw,220px)/0.86 Unbounded;letter-spacing:-.04em;margin:22px 0 6px;white-space:nowrap}.big span{color:#41A0DA}
 .sub{font:400 24px/1.15 Playfair;font-style:italic;margin-bottom:22px}
 .cols{display:grid;gap:0;border-top:1.5px solid #1a1a1a}
 .cols div{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #cfc7ba}
 .cols i{font:600 22px Unbounded;font-style:normal;color:#41A0DA}.cols b{display:block;font-size:16px}.cols small{color:#5a5650;font-size:13px}
 .ft{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.ft a{background:#1a1a1a;color:#f3efe8;text-decoration:none;padding:13px 20px;font-weight:700;font-size:14px}
 .ft span{font-size:13px}
-@media(min-width:860px){.big{font-size:220px}.cols{grid-template-columns:repeat(3,1fr);gap:24px}}
+@media(min-width:860px){.cols{grid-template-columns:repeat(3,1fr);gap:24px}}
 ''', f'''<div class="w2"><div class="tp"><span>Санкт-Петербург</span><span>{METRO}</span></div>
 <div class="big">СМД<span>+</span></div><p class="sub">стоматология и медицинская диагностика</p>
 <div class="cols">''' + ''.join(f'<div><i>0{i + 1}</i><span><b>{t}</b><small>{d}</small></span></div>' for i, (t, d, _) in enumerate(DIRS)) + f'''</div>

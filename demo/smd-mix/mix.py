@@ -115,7 +115,7 @@ addEventListener('load',function(){
     }
   }
   function fitK(){var bg=document.querySelector('#hero .mx-bg'),hero=document.getElementById('hero');if(!bg||!hero)return;
-    var eb=hero.querySelector('.eb'),ph=hero.querySelector('.mx-ph'),hr=hero.getBoundingClientRect(),wide=innerWidth>=900,
+    var eb=hero.querySelector('.eb'),ph=hero.querySelector('.mx-ph'),hr=hero.getBoundingClientRect(),wide=ph.getBoundingClientRect().left-hr.left>hr.width/2,
       w=wide?Math.max(240,ph.getBoundingClientRect().left-hr.left-14):hr.width,h=w/(wide?11:5.5),hd=document.querySelector('.hdr').getBoundingClientRect().height,
       top=(hd+eb.getBoundingClientRect().top-hr.top)/2-h/2;
     bg.style.width=w+'px';bg.style.height=h+'px';bg.style.top=top+'px';}

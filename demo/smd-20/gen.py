@@ -407,12 +407,60 @@ EXTRA = {
  16: '.c{height:max(330px,64svh)}',
  18: '.w2{min-height:100svh;display:flex;flex-direction:column}.go{margin-top:auto}h1{font-size:44px}',
 }
-HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'
-FOOT = '</body></html>'
+A2 = '<svg viewBox="0 0 24 24" class="a2"><path d="M16.17 11 10.8 5.64l1.42-1.42L20 12l-7.78 7.78-1.42-1.42L16.17 13H4v-2z"/></svg>'
+A1 = A2.replace('class="a2"', 'class="a1"')
+CHIPS = ''.join(f'<span>{x}</span>' for x in ['Лечение зубов', 'Имплантация', 'Протезирование', 'Ортодонтия', 'Урология', 'УЗИ', 'Анализы', 'Check-up', 'Массаж', 'Капельницы'])
+CK = lambda on: f'<label class="uv-check" style="float:right;margin-left:8px"><input type="checkbox"{" checked" if on else ""}><i><svg viewBox="0 0 52 52"><path class="k" d="M16 26l9.2 8.4 17.4-21.4"/></svg></i></label>'
+MOD = {
+ 1: [('<a class="p" href="#">Записаться онлайн</a>', '<a class="mu-shimmer" href="#">Записаться онлайн</a>')],
+ 2: [('<a class="btn" href="#">Записаться на консультацию ', '<a class="uv-gold" href="#" style="margin-top:26px">Записаться на консультацию ')],
+ 3: [('<a class="go" href="#">Дальше: день и время</a>', f'<a class="uv-arrow" href="#">{A2}<span class="t">Дальше: день и время</span><span class="c"></span>{A1}</a>')],
+ 4: [('<div class="cta"><a href="#">Выбрать врача и время</a></div>', '<div class="cta"><a class="mu-beam" href="#">Выбрать врача и время</a></div>')],
+ 5: [('<div class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Найдите услугу по слову</div>', '<div class="uv-search" style="margin:18px 0 10px"><input placeholder="Найдите услугу: кариес, имплант…" aria-label="Поиск по ценам"></div>')],
+ 6: [('<div class="c big">', '<div class="c big mu-shine">')],
+ 7: [('<p class="sub">стоматология и медицинская диагностика</p>', '<p class="sub"><span class="mu-word" data-words="стоматология|имплантация|урология и УЗИ|анализы и check-up|медицинская диагностика">стоматология</span></p>')],
+ 8: [('<a class="go" href="#">Записаться на приём</a>', '<a class="uv-neu" href="#">Записаться на приём</a>')],
+ 9: [('<div class="pin"><div>«СМД+»</div></div>', '<div class="pin"><div>«СМД+»</div><i class="uv-ping" style="position:absolute;left:50%;top:calc(100% + 12px);margin-left:-9px"></i></div>')],
+ 10: [('<a href="#">К стоматологу</a>', '<a class="uv-glass" href="#"><span></span><span></span><span></span><span></span>К стоматологу</a>'), ('<a href="#">На диагностику</a>', '<a class="uv-glass" href="#"><span></span><span></span><span></span><span></span>На диагностику</a>')],
+ 11: [('<h1>Новый зуб от&nbsp;25&nbsp;000&nbsp;₽ вместе', '<h1>Новый зуб <span class="mu-gtext">от&nbsp;25&nbsp;000&nbsp;₽</span> вместе')],
+ 12: [('<h1>Клиника, где вас', '<h1 class="mu-blur">Клиника, где вас'), ('<p class="l">«СМД+» — стоматология', '<p class="l mu-blur d2">«СМД+» — стоматология'), ('<a class="go" href="#">Записаться к врачу</a>', '<a class="go mu-blur d3" href="#">Записаться к врачу</a>')],
+ 13: [('<div class="ms">', '<div class="m" style="padding:8px 12px" aria-label="администратор печатает"><div class="uv-dots"><i></i><i></i><i></i></div></div><div class="ms">')],
+ 14: [('<div class="gl mn">', '<div class="gl mn mu-beam">')],
+ 15: [('<b>30<small>+</small></b>', '<b><span data-to="30">30</span><small>+</small></b>'), ('<b>6</b>', '<b><span data-to="6">6</span></b>'), ('<b>25<small>&nbsp;тыс.&nbsp;₽</small></b>', '<b><span data-to="25">25</span><small>&nbsp;тыс.&nbsp;₽</small></b>')],
+ 16: [('<div class="rl">', f'<div class="mu-marq" style="margin:0 0 14px"><div>{CHIPS}</div><div aria-hidden="true">{CHIPS}</div></div><div class="rl">')],
+ 17: [('<div class="bt"><a href="#">Записаться</a>', '<div class="bt"><a class="uv-brut" href="#">Записаться</a>')],
+ 18: [('<a class="go" href="#">Записаться онлайн ', '<a class="uv-glow" href="#" style="margin-top:auto">Записаться онлайн ')],
+ 19: [('<div class="bd">', '<div class="bd mu-shine" style="border-radius:22px;padding:12px">')],
+ 20: [('<div class="tl"><div><b>Приём', f'<p style="font-size:13px;color:#4f6656;margin:-6px 0 8px">Отметьте, что нужно, — администратор подберёт время:</p><div class="tl"><div>{CK(1)}<b>Приём'), ('<div><b>УЗИ', f'<div>{CK(1)}<b>УЗИ'), ('<div><b>Лабораторные', f'<div>{CK(0)}<b>Лабораторные'), ('<div><b>Функциональная', f'<div>{CK(0)}<b>Функциональная')],
+}
+MCSS = {
+ 2: '.uv-gold svg{width:18px;height:18px;stroke:#5b4a03;fill:none;stroke-width:2}',
+ 9: '.pin:before{display:none}',
+ 10: '.h a.uv-glass{background:rgba(255,255,255,.14);color:#fff;border-radius:0;padding:13px 20px}',
+ 16: '.mu-marq{padding:0 18px}.mu-marq span{flex:none;border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:7px 14px;font-size:13px;color:#cfe6f2;white-space:nowrap}',
+ 17: '.bt a.uv-brut{border:3px solid #fff;outline:3px solid #000;padding:14px 15px}',
+ 18: '.uv-glow svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;vertical-align:-4px}',
+}
+U = 'Uiverse.io, автор {a} (MIT)'
+M = '21st.dev, Magic UI (MIT)'
+CRED = {
+ 1: 'Кнопка записи — Shimmer Button, ' + M, 2: 'Золотая кнопка — ' + U.format(a='vinodjangid07'), 3: 'Кнопка со стрелкой — ' + U.format(a='gharsh11032000'),
+ 4: 'Бегущий луч по рамке кнопки — Border Beam, ' + M, 5: 'Поле поиска — ' + U.format(a='vinodjangid07'), 6: 'Сияющая рамка плитки с ценой — Shine Border, ' + M,
+ 7: 'Сменяющиеся слова под названием — Word Rotate, ' + M, 8: 'Мягкая кнопка — ' + U.format(a='adamgiebl'), 9: 'Пульсирующая точка на карте — ' + U.format(a='Yaya12085'),
+ 10: 'Стеклянные кнопки с бегущей рамкой — ' + U.format(a='elijahgummer'), 11: 'Переливающаяся цена — Animated Gradient Text, ' + M, 12: 'Плавное появление заголовка — Blur Fade, ' + M,
+ 13: 'Точки «администратор печатает» — ' + U.format(a='adamgiebl'), 14: 'Бегущий луч по стеклянной карточке — Border Beam, ' + M, 15: 'Цифры набегают при появлении — Number Ticker, ' + M,
+ 16: 'Бегущая строка услуг — Marquee, ' + M, 17: 'Чёрно-белая кнопка с бликом — ' + U.format(a='0xnihilism'), 18: 'Кнопка со свечением — ' + U.format(a='zanina-yassine'),
+ 19: 'Сияющая рамка вокруг знаков Яндекса — Shine Border, ' + M, 20: 'Анимированные галочки — ' + U.format(a='mrpumps31232'),
+}
+
+HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><link rel="stylesheet" href="blocks.css?v=1"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'
+FOOT = '<script src="blocks.js?v=1"></script></body></html>'
 assert len(V) == 20
 for i, (t, line, css, body) in enumerate(V, 1):
-    open('v%02d.html' % i, 'w', encoding='utf-8').write(HEAD.format(t=t, n=i, css=css + EXTRA.get(i, '')) + body + FOOT)
-items = ''.join(f'''<article class="it" id="v{i}"><div class="nm"><b>{i}</b><div><h2>{t}</h2><p>{line}</p></div></div>
+    for a, b in MOD.get(i, []):
+        assert a in body, (i, a[:50]); body = body.replace(a, b, 1)
+    open('v%02d.html' % i, 'w', encoding='utf-8').write(HEAD.format(t=t, n=i, css=css + EXTRA.get(i, '') + MCSS.get(i, '')) + body + FOOT)
+items = ''.join(f'''<article class="it" id="v{i}"><div class="nm"><b>{i}</b><div><h2>{t}</h2><p>{line}</p><p class="src">Готовый блок: {CRED[i]}</p></div></div>
 <div class="fr"><iframe src="v{i:02d}.html" loading="lazy" title="Вариант {i}"></iframe></div><a class="op" href="v{i:02d}.html" target="_blank" rel="noopener">Открыть вариант {i} целиком ↗</a></article>''' for i, (t, line, _, _) in enumerate(V, 1))
 open('index.html', 'w', encoding='utf-8').write('''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>«СМД+»: 20 вариантов нового сайта</title><link rel="stylesheet" href="b.css?v=1"><style>
 body{background:#e9eef2;color:#16242d;font-family:Manrope}
@@ -420,11 +468,11 @@ body{background:#e9eef2;color:#16242d;font-family:Manrope}
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{width:38px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:14px;color:#2a7fb8}
 .it{max-width:760px;margin:0 auto;padding:18px 16px 8px}
 .nm{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.nm b{flex:none;width:44px;height:44px;border-radius:14px;background:#16242d;color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Unbounded}
-.nm h2{font:800 17px/1.2 Manrope}.nm p{font-size:13.5px;color:#51636f;margin-top:3px;line-height:1.35}
+.nm h2{font:800 17px/1.2 Manrope}.nm p{font-size:13.5px;color:#51636f;margin-top:3px;line-height:1.35}.nm p.src{color:#2a7fb8;font-size:12.5px}
 .fr{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(20,40,60,.12);height:680px}
 .fr iframe{display:block;width:100%;height:100%;border:0}
 .op{display:block;text-align:center;font-weight:700;font-size:14px;color:#2a7fb8;text-decoration:none;padding:10px}
 .ft{text-align:center;font-size:12.5px;color:#6b7c88;padding:20px 16px 34px}
-</style></head><body><header class="tp"><h1>«СМД+»: 20 вариантов нового сайта</h1><p>Первые экраны на настоящих текстах, ценах и фото клиники с cmd.spb.ru. У каждого — номер и чем он отличается. Выберите номер, который нравится, или скажите, что взять из нескольких.</p>
+</style></head><body><header class="tp"><h1>«СМД+»: 20 вариантов нового сайта</h1><p>Первые экраны на настоящих текстах, ценах и фото клиники с cmd.spb.ru. В каждом — готовый блок с 21st.dev (Magic UI) или Uiverse, бесплатный для коммерческих сайтов (MIT); у номера подписано, что откуда. Выберите номер, который нравится, или скажите, что взять из нескольких.</p>
 <nav class="nav">''' + ''.join(f'<a href="#v{i}">{i}</a>' for i in range(1, 21)) + '</nav></header>' + items + '<p class="ft">Показ от веб-агентства «Всети» · <a href="https://vseti-site.ru/">vseti-site.ru</a></p></body></html>')
 print('ok')

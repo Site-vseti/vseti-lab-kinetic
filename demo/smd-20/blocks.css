@@ -1,0 +1,102 @@
+/* Готовые блоки для вариантов «СМД+». Перенесены на чистый CSS/JS, классы с префиксом, тексты и цвета под клинику.
+   mu-* — Magic UI с 21st.dev (лицензия MIT): Shimmer Button, Border Beam, Shine Border, Animated Gradient Text, Word Rotate, Marquee, Blur Fade, Number Ticker.
+   uv-* — Uiverse.io (лицензия MIT), автор указан у блока. */
+
+/* Magic UI — Shimmer Button */
+.mu-shimmer{--bg:#41A0DA;--sh:#fff;--r:14px;position:relative;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--r);border:1px solid rgba(255,255,255,.15);background:var(--bg);color:#fff;font-weight:800;text-decoration:none;padding:15px 22px;white-space:nowrap}
+.mu-shimmer:before{content:"";position:absolute;inset:-150%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 300deg,var(--sh) 340deg,transparent 360deg);animation:mu-spin 3s linear infinite}
+.mu-shimmer:after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:calc(var(--r) - 2px);background:var(--bg);box-shadow:inset 0 -8px 10px rgba(255,255,255,.12)}
+@keyframes mu-spin{to{transform:rotate(1turn)}}
+
+/* Magic UI — Border Beam (луч бежит по рамке) */
+.mu-beam{position:relative;isolation:isolate}
+.mu-beam:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--mu-a,0deg),transparent 0 270deg,#ffaa40 310deg,#9c40ff 350deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:mu-beam 6s linear infinite}
+@property --mu-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes mu-beam{to{--mu-a:360deg}}
+
+/* Magic UI — Shine Border */
+.mu-shine{position:relative}
+.mu-shine:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background-image:radial-gradient(transparent,transparent,#41A0DA,#7fd0a6,#ffd166,transparent,transparent);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);animation:mu-shine 14s linear infinite}
+@keyframes mu-shine{0%{background-position:0 0}50%{background-position:100% 100%}to{background-position:0 0}}
+
+/* Magic UI — Animated Gradient Text */
+.mu-gtext{background:linear-gradient(90deg,#41A0DA,#7fd0a6,#41A0DA);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mu-grad 6s linear infinite}
+@keyframes mu-grad{to{background-position:300% 0}}
+
+/* Magic UI — Word Rotate */
+.mu-word{display:inline-block;transition:opacity .35s,transform .35s}.mu-word.out{opacity:0;transform:translateY(-40%)}.mu-word.in{opacity:0;transform:translateY(40%)}
+
+/* Magic UI — Marquee */
+.mu-marq{overflow:hidden;display:flex;gap:10px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mu-marq>div{display:flex;gap:10px;flex:none;animation:mu-marq 22s linear infinite}
+@keyframes mu-marq{to{transform:translateX(calc(-100% - 10px))}}
+
+/* Magic UI — Blur Fade */
+.mu-blur{animation:mu-blur .9s cubic-bezier(.2,.7,.2,1) both}.mu-blur.d2{animation-delay:.15s}.mu-blur.d3{animation-delay:.3s}
+@keyframes mu-blur{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+
+/* Uiverse — vinodjangid07, «золотая» кнопка (переливается постоянно, не только при наведении) */
+.uv-gold{border:none;border-radius:40px;background:linear-gradient(to right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c);background-size:200% 200%;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#5b4a03;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;padding:16px 26px;text-decoration:none;box-shadow:5px 5px 10px rgba(0,0,0,.25);animation:uv-gold 5s ease infinite;transition:transform 3s}
+.uv-gold:hover{transform:scale(.95)}
+@keyframes uv-gold{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+
+/* Uiverse — gharsh11032000, кнопка со стрелкой */
+.uv-arrow{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;padding:15px 36px;border:4px solid transparent;font-size:16px;background:transparent;border-radius:100px;font-weight:800;color:#2a7fb8;box-shadow:0 0 0 2px #41A0DA;cursor:pointer;overflow:hidden;text-decoration:none;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.uv-arrow svg{position:absolute;width:22px;fill:#2a7fb8;z-index:9;transition:all .8s cubic-bezier(.23,1,.32,1)}
+.uv-arrow .a1{right:16px}.uv-arrow .a2{left:-25%}
+.uv-arrow .c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:#41A0DA;border-radius:50%;opacity:0;transition:all .8s cubic-bezier(.23,1,.32,1)}
+.uv-arrow .t{position:relative;z-index:1;transform:translateX(-12px);transition:all .8s cubic-bezier(.23,1,.32,1)}
+.uv-arrow:hover{box-shadow:0 0 0 12px transparent;color:#fff;border-radius:14px}.uv-arrow:hover .a1{right:-25%}.uv-arrow:hover .a2{left:16px}.uv-arrow:hover .t{transform:translateX(12px)}.uv-arrow:hover svg{fill:#fff}
+.uv-arrow:hover .c{width:420px;height:420px;opacity:1}.uv-arrow:active{scale:.95}
+
+/* Uiverse — adamgiebl, неоморфная кнопка */
+.uv-neu{display:block;text-align:center;background:#e6f5ef;border-radius:50px;box-shadow:inset 4px 4px 10px #c3d9d0,inset -4px -4px 10px #fff;color:#2f7f68;font-weight:800;font-size:17px;padding:16px 40px;border:2px solid #d3e8df;text-decoration:none;transition:all .2s ease-in-out}
+.uv-neu:hover,.uv-neu:focus{box-shadow:inset 2px 2px 5px #c3d9d0,inset -2px -2px 5px #fff,2px 2px 5px #c3d9d0,-2px -2px 5px #fff}
+
+/* Uiverse — adamgiebl, точки «печатает» */
+.uv-dots{display:flex;align-items:center;gap:7px;padding:4px 2px}
+.uv-dots i{height:10px;width:10px;border-radius:10px;background:#b3d4fc;animation:uv-pulse 1.5s infinite ease-in-out}
+.uv-dots i:nth-child(1){animation-delay:-.3s}.uv-dots i:nth-child(2){animation-delay:-.1s}.uv-dots i:nth-child(3){animation-delay:.1s}
+@keyframes uv-pulse{0%,100%{transform:scale(.8);background:#b3d4fc;box-shadow:0 0 0 0 rgba(178,212,252,.7)}50%{transform:scale(1.2);background:#41A0DA;box-shadow:0 0 0 6px rgba(178,212,252,0)}}
+
+/* Uiverse — Yaya12085, пульсирующая точка */
+.uv-ping{height:18px;width:18px;border-radius:50%;background:#41A0DA;animation:uv-ping 1.5s infinite ease-in-out}
+@keyframes uv-ping{0%{box-shadow:0 0 0 0 rgba(65,160,218,.9)}100%{box-shadow:0 0 0 18px rgba(65,160,218,0)}}
+
+/* Uiverse — vinodjangid07, поле поиска с градиентной рамкой */
+.uv-search{display:flex;align-items:center;justify-content:center;height:56px;background:linear-gradient(to bottom,#cfe6fb,#d7efcf);border-radius:30px;overflow:hidden;box-shadow:2px 2px 10px rgba(0,0,0,.075);padding:0 5px}
+.uv-search input{flex:1;height:46px;border:none;outline:none;caret-color:#41A0DA;background:#fff;border-radius:30px;padding-left:18px;letter-spacing:.3px;color:#131313;font:15px Onest,sans-serif;min-width:0}
+
+/* Uiverse — elijahgummer, стеклянная кнопка с бегущей рамкой */
+.uv-glass{position:relative;display:inline-block;padding:13px 20px;text-decoration:none;color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:3px;font-weight:700;overflow:hidden;background:rgba(255,255,255,.14);box-shadow:0 5px 5px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.uv-glass:before{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:rgba(255,255,255,.1)}
+.uv-glass:after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:uv-sweep 3.5s ease-in-out infinite}
+@keyframes uv-sweep{0%,40%{left:-100%}80%,100%{left:100%}}
+.uv-glass span{position:absolute;display:block;background:#fff}
+.uv-glass span:nth-child(1){top:0;left:0;height:1px;animation:uv-l1 3.5s infinite}.uv-glass span:nth-child(2){top:0;right:0;width:1px;animation:uv-l2 3.5s infinite}
+.uv-glass span:nth-child(3){bottom:0;right:0;height:1px;animation:uv-l1 3.5s infinite}.uv-glass span:nth-child(4){bottom:0;left:0;width:1px;animation:uv-l2 3.5s infinite}
+@keyframes uv-l1{0%{width:0}50%,100%{width:100%}}@keyframes uv-l2{0%{height:0}50%,100%{height:100%}}
+
+/* Uiverse — 0xnihilism, «брутальная» кнопка с бликом */
+.uv-brut{position:relative;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;text-decoration:none;font-weight:800;border:3px solid #fff;outline:3px solid #000;box-shadow:6px 6px 0 #e5332a;transition:all .1s ease-out;padding:14px 15px;overflow:hidden}
+.uv-brut:before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:uv-slide 2.4s infinite}
+.uv-brut:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 #000}.uv-brut:active{transform:translate(4px,4px);box-shadow:0 0 0 #e5332a;background:#fff;color:#000}
+@keyframes uv-slide{0%{left:-100%}60%,100%{left:100%}}
+
+/* Uiverse — zanina-yassine, кнопка со свечением снизу */
+.uv-glow{position:relative;display:block;text-align:center;cursor:pointer;padding:18px;border-radius:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);background:radial-gradient(ellipse at bottom,rgba(120,90,255,1) 0%,rgba(30,14,110,1) 55%);color:#fff;font-weight:800;font-size:17px;text-decoration:none;transition:all 1s cubic-bezier(.15,.83,.66,1)}
+.uv-glow:before{content:"";width:70%;height:1px;position:absolute;bottom:0;left:15%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0));opacity:.6;transition:all 1s cubic-bezier(.15,.83,.66,1)}
+.uv-glow:hover{transform:scale(1.04) translateY(-3px)}.uv-glow:hover:before{opacity:1}
+
+/* Uiverse — mrpumps31232, круглая галочка (отмечается по нажатию) */
+.uv-check{position:relative;display:inline-block;vertical-align:middle;cursor:pointer}
+.uv-check input{position:absolute;opacity:0}
+.uv-check i{position:relative;display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid #9bb8a6;background:#fff;transition:all .3s}
+.uv-check svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:all .3s}
+.uv-check input:checked~i{background:#1f8a55;border-color:#1f8a55}.uv-check input:checked~i svg{opacity:1}
+.uv-check .k{stroke-dasharray:50;stroke-dashoffset:50;transition:stroke-dashoffset .3s .1s}.uv-check input:checked~i .k{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion:reduce){.mu-shimmer:before,.mu-beam:after,.mu-shine:before,.mu-gtext,.mu-marq>div,.uv-gold,.uv-glass:after,.uv-glass span,.uv-brut:before,.uv-dots i,.uv-ping{animation:none!important}}

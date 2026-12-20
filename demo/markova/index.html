@@ -175,7 +175,7 @@ details .in ul{margin:0}
 (function(){
 'use strict';
 var H=location.hash||'';
-var inTG=/tgWebApp(Data|Platform|Version)=/.test(H)||!!window.TelegramWebviewProxy;
+var inTG=/tgWebApp(Data|Platform|Version)=/.test(H); /* только запуск мини-приложения, не встроенный браузер Telegram */
 function tgPost(t,d){
   d=d||{};
   try{

@@ -397,12 +397,13 @@ h1{font:700 30px/1.1 Onest}h1 span{color:#1f8a55}.l{color:#4f6656;margin-top:8px
 
 EXTRA = {
  5: 'body{min-height:100svh;display:flex;flex-direction:column}.w2{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}',
- 6: '.ph{min-height:180px}',
+ 4: 'body{min-height:100svh;display:flex;flex-direction:column}.cta{margin-top:auto;width:100%}',
+ 6: '.ph{min-height:200px}',
  7: '.w2{min-height:100svh;display:flex;flex-direction:column}.big{margin-top:auto}.ft{margin-top:auto;padding-top:18px}',
  8: 'body{min-height:100svh;display:flex;flex-direction:column}.hero{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}',
- 9: '.mp{height:max(300px,58svh)}',
+ 9: '.mp{height:max(300px,62svh)}',
  13: 'body{min-height:100svh;display:flex;flex-direction:column}.ch{flex:1;justify-content:flex-end;width:100%}',
- 14: '.w2{min-height:100svh;display:flex;flex-direction:column}.mn{flex:1;display:flex;flex-direction:column;justify-content:center}',
+ 14: '.w2{min-height:94svh;display:flex;flex-direction:column}.mn{flex:1;display:flex;flex-direction:column;justify-content:center}',
  15: 'body{min-height:100svh;display:flex;flex-direction:column}.w2{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}.g b{font-size:56px}',
  16: '.c{height:max(330px,64svh)}',
  18: '.w2{min-height:100svh;display:flex;flex-direction:column}.go{margin-top:auto}h1{font-size:44px}',
@@ -453,7 +454,7 @@ CRED = {
  19: 'Сияющая рамка вокруг знаков Яндекса — Shine Border, ' + M, 20: 'Анимированные галочки — ' + U.format(a='mrpumps31232'),
 }
 
-HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><link rel="stylesheet" href="blocks.css?v=1"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'
+HEAD = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>{t} — вариант {n} «СМД+»</title><link rel="stylesheet" href="b.css?v=1"><link rel="stylesheet" href="blocks.css?v=2"><style>{css}svg{{display:inline-block}}.cta a svg,.go svg,.btn svg{{width:20px;height:20px;vertical-align:-4px}}</style></head><body>'
 FOOT = '<script src="blocks.js?v=1"></script></body></html>'
 assert len(V) == 20
 for i, (t, line, css, body) in enumerate(V, 1):

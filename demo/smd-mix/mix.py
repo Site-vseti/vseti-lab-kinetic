@@ -29,6 +29,21 @@ HERO = '''<section class="mx" id="hero" aria-label="«СМД+» — запись
 s = s[:a] + HERO + s[b:]
 s = s.replace('<section class="blk" id="implant">', '<section class="blk" id="implant"><div class="s-mol sbg" data-l="' + MOLF + '" aria-hidden="true"></div>', 1)
 s = s.replace('<section class="blk alt" id="booking">', '<section class="blk alt" id="booking"><div class="s-net sbg" data-v="net" aria-hidden="true"></div>', 1)
+
+# Сценки с врачами из витрины /demo/smd-anim/vrachi.html (20.12): в каждом разделе своя, по смыслу; грузятся, только когда раздел на виду
+def scn(f, cls=''):
+    return '<div class="scn%s sbg" data-l="../smd-anim/l/%s.json" aria-hidden="true"></div>' % (cls, f)
+def after_in(s, anchor, start, html):
+    i = s.index(start); j = s.index(anchor, i) + len(anchor)
+    return s[:j] + html + s[j:]
+def into_center(s, sid, f):
+    i = s.index('id="%s"' % sid); c = s.index('<div class="center">', i); j = s.index('</div>', c)
+    return s[:j] + scn(f) + s[j:]
+s = after_in(s, '</p>', '<section class="after" id="about">', scn('119294', ' scn-l'))
+s = after_in(s, 'Записаться на консультацию</a>', '<section class="blk" id="implant">', scn('146041', ' scn-l'))
+for sid, f in (('doctors', '128356'), ('prices', '88284'), ('booking', '40183'), ('reviews', '114372'), ('contacts', '1047191')):
+    s = into_center(s, sid, f)
+s = s.replace('<h2 class="ph3">Акции</h2>', '<h2 class="ph3">Акции</h2>' + scn('1046973'), 1)
 CSS = '''
 /* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
 .mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 18px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
@@ -55,6 +70,9 @@ CSS = '''
 .s-mol{position:absolute;right:-6%;top:-4%;width:min(560px,80vw);aspect-ratio:1;opacity:.55;pointer-events:none}.s-mol svg,.mx-bg svg{width:100%!important;height:100%!important}
 .s-net{position:absolute;inset:0;pointer-events:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.mx-bg{opacity:.5}}
+.scn{width:min(320px,84%);height:180px;margin:14px auto 0;pointer-events:none}.scn svg{width:100%!important;height:100%!important}
+.scn-l{margin:18px 0 0;width:min(300px,92%)}#promoBox .scn{margin:4px auto 12px}
+@media(min-width:900px){.scn{height:210px}}
 '''
 s = s.replace('</style>', CSS + '</style>', 1)
 i = s.index('/* ---------- параллакс ---------- */'); j = s.index('/* ---------- данные ---------- */')
@@ -79,11 +97,12 @@ addEventListener('load',function(){
   function stop(el){var a=live.get(el);if(!a)return;if(el.dataset.l)a.pause();else{a.destroy();live.delete(el);}}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vis.add(e.target);start(e.target);}else{vis.delete(e.target);stop(e.target);}});},{rootMargin:'100px 0px'});
   document.querySelectorAll('.sbg').forEach(function(el){io.observe(el);});
+  var pb=document.getElementById('promoBox');if(pb)new MutationObserver(function(){pb.querySelectorAll('.sbg').forEach(function(el){io.observe(el);});}).observe(pb,{childList:true});
 });
 </script>
 '''
 s = s.replace('</body>', LOT + '</body>', 1)
-DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — ' + MOLN + ', «Запись на приём» — №8 «Сеть нейронов».</p>'
+DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — ' + MOLN + ', «Запись на приём» — №8 «Сеть нейронов». Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
 k = s.rindex('</footer>')
 s = s[:k] + DEMO + s[k:]
 s = s.replace('<title>', '<title>Варианты 1 + 3 — ', 1)

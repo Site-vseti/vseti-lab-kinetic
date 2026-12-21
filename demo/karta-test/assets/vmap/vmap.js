@@ -11,7 +11,7 @@
   var CSS = '.vmap{position:relative;width:100%;height:100%;min-height:300px;overflow:hidden;background:#e8eef3;font:inherit}' +
     '.vmap-canvas{position:absolute;inset:0;z-index:0}' +
     '.vmap-btns{position:absolute;left:0;right:0;bottom:12px;z-index:1001;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px;pointer-events:none}' +
-    '.vmap-btn{pointer-events:auto;display:inline-block;padding:10px 16px;border-radius:999px;background:#fff;color:#1b2430;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18);white-space:nowrap}' +
+    '.vmap-btn{pointer-events:auto;display:inline-block;padding:10px 14px;border-radius:999px;background:#fff;color:#1b2430;font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18);white-space:nowrap}' +
     '.vmap-btn:hover{box-shadow:0 3px 14px rgba(0,0,0,.28)}' +
     '.vmap-btn.vmap-main{background:var(--vmap-color,var(--accent,#e53935));color:#fff}' +
     '.vmap-off{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:20px 20px 70px;color:#1b2430;font-size:16px;line-height:1.4}' +
@@ -55,7 +55,9 @@
     lib(function (err) {
       if (err) return fail(el);
       var canvas = el.querySelector('.vmap-canvas');
-      var map = L.map(canvas, { center: [pts[0].lat, pts[0].lon], zoom: z, attributionControl: false, gestureHandling: !!L.GestureHandling, zoomControl: true });
+      var map = L.map(canvas, { center: [pts[0].lat, pts[0].lon], zoom: z, attributionControl: false, zoomControl: true,
+        gestureHandling: !!(window.leafletGestureHandling || L.GestureHandling),   // плагин кладёт себя в window.leafletGestureHandling
+        gestureHandlingOptions: { duration: 1500, text: { touch: 'Двигайте карту двумя пальцами', scroll: 'Чтобы приблизить карту, крутите колесо с нажатой Ctrl', scrollMac: 'Чтобы приблизить карту, крутите колесо с нажатой ⌘' } } });
       L.control.attribution({ prefix: false }).addAttribution('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>').addTo(map);
       var loaded = 0, errors = 0;
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, minZoom: 3 })

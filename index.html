@@ -314,8 +314,8 @@ html.light .offer ul.ck2 li::before{border-color:#8a6a12}
 .promo-stk{position:absolute;z-index:6;top:112px;right:var(--pad);display:flex;flex-direction:column;align-items:center;gap:2px;max-width:190px;padding:14px 18px 15px;border:0;border-radius:18px;cursor:pointer;text-align:center;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);transform:rotate(4deg);transition:translate .35s var(--ease),scale .35s var(--ease),rotate .35s var(--ease),box-shadow .35s;overflow:hidden;isolation:isolate}
 .promo-stk:hover,.promo-stk:focus-visible{translate:0 -2px;scale:1.04;rotate:-4deg;box-shadow:0 18px 46px -6px rgba(232,199,102,.8),0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.6)}
 .promo-stk:focus-visible{outline:3px solid var(--tif);outline-offset:4px}
-.promo-stk .ps-a{font-family:var(--disp);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.promo-stk b{font-family:var(--disp);font-size:26px;line-height:1.05;letter-spacing:-.02em;transition:text-shadow .35s}
+.promo-stk .ps-a{font-family:var(--disp);font-size:10.5px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.promo-stk b{font-family:var(--disp);font-size:26px;line-height:1.05;letter-spacing:.02em;word-spacing:.08em;white-space:nowrap;transition:text-shadow .35s}
 .promo-stk .ps-t{font-size:13px;line-height:1.25;text-wrap:balance}
 .promo-stk:hover b,.promo-stk:focus-visible b{text-shadow:0 0 14px rgba(255,251,230,.95)}
 .promo-stk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 50%,transparent 64%);transform:translateX(-130%);pointer-events:none}
@@ -333,11 +333,11 @@ html.light .stk-fl{--s1:#e3b93a;--s2:#b88a14;--s3:#0c7d74}
 .stk-tilt{position:relative;rotate:var(--tilt,3deg)}
 .stk-o,.stk-m{position:relative}
 .stk-m{transform-style:preserve-3d}
-.stk-fl .promo-stk{position:relative;top:auto;right:auto;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:2px;max-width:190px;margin:0;padding:14px 18px 15px;text-align:center;transform:none;pointer-events:auto;backface-visibility:hidden}
+.stk-fl .promo-stk{position:relative;top:auto;right:auto;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:2px;max-width:190px;margin:0;padding:14px 15px 15px;text-align:center;transform:none;pointer-events:auto;backface-visibility:hidden}
 .stk-fl .promo-stk b{font-size:26px}
 .stk-fl .promo-stk:hover,.stk-fl .promo-stk:focus-visible{rotate:calc(var(--tilt,3deg) * -1)}
 .stk-fl.cmp .promo-stk{padding:9px 14px 10px;gap:1px}
-.stk-fl.cmp .promo-stk .ps-a{font-size:10px;letter-spacing:.12em}
+.stk-fl.cmp .promo-stk .ps-a{font-size:10px;letter-spacing:.08em}
 .stk-fl.cmp .promo-stk b{font-size:21px}
 .stk-fl.cmp .ps-t{display:none}
 .stk-fl .promo-stk::after{animation:none}
@@ -2967,11 +2967,24 @@ if(plansSec) new IntersectionObserver(function(es){
 H.classList.toggle('stk-live',wide());
 function go(){ if(st.ready) return; st.ready=true; kick(900); }
 function introGone(){ return !intro||getComputedStyle(intro).display==='none'; }
-if(introGone()) go();
+function boot(){
+  if(introGone()) go();
+  else {
+    var mo=new MutationObserver(function(){ if(introGone()){ mo.disconnect(); go(); } });
+    mo.observe(intro,{attributes:true,attributeFilter:['style']});
+    setTimeout(go,7000);
+  }
+}
+/* 23.12.2026: letter widths are fixed in lock(); measured before Unbounded arrives they come from a narrow fallback and wide digits overlap.
+   Wait for the fonts before the first show (6 s at most); if they arrive later, hide and show again with the right widths. */
+var FF=D.fonts, FT=btn.textContent+btn.textContent.toUpperCase()+'0123456789';
+if(!FF||!FF.load) boot();
 else {
-  var mo=new MutationObserver(function(){ if(introGone()){ mo.disconnect(); go(); } });
-  mo.observe(intro,{attributes:true,attributeFilter:['style']});
-  setTimeout(go,7000);
+  var booted=false, start=function(){ if(!booted){ booted=true; boot(); } };
+  Promise.all(['700 26px Unbounded','400 11px Unbounded','400 13px "Roboto Flex"'].map(function(f){return FF.load(f,FT);})).then(function(){
+    if(booted){ if(st.ready){ pause(); kick(300); } } else start();
+  },start);
+  setTimeout(start,6000);
 }
 })();
 </script>

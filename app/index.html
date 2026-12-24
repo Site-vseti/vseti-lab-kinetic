@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* показы клиентам: MAX открывает это приложение по ссылке ?startapp=<имя> с WebAppStartParam=<имя> — уводим на демо: smd — клиника «СМД+», avtopuls — автошкола «АвтоПульс» */
-(function(){try{var q=location.search||'',h=location.hash||'';var m=q.match(/[?&](?:WebAppStartParam|tgWebAppStartParam)=([^&]+)/)||h.match(/tgWebAppStartParam=([^&]+)/);var p=m&&decodeURIComponent(m[1]);if(p==='smd'){location.replace('/demo/smd-app/'+h);}else if(p==='avtopuls'){location.replace('https://kristall2002-art.github.io/avtopuls-app/'+h);}}catch(e){}})();</script>
+(function(){try{var q=location.search||'',h=location.hash||'';var m=q.match(/[?&](?:WebAppStartParam|tgWebAppStartParam)=([^&]+)/)||h.match(/tgWebAppStartParam=([^&]+)/);var p=m&&decodeURIComponent(m[1]);if(p==='smd'){location.replace('/demo/smd-app/'+h);}else if(p==='avtopuls'){location.replace('/demo/avtopuls-app/'+h);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#071a18">

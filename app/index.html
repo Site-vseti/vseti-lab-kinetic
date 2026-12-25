@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>/* показы клиентам: MAX открывает это приложение по ссылке ?startapp=<имя> с WebAppStartParam=<имя> — уводим на демо: smd — клиника «СМД+», avtopuls — автошкола «АвтоПульс» */
-(function(){try{var q=location.search||'',h=location.hash||'';var m=q.match(/[?&](?:WebAppStartParam|tgWebAppStartParam)=([^&]+)/)||h.match(/tgWebAppStartParam=([^&]+)/);var p=m&&decodeURIComponent(m[1]);if(p==='smd'){location.replace('/demo/smd-app/'+h);}else if(p==='avtopuls'){location.replace('/demo/avtopuls-app/'+h);}}catch(e){}})();</script>
+<script>/* показы клиентам: MAX открывает это приложение по ссылке ?startapp=<имя> с WebAppStartParam=<имя> — уводим на демо: smd — клиника «СМД+», avtopuls — автошкола «АвтоПульс»; moi — кабинет «Мои сайты» */
+(function(){try{var q=location.search||'',h=location.hash||'';var m=q.match(/[?&](?:WebAppStartParam|tgWebAppStartParam)=([^&]+)/)||h.match(/tgWebAppStartParam=([^&]+)/);var p=m&&decodeURIComponent(m[1]);if(p==='smd'){location.replace('/demo/smd-app/'+h);}else if(p==='avtopuls'){location.replace('/demo/avtopuls-app/'+h);}else if(p==='moi'){location.replace('https://moi.vseti-site.ru/'+h);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#071a18">
@@ -465,6 +465,15 @@ if('IntersectionObserver' in window){
   rv.forEach(function(el){io.observe(el);});
   setTimeout(function(){rv.forEach(function(el){el.classList.add('in');});},9000);
 }
+/* кабинет «Мои сайты»: у кого он открыт (подпись входа проверяет сервер), тому вкладка вместо «Вопросов»; остальные её не видят */
+(function(){
+  var x=H.match(/[#&](tgWebAppData|WebAppData)=([^&]+)/),t=document.querySelector('[data-tab="faq"]');if(!x||!t)return;
+  var r=new XMLHttpRequest();r.open('POST','https://moi.vseti-site.ru/data');r.timeout=15000;r.setRequestHeader('Content-Type','text/plain');
+  r.onload=function(){if(r.status!==200)return;
+    var a=document.createElement('a');a.href='https://moi.vseti-site.ru/'+H;a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16"/><path d="M6.5 17v-5M12 17V5M17.5 17V9"/></svg><span>Мои сайты</span>';
+    t.parentNode.replaceChild(a,t);};
+  try{r.send(JSON.stringify({init:decodeURIComponent(x[2]),pf:x[1]==='WebAppData'?'max':'tg',brief:1}));}catch(e){}
+})();
 /* активная вкладка */
 var tabs={};[].forEach.call(document.querySelectorAll('[data-tab]'),function(t){tabs[t.getAttribute('data-tab')]=t;});
 var map={home:'home',cases:'cases',plans:'plans',faq:'faq',contact:'contact'};

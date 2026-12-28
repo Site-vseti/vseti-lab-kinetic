@@ -345,6 +345,8 @@ body.adm .top{padding-top:60px}
 .wsh p{font-size:13.5px;color:var(--mut);margin:6px 0 12px}
 .wsh textarea{width:100%;height:110px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);outline:0;resize:none;font:inherit}
 .wsh .ft{display:flex;gap:10px;margin-top:12px}
+.wsh .in{max-height:92vh;overflow-y:auto}
+#wans:not(:empty){margin-top:10px}#wans>b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:6px}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search),d=q.get("d"),f=q.get("f");if(!d&&!f)return;document.write('<link rel="stylesheet" href="themes.css?v=3">');var c=document.documentElement.classList;c.add("mn");if(d)c.add("d"+d);if(f)c.add("f"+f);})();</script>
 </head>
@@ -395,7 +397,7 @@ body.adm .top{padding-top:60px}
  <div class="seg" id="seg"><button data-cat="all" class="on">Все растения</button><button data-cat="imp">Редкий импорт</button><button data-cat="own">Свои растения</button></div>
  <div class="cols" id="chips"></div>
  <div class="grid" id="grid"></div>
- <div class="sec"><h2>Как заказать</h2><div class="steps3"><div><em>1</em><b>Выберите</b>растение и размер горшка</div><div><em>2</em><b>Оплатите</b>по СБП или картой</div><div><em>3</em><b>Получите</b>трек-номер прямо в Telegram</div></div></div>
+ <div class="sec"><h2>Как заказать</h2><div class="steps3"><div><em>1</em><b>Выберите</b>растение и размер горшка</div><div><em>2</em><b>Оплатите</b>по СБП или картой</div><div><em>3</em><b>Получите</b>трек-номер прямо <span data-msg>в Telegram</span></div></div></div>
  <div class="sec"><h2>Как это доедет</h2></div>
  <a href="#" class="pack" data-pack><img src="img/pack_t.jpg" alt="Мария упаковывает растения в дорогу" loading="lazy"><span><b>Смотрите, как мы упаковываем</b>Грунт закреплён, картонный тубус, пупырка и утеплитель со всех сторон — растение доезжает даже за <span class="nb">8 000 км</span><i>Подробнее ›</i></span></a>
  <div class="sec"><h2>Отзывы покупателей</h2><div class="ex">Пример: здесь появятся отзывы ваших покупателей</div></div>
@@ -411,7 +413,7 @@ body.adm .top{padding-top:60px}
   <a href="#" data-faq><svg><use href="#i-help"/></svg><span>Частые вопросы<small>доставка, зима, уход, оплата</small></span><i>›</i></a>
   <a href="#" data-write><svg><use href="#i-chat"/></svg><span>Написать Марии<small>ответ придёт в чат с ботом</small></span><i>›</i></a>
   <a href="https://kristall2002-art.github.io/forma-verde/" data-ext><svg><use href="#i-globe"/></svg><span>Наш сайт<small>каталог, доставка, о питомнике</small></span><i>›</i></a>
-  <a href="https://t.me/mariaformaverde_store" data-ext><svg><use href="#i-grid"/></svg><span>Каталог в Telegram<small>все растения с ценами</small></span><i>›</i></a>
+  <a href="https://t.me/mariaformaverde_store" data-ext data-tgonly><svg><use href="#i-grid"/></svg><span>Каталог в Telegram<small>все растения с ценами</small></span><i>›</i></a>
   <a href="https://www.instagram.com/maria.forma.verde" data-ext><svg><use href="#i-cam"/></svg><span>Нельзяграм<small>видео из питомника</small></span><i>›</i></a>
  </div>
  <div class="foot">Демо мини-приложения от веб-агентства «Всети» · <a href="https://vseti-site.ru/" data-ext>vseti-site.ru</a></div>
@@ -508,6 +510,7 @@ body.adm .top{padding-top:60px}
  <button data-tab="fav"><svg><use href="#i-heart"/></svg>Избранное</button>
  <button data-tab="cart"><svg><use href="#i-bag"/></svg>Корзина<span class="bdg" id="cbdg"></span></button>
  <button data-tab="ord"><svg><use href="#i-box"/></svg>Заказы</button>
+ <button data-my><svg><use href="#i-leaf"/></svg>Мои цветы</button>
 </nav>
 <div class="bar" id="bar" style="display:none"></div>
 
@@ -516,29 +519,13 @@ body.adm .top{padding-top:60px}
  <div class="tr" id="vwt"></div>
  <div class="hint" id="vwh">Разведите пальцы или нажмите дважды, чтобы приблизить</div>
 </div>
-<div class="wsh" id="wsh"><div class="in"><h2>Написать Марии</h2><p>Мария получит сообщение и ответит в чате с ботом Forma Verde.</p><textarea id="wtx" placeholder="Например: есть ли Nobilis в 6 см?"></textarea><div class="ft"><button class="btn sec" data-wclose>Отмена</button><button class="btn" data-wsend>Отправить</button></div></div></div>
+<div class="wsh" id="wsh"><div class="in"><h2>Написать Марии</h2><p id="wnote">Мария получит сообщение и ответит в чате с ботом Forma Verde.</p><textarea id="wtx" placeholder="Например: есть ли Nobilis в 6 см?"></textarea><div id="wans"></div><div class="ft"><button class="btn sec" data-wclose>Отмена</button><button class="btn" data-wsend>Отправить</button></div></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="most.js?v=1"></script>
+<script src="faq.js?v=1"></script>
 <script>
 'use strict';
-/* ===== Telegram: без скрипта telegram.org, события напрямую (как в мини-приложении «Всети») ===== */
-var H=location.hash||'';
-var inTG=/tgWebApp(Data|Platform|Version)=/.test(H)||!!window.TelegramWebviewProxy;
-function tgPost(t,d){d=d||{};try{
- if(window.TelegramWebviewProxy&&window.TelegramWebviewProxy.postEvent){window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true;}
- if(window.external&&'notify' in window.external){window.external.notify(JSON.stringify({eventType:t,eventData:d}));return true;}
- if(window.parent&&window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'*');return true;}
-}catch(e){}return false;}
-var tgHandlers={};
-function tgEvent(t,d){(tgHandlers[t]||[]).forEach(function(f){try{f(d)}catch(e){}});}
-window.Telegram=window.Telegram||{};window.Telegram.WebView={receiveEvent:tgEvent};
-window.addEventListener('message',function(e){try{var m=typeof e.data==='string'?JSON.parse(e.data):e.data;if(m&&m.eventType)tgEvent(m.eventType,m.eventData);}catch(x){}});
-function hap(kind){if(!inTG)return;if(kind==='ok')tgPost('web_app_trigger_haptic_feedback',{type:'notification',notification_type:'success'});else tgPost('web_app_trigger_haptic_feedback',{type:'impact',impact_style:'light'});}
-var tgUser=null;
-(function(){try{var m=H.match(/tgWebAppData=([^&]+)/);if(!m)return;var p=new URLSearchParams(decodeURIComponent(m[1]));var u=p.get('user');if(u)tgUser=JSON.parse(u);}catch(e){}})();
-if(inTG){tgPost('web_app_ready');tgPost('web_app_expand');tgPost('web_app_set_header_color',{color:'#1f3f2e'});tgPost('web_app_set_background_color',{color:'#f4f1ea'});tgPost('web_app_set_bottom_bar_color',{color:'#ffffff'});tgPost('web_app_setup_swipe_behavior',{allow_vertical_swipe:false});}
-function openExt(u){if(inTG&&tgPost('web_app_open_link',{url:u}))return;window.open(u,'_blank');}
-
 /* ===== Каталог: растения и цены из канала t.me/mariaformaverde_store (посты 178–223) ===== */
 var CARE_ALO=[['i-sun','Свет','яркий рассеянный'],['i-drop','Полив','когда подсохнет верх'],['i-mist','Влажность','от 60 %']];
 var P=[
@@ -560,7 +547,7 @@ var STORY='Растение приехало из Китая и прошло а�
 var STORY_OWN='Растение выращено у нас в питомнике в Петербурге из клубня: крепкие корни, привыкло к домашним условиям. Вы получите растение с фото или такое же по размеру и рисунку.';
 P.forEach(function(p){p.src=p.id==='wentii'?'own':'imp';});
 var FREE=5000;
-var PERKS='<div class="perks">  <div class="perk p1"><svg><use href="#i-shield"/></svg><span><b>Гарантия живой доставки</b><small>Пострадало в пути — заменим или вернём деньги</small></span></div>  <div class="perk p2"><svg><use href="#i-truck"/></svg><span><b>Доставка бесплатно от 5 000 ₽</b><small>СДЭК и Почта России по всей стране</small></span></div>  <div class="perk p3"><svg><use href="#i-card"/></svg><span><b>Оплата по СБП и картой</b><small>Сразу в приложении, чек приходит на почту</small></span></div>  <div class="perk p4"><svg><use href="#i-snow"/></svg><span><b>Отправляем и в холод</b><small>Термопакет и грелка, <span class="nb">до −5 °C</span></small></span></div> </div>';
+var PERKS='<div class="perks">  <div class="perk p1"><svg><use href="#i-shield"/></svg><span><b>Гарантия живой доставки</b><small>Пострадало в пути — заменим или вернём деньги</small></span></div>  <div class="perk p2"><svg><use href="#i-truck"/></svg><span><b>СДЭК бесплатно от 5 000 ₽</b><small>До пункта выдачи по всей России</small></span></div>  <div class="perk p3"><svg><use href="#i-card"/></svg><span><b>Оплата по СБП и картой</b><small>Сразу в приложении, чек приходит на почту</small></span></div>  <div class="perk p4"><svg><use href="#i-snow"/></svg><span><b>Отправляем и в холод</b><small>Термопакет и грелка, <span class="nb">до −5 °C</span></small></span></div> </div>';
 var DLV=[['cdek','СДЭК до пункта выдачи','2–5 дней по России',390],['post','Почта России','5–10 дней, в любой город',450],['self','Самовывоз','Санкт-Петербург',0]];
 var PM=[['sbp','СБП','Без комиссии'],['card','Банковская карта','Мир, Visa, Mastercard']];
 var BANKS=[['Сбер','#21a038','С'],['Т-Банк','#ffdd2d','Т'],['ВТБ','#0a2973','В'],['Альфа','#ef3124','А']];
@@ -590,14 +577,14 @@ function show(v,push){
  $$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===v);});
  if(v!=='prod'&&v!=='chk'&&v!=='cart')$('#bar').style.display='none';
  window.scrollTo(0,v==='cat'?catY:0);
- if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});
+ backBtn(stack.length>1);
  if(push)try{history.pushState({v:v},'');}catch(e){}
 }
 function back(){
  if($('#vw').classList.contains('on')){closeV();return;}
- if(stack.length>1){stack.pop();var v=stack[stack.length-1];var s=stack.slice();show(v,false);stack=s;if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});}
+ if(stack.length>1){stack.pop();var v=stack[stack.length-1];var s=stack.slice();show(v,false);stack=s;backBtn(stack.length>1);}
 }
-(tgHandlers.back_button_pressed=tgHandlers.back_button_pressed||[]).push(back);
+onBack(back);
 var skipPop=false;
 window.addEventListener('popstate',function(){if(skipPop){skipPop=false;return;}if(stack.length>1||$('#vw').classList.contains('on'))back();});
 
@@ -656,7 +643,7 @@ function openP(id){
    '<div class="r"><span><svg><use href="#i-snow"/></svg>Утепление в холод</span><b>до −5 °C</b></div>'+
    '<div class="r"><span><svg><use href="#i-shield"/></svg>Гарантия доставки</span><b>замена или возврат</b></div>'+
    '<div class="r"><span><svg><use href="#i-gift"/></svg>Памятка по уходу</span><b>в подарок</b></div></div>'+
-  '<div class="ex" style="margin:8px 0 0 2px">Доставка бесплатно от 5 000 ₽</div>'+
+  '<div class="ex" style="margin:8px 0 0 2px">Доставка СДЭК бесплатно от 5 000 ₽</div>'+
   '<div class="h3">С этим берут</div><div class="also">'+minis(P.filter(function(x){return x.id!==p.id&&!x.sold;}).slice(0,4))+'</div></div>';
  if(stack[stack.length-1]==='prod'){window.scrollTo(0,0);prodBar();try{history.replaceState({v:'prod'},'');}catch(e){}}
  else show('prod',true);
@@ -704,7 +691,7 @@ function renderCart(){
  $('#cbody').innerHTML='<div class="list">'+S.cart.map(function(c){var p=byId(c.id),x=p.v[c.v];
   return '<div class="li"><img src="'+ph(p,p.c,1)+'" alt="" data-open="'+p.id+'"><div class="m"><small>'+p.kind+'</small><b>'+esc(p.name)+'</b><small>Горшок '+x[0].replace(/ /g,'\u00a0')+'</small>'+
   '<div class="row"><div class="step"><button data-dec="'+p.id+'|'+c.v+'"><svg><use href="#i-minus"/></svg></button><span>'+c.q+'</span><button data-inc="'+p.id+'|'+c.v+'"><svg><use href="#i-plus"/></svg></button></div><div class="pr">'+rub(x[1]*c.q)+'</div></div></div></div>';}).join('')+'</div>'+
-  (cartSum()<FREE?'<div class="ship"><b>До бесплатной доставки — <span class="nb">'+rub(FREE-cartSum())+'</span></b><div class="trk"><i style="width:'+Math.round(cartSum()/FREE*100)+'%"></i></div></div>':'<div class="ship"><b>Доставка СДЭК и Почтой — бесплатно</b><div class="trk"><i style="width:100%"></i></div></div>')+
+  (cartSum()<FREE?'<div class="ship"><b>До бесплатной доставки СДЭК — <span class="nb">'+rub(FREE-cartSum())+'</span></b><div class="trk"><i style="width:'+Math.round(cartSum()/FREE*100)+'%"></i></div></div>':'<div class="ship"><b>Доставка СДЭК — бесплатно</b><div class="trk"><i style="width:100%"></i></div></div>')+
   '<div class="box"><div class="ln"><span>Растения, '+cartN()+' шт.</span><span class="nb">'+rub(cartSum())+'</span></div><div class="ln"><span>Доставка</span><span class="nb">'+(cartSum()>=FREE?'бесплатно':'от 390 ₽')+'</span></div></div>'+
   '<div class="box"><h2>Оплата и доставка</h2><div class="pay2" style="padding:0">'+
    '<div class="r"><span><svg><use href="#i-card"/></svg>Оплата</span><span class="logos"><i class="s">СБП</i><i>МИР</i><i>VISA</i></span></div>'+
@@ -777,10 +764,10 @@ function success(){
  var d=DLV.filter(function(x){return x[0]===o.dlv;})[0];
  $('#v-pay').innerHTML='<div class="okc"><svg><use href="#i-check"/></svg></div><div style="text-align:center;padding:0 24px"><h1 class="pname" style="font-size:30px">Заказ оплачен</h1>'+
   '<p style="color:var(--mut);margin-top:6px">№ '+no+' · '+rub(o.sum)+'</p><p style="margin-top:10px;font-size:14px">Магазин уже видит заказ — переписываться не нужно. Трек-номер появится в «Заказах».</p></div>'+
-  '<div class="box" style="margin-top:16px">'+timeline(1,d)+'</div>';
+  '<div class="box" style="margin-top:16px">'+timeline(1,d)+'<button class="cvbtn" data-my><svg><use href="#i-leaf"/></svg><span><b>Уже в «Моих цветах»</b><small>Подскажем, когда проверить землю, подкормить и пересадить</small></span><i>›</i></button></div>';
  var b=$('#bar');b.style.display='flex';b.style.bottom='0';
  b.innerHTML='<button class="btn sec" data-tab="cat">В каталог</button><button class="btn" data-tab="ord">Мои заказы</button>';
- stack=['cat','pay'];if(inTG)tgPost('web_app_setup_back_button',{is_visible:false});
+ stack=['cat','pay'];backBtn(false);
 }
 function timeline(stage,d){
  var st=['Оплачен','Собираем и утепляем',d&&d[0]==='self'?'Готов к выдаче':'Передан в '+(d&&d[0]==='post'?'Почту России':'СДЭК')+' — пришлём трек',d&&d[0]==='self'?'Получен':'Доставлен'];
@@ -801,9 +788,9 @@ function openV(k){
  $('#vwt').innerHTML=h;V.k=k;V.s=1;V.x=V.y=0;$('#vw').classList.add('on');$('#vwh').style.opacity=1;
  setTimeout(function(){$('#vwh').style.opacity=0;},2600);
  placeV(false);try{history.pushState({v:'vw'},'');}catch(e){}
- if(inTG)tgPost('web_app_setup_back_button',{is_visible:true});
+ backBtn(true);
 }
-function closeV(){var st=$('#strip');$('#vw').classList.remove('on');if(st){st.scrollLeft=V.k*st.clientWidth;setG(V.k);}if(inTG)tgPost('web_app_setup_back_button',{is_visible:stack.length>1});}
+function closeV(){var st=$('#strip');$('#vw').classList.remove('on');if(st){st.scrollLeft=V.k*st.clientWidth;setG(V.k);}backBtn(stack.length>1);}
 function imgV(){return $$('#vwt img')[V.k];}
 function placeV(anim){
  var t=$('#vwt');t.style.transition=anim?'transform .28s ease':'none';t.style.transform='translateX('+(-V.k*innerWidth+V.dx)+'px)';
@@ -872,10 +859,10 @@ document.addEventListener('click',function(e){
  if(t.id==='warm'){S.warm=!S.warm;renderChk();return;}
  if(t.id==='tocart'){addCart(cur.id,curV);hap();prodBar();toast('Добавлено в корзину');return;}
  if(t.id==='tochk'){show('chk',true);return;}
- if(t.id==='dopay'){if(!validate())return;stack.push('pay');renderPay();$$('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-pay');});window.scrollTo(0,0);try{history.pushState({v:'pay'},'');}catch(x){}if(inTG)tgPost('web_app_setup_back_button',{is_visible:true});return;}
+ if(t.id==='dopay'){if(!validate())return;stack.push('pay');renderPay();$$('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-pay');});window.scrollTo(0,0);try{history.pushState({v:'pay'},'');}catch(x){}backBtn(true);return;}
  if(t.id==='paid'){processing('Проверяем поступление платежа…');return;}
  if(t.id==='cardpay'){var cn=($('#i-cn').value||'').replace(/\D/g,'');if(cn.length<16){$('#i-cn').closest('.fld').classList.add('bad');$('#i-cn').focus();toast('Введите 16 цифр карты — подойдут любые, это демо');return;}processing('Подтверждение 3-D Secure…');return;}
- if(t.id==='notify'){toast('Напишем вам в Telegram, когда Wentii снова появится');hap();return;}
+ if(t.id==='notify'){hap();if(!openBot('wait_'+cur.id))toast('Бот магазина в MAX ещё не подключён — пока это работает в Telegram');return;}
 });
 document.addEventListener('input',function(e){
  var t=e.target;
@@ -885,15 +872,13 @@ document.addEventListener('input',function(e){
  if(t.id==='i-ce'){var w=t.value.replace(/\D/g,'').slice(0,4);t.value=w.length>2?w.slice(0,2)+'/'+w.slice(2):w;$('#cexp').textContent=t.value||'ММ/ГГ';}
  if(t.closest&&t.closest('.fld.bad'))t.closest('.fld').classList.remove('bad');
 });
+if(inMX){$$('[data-msg]').forEach(function(e){e.textContent=MSG;});$$('[data-tgonly]').forEach(function(e){e.remove();});}
 try{history.replaceState({v:'cat'},'');}catch(e){}
 renderCat();badge();
 </script>
 <script>
 /* ===== каталоги «Редкий импорт / Свои растения», кабинет Марии с переключателем вида, сообщения покупателей (06.12.2026) ===== */
 (function(){
-var ADM_IDS=[942905889,1754992654];
-function tgUid(){try{var m=(location.hash||'').match(/tgWebAppData=([^&]*)/);if(!m)return 0;var q=new URLSearchParams(decodeURIComponent(m[1]));return (JSON.parse(q.get('user')||'{}').id)||0;}catch(e){return 0;}}
-var isAdm=/[?&]adm=1/.test(location.search)||ADM_IDS.indexOf(tgUid())>=0;
 var STK=ld('stock',{});
 P.forEach(function(p){if(p.id in STK)p.sold=!STK[p.id];});
 var H1=3600e3;
@@ -927,8 +912,8 @@ var TH=ld('th',null)||[
  {id:'t2',who:'Ирина',city:'Казань',u:0,m:[['in','Отправите в Казань при −15? Боюсь, замёрзнет.',-1500],['out','Да, утепляем: термопакет и грелка. Если растение пострадает в пути — заменим или вернём деньги.',-1490]]},
  {id:'t3',who:'Дмитрий',city:'Санкт-Петербург',u:1,m:[['in','Можно забрать сегодня после 19?',-3000]]}];
 var curT=null;
-var FAQ=[["Как доставляете?", "По всей России до пункта выдачи. Цену Почты России приложение считает сразу при оформлении — по индексу и размеру коробки. В Санкт-Петербурге можно забрать самому.", "какими службами отправляете (СДЭК, Ozon, Почта) и где самовывоз"], ["Сколько идёт посылка?", "Срок Почты России приложение показывает вместе с ценой, например Петербург → Москва около 2 дней.", "сроки по другим службам"], ["Когда отправите после оплаты?", "", "через сколько дней после оплаты отправляете и в какие дни недели"], ["Растение не замёрзнет зимой?", "Отправляем, пока в вашем регионе не холоднее −5 °C. Каждое растение едет в слое утеплителя со всех сторон.", "что делаете в сильный мороз: ждёте потепления или кладёте грелку", "pack"], ["Как вы упаковываете растения?", "Грунт закрепляем синтепухом и скотчем, растение ставим в жёсткий картонный тубус, сверху пупырка и утеплитель. Так растения доезжают даже за 8 000 км.", "", "pack"], ["Что, если растение пришло повреждённым?", "Снимите, пожалуйста, видео распаковки и напишите Марии в приложении — разберёмся.", "условия замены или возврата: сроки, нужно ли видео распаковки"], ["Я получу именно то растение, что на фото?", "На фото — растение из питомника. Если экземпляров несколько, придёт такое же по размеру и рисунку.", "можно ли выбрать конкретный экземпляр и снять его видео перед отправкой"], ["Что значит «Ø 4 см» и «Ø 6 см»?", "Это диаметр горшка, в котором растение растёт сейчас: в 4 см — малыш, в 6 см — подросшее растение.", "примерная высота растения в каждом горшке"], ["Чем «свои растения» отличаются от импорта?", "Импорт привозим из Китая, и каждое растение проходит адаптацию у нас в Петербурге. Свои Мария выращивает сама из клубней.", ""], ["Как ухаживать после доставки?", "Дайте растению привыкнуть: светлое место без прямого солнца, полив, когда подсохнет верхний слой, без пересадки первые недели. Влажность для алоказий — от 60 %.", "свои советы по адаптации и пересадке"], ["Алоказии безопасны для кошек и собак?", "Нет: алоказии ядовиты для животных, если их погрызть. Ставьте растение туда, куда питомец не достанет.", ""], ["Как оплатить?", "По СБП или картой прямо в приложении — без переписки. Статус заказа и трек-номер видны в «Заказах».", ""], ["Как связаться с Марией?", "Кнопка «Написать Марии» в приложении: сообщение придёт ей, ответ — в чат с ботом Forma Verde.", ""]];
-function renderFaq(){$('#fqbody').innerHTML=FAQ.map(function(f){return '<details class="fq"><summary>'+esc(f[0])+'</summary><div>'+(f[1]?esc(f[1]):'')+(f[2]?'<span class="ask">Уточняем у Марии: '+esc(f[2])+'</span>':'')+(f[3]==='pack'?'<a href="#" class="pklink" data-pack>Смотреть, как упаковываем ›</a>':'')+'</div></details>';}).join('')+'<div class="anote" style="margin:10px 0">Не нашли ответ — нажмите «Написать Марии» на главной.</div>';}
+function fq(f,op){return '<details class="fq"'+(op?' open':'')+'><summary>'+esc(f.q)+'</summary><div>'+esc(f.a)+(f.ask?'<span class="ask">Уточняем у Марии: '+esc(f.ask)+'</span>':'')+(f.pack?'<a href="#" class="pklink" data-pack>Смотреть, как упаковываем ›</a>':'')+'</div></details>';}
+function renderFaq(){$('#fqbody').innerHTML=FAQ.map(function(f){return fq(f);}).join('')+'<div class="anote" style="margin:10px 0">Не нашли ответ — нажмите «Написать Марии» на главной.</div>';}
 function hm(min){var t=new Date(Date.now()+min*60e3);return ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);}
 function dropCin(){var c=document.getElementById('cin');if(c)c.remove();}
 function renderMsg(){
@@ -971,11 +956,15 @@ document.addEventListener('click',function(e){var pk=e.target.closest('[data-pac
  if(t.dataset.write!==undefined){$('#wsh').classList.add('on');setTimeout(function(){$('#wtx').focus();},150);return;}
  if(t.dataset.wclose!==undefined||t===$('#wsh')){$('#wsh').classList.remove('on');return;}
  var v=($('#wtx').value||'').trim();if(!v){toast('Напишите сообщение');return;}
+ if(inMX){toast('Бот магазина в MAX ещё не подключён — сообщение пока не уйдёт');return;}
  if(!inTG){toast('В демо в браузере сообщение не отправляется — откройте магазин в Telegram');return;}
  // открыто зелёной кнопкой бота: текст уходит боту (sendData), приложение закрывается, ответ Марии придёт в чат
  tgPost('web_app_data_send',{data:JSON.stringify({t:'msg',text:v.slice(0,3500)})});
  setTimeout(function(){if(document.visibilityState==='visible'){$('#wsh').classList.remove('on');toast('Откроем чат с ботом — отправьте сообщение там');tgPost('web_app_open_tg_link',{path_full:'/formaverde_shop_bot?start=write'});}},1500);
 },true);
+if(inMX)$('#wnote').textContent='На частые вопросы ответим сразу. Само сообщение уйдёт Марии, когда у магазина появится свой бот в MAX.';
+document.addEventListener('input',function(e){if(e.target.id!=='wtx')return;var L=e.target.value.trim().length>5?faqFind(e.target.value,2):[];
+ $('#wans').innerHTML=L.length?'<b>Похоже, ответ уже есть</b>'+L.map(function(f,i){return fq(f,!i);}).join(''):'';});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cmsg'){var b=document.querySelector('[data-send]');if(b)b.click();}});
 renderCat();vswMark('cat');
 })();
@@ -1091,10 +1080,8 @@ document.addEventListener('input',function(e){if(e.target.id!=='i-idx')return;va
 <script>
 /* ===== инструкции по уходу, отзывы «Как прижилось?», фото и видео через бота (тема «Forma Verde», 06.12.2026) ===== */
 (function(){
-var BOT='formaverde_shop_bot',RVURL='https://kristall2002-art.github.io/forma-verde/',ADM=[942905889,1754992654];
-function uid(){try{var m=(location.hash||'').match(/tgWebAppData=([^&]*)/);if(!m)return 0;var q=new URLSearchParams(decodeURIComponent(m[1]));return (JSON.parse(q.get('user')||'{}').id)||0;}catch(e){return 0;}}
-var adm=/[?&]adm=1/.test(location.search)||ADM.indexOf(uid())>=0;
-function bot(start){var path='/'+BOT+'?start='+start;if(inTG&&tgPost('web_app_open_tg_link',{path_full:path}))return;window.open('https://t.me'+path,'_blank');}
+var RVURL='https://kristall2002-art.github.io/forma-verde/',adm=isAdm;
+function bot(start){if(!openBot(start))toast('Бот магазина в MAX ещё не подключён — пока это работает в Telegram');}
 /* инструкции грузятся отдельным файлом, только когда их открыли */
 var q=null;
 function need(cb){if(window.CARE)return cb();if(q){q.push(cb);return;}q=[cb];var s=document.createElement('script');s.src='care.js?v=1';
@@ -1142,22 +1129,23 @@ openP=function(id){_openP(id);try{
 /* «Мои заказы»: уход за купленным, фото и видео распаковки, демо вопроса «Как прижилось?» */
 var _ro=renderOrd;
 renderOrd=function(){_ro();try{$$('#obody .box').forEach(function(b,i){var o=S.orders[i];if(!o)return;var ids=[];o.items.forEach(function(it){if(ids.indexOf(it.id)<0&&byId(it.id))ids.push(it.id);});if(!ids.length)return;
- b.insertAdjacentHTML('beforeend','<div class="oact">'+ids.map(function(id){return '<button data-care="'+id+'">Уход: '+esc(byId(id).name)+'</button>';}).join('')+
-  '<button data-bot="photo">Прислать фото или видео распаковки</button><button data-bot="rv_'+ids[0]+'">Демо: вопрос «Как прижилось?»</button></div>'+
-  '<div class="ex" style="margin:8px 2px 0">Через неделю после получения бот сам спросит, как прижилось растение, и попросит фото. В демо вопрос приходит сразу, по кнопке.</div>');});}catch(e){}};
-document.addEventListener('click',function(e){var t=e.target.closest('[data-care],[data-bot],[data-cards]');if(!t)return;e.preventDefault();e.stopPropagation();
+ b.insertAdjacentHTML('beforeend','<button class="cvbtn" data-my><svg><use href="#i-leaf"/></svg><span><b>'+(ids.length>1?'Растения уже в «Моих цветах»':'Уже в «Моих цветах»')+'</b><small>Уход день за днём</small></span><i>›</i></button><div class="oact">'+ids.map(function(id){return '<button data-care="'+id+'">Уход: '+esc(byId(id).name)+'</button>';}).join('')+
+  (inMX?'</div>':'<button data-bot="photo">Прислать фото или видео распаковки</button><button data-bot="rv_'+ids[0]+'">Демо: вопрос «Как прижилось?»</button></div>'+
+  '<div class="ex" style="margin:8px 2px 0">Через неделю после получения бот сам спросит, как прижилось растение, и попросит фото. В демо вопрос приходит сразу, по кнопке.</div>'));});}catch(e){}};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-care],[data-bot],[data-cards],[data-my]');if(!t)return;e.preventDefault();e.stopPropagation();
+ if(t.dataset.my!==undefined){my();return;}
  if(t.dataset.care){openCare(t.dataset.care);hap();return;}
  if(t.dataset.bot){bot(t.dataset.bot);return;}
  if(t.dataset.cards!==undefined){openExt(location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'cards.html');}},true);
 /* ссылка с параметром: QR с карточки ухода (care_<растение>) и кнопка под постом каталога (p_<растение>) */
-function sp(){var s='';try{var u=new URLSearchParams(location.search);s=u.get('tgWebAppStartParam')||u.get('startapp')||'';
- if(!s){var h=new URLSearchParams((location.hash||'').slice(1));s=h.get('tgWebAppStartParam')||'';if(!s&&h.get('tgWebAppData'))s=new URLSearchParams(h.get('tgWebAppData')).get('start_param')||'';}
- if(!s&&u.get('care'))s='care_'+u.get('care');if(!s&&u.get('p'))s='p_'+u.get('p');}catch(e){}return s;}
-var s0=sp();
+var s0=launch.start,TAB=new URLSearchParams(location.search).get('tab');
+function my(){goPage('moy-cvetok.html?my=1'+(isAdm?'&adm=1':''));}
+if(s0==='my'){location.replace('moy-cvetok.html?my=1'+H);return;}
+if(['fav','cart','ord'].indexOf(TAB)>=0)show(TAB,false);
 if(/^care_/.test(s0)&&byId(s0.slice(5)))openCare(s0.slice(5));else if(/^p_/.test(s0)&&byId(s0.slice(2)))openP(s0.slice(2));
 loadRv();
 })();
 </script>
-<script>/* счётчик посещений для ежедневного отчёта: без cookies и личных данных, случайная метка браузера (тема «Forma Verde», 06.12.2026) */(function(){try{var k='fv_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem(k,v);}new Image().src='https://cal.vseti-site.ru/fv-ev/a.gif?p=app&s='+(typeof inTG!=='undefined'&&inTG?'tg':'web')+'&a='+(typeof isAdm!=='undefined'&&isAdm?1:0)+'&v='+v+'&r='+Date.now();}catch(e){}})();</script>
+<script>/* счётчик посещений для ежедневного отчёта: без cookies и личных данных, случайная метка браузера (тема «Forma Verde», 06.12.2026) */(function(){try{var k='fv_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem(k,v);}new Image().src='https://cal.vseti-site.ru/fv-ev/a.gif?p=app&s='+(inTG?'tg':inMX?'max':'web')+'&a='+(isAdm?1:0)+'&v='+v+'&r='+Date.now();}catch(e){}})();</script>
 </body>
 </html>

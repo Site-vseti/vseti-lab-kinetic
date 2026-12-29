@@ -278,7 +278,7 @@ function vRec(){
     var back=S.noslots?1:3;
     return head(S.noslots?3:5,'Ваши данные',back)+
      '<div class="info"><div class="nm"><b>'+esc(d.name)+'</b></div>'+(S.noslots?'':'<div>'+esc(dayFull(S.day))+', <span class="nw">'+esc(S.time)+'</span></div>')+'</div>'+
-     (S.noslots?'<div class="note">Свободного времени на сайте сейчас нет — оставьте телефон, администратор перезвонит</div>':'')+
+     (S.noslots?'<div class="note">Время уточнит администратор: оставьте телефон, вам перезвонят</div>':'')+
      '<label class="fld"><span>Имя</span><input id="fn" type="text" autocomplete="name" value="'+esc(S.name)+'" placeholder="Как к вам обращаться"></label>'+
      '<label class="fld"><span>Телефон</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(S.phone)+'" placeholder="+7 (___) ___-__-__"></label>'+
      '<label class="chk"><input id="fa" type="checkbox"'+(S.agree?' checked':'')+'><span>Согласен на обработку персональных данных. <a href="'+POL+'" data-ext>Политика</a></span></label>'+
@@ -406,11 +406,17 @@ document.addEventListener('input',function(ev){
 });
 document.addEventListener('change',function(ev){if(ev.target.id==='fa'){S.agree=ev.target.checked;sync();}});
 
+/* свободное время: прошедшее не показываем, а если данные старше двух суток — не показываем вовсе (время уточнит администратор) */
+function fresh(d){
+  var n=new Date(),u=String(d.updated||'').match(/(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/),old=!u||n-new Date(+u[3],u[2]-1,+u[1],+u[4],+u[5])>1728e5;
+  d.doctors.forEach(function(x){var o={};if(!old)Object.keys(x.slots||{}).forEach(function(k){var a=k.split('.'),t=x.slots[k].filter(function(h){var b=h.split(':');return new Date(+a[2],a[1]-1,+a[0],+b[0],+b[1])>n;});if(t.length)o[k]=t;});x.slots=o;});
+  return d;
+}
 function addLensk(){
   if(!D.doctors.some(function(x){return x.name.indexOf('Ленская')===0;}))D.doctors.push({id:'ЛенскаяПолинаАлександровна',name:'Ленская Полина Александровна',prof:'Стоматолог-хирург-имплантолог',photo:'',stag:'более 30 лет',price:'',slots:{}});
 }
 render();
-fetch('data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){D=j;addLensk();render();})
+fetch('data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){D=fresh(j);addLensk();render();})
  .catch(function(){APP.innerHTML='<p class="empty">Не удалось загрузить данные. Обновите страницу.</p>';});
 })();
 </script>

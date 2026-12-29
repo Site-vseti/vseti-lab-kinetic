@@ -19,7 +19,7 @@ HERO = '''<section class="mx" id="hero" aria-label="«СМД+» — запись
       <a class="chip c1" href="#implant"><b>от 25&nbsp;000&nbsp;₽</b>имплант + операция</a><a class="chip c2" href="#doctors"><b>до 30 лет</b>стаж врачей</a></div>
   </div>
   <div class="wrap"><div class="mx-pr">
-    <div class="mx-ph2"><b>Цены — открыто</b><span>Как в прайсе клиники, 133 услуги с поиском по слову</span></div>
+    <div class="mx-ph2"><b>Цены — открыто</b><span>Как в прайсе клиники, больше 130 услуг с поиском по слову</span></div>
     <div class="mx-rows"><div><span>Имплант «Ленмириот», Россия</span><i>от 25&nbsp;000&nbsp;₽</i></div><div><span>Имплант «Осстем», Южная Корея</span><i>35&nbsp;500&nbsp;₽</i></div><div><span>Имплант «Дентиум», Южная Корея</span><i>35&nbsp;700&nbsp;₽</i></div><div><span>Имплант «Импро», Германия</span><i>43&nbsp;900&nbsp;₽</i></div></div>
     <p class="mx-sm">Имплант вместе с операцией. Коронки и абатменты оплачиваются отдельно — это тоже есть в прайсе.</p>
     <a class="btn ghost mx-all" href="#prices">Все цены и поиск по услугам</a>
@@ -63,9 +63,9 @@ for img, html in (('../smd-site/assets/img/karies.webp', kb('stom', 'Светл�
     s = s[:i] + html + s[j:]
 s = s.replace('<img src="impl-big.webp" alt="Челюсти с зубными имплантами" width="900" height="572" loading="lazy">', kb('implant', 'Зубной имплант с коронкой между зубами', 900, 577), 1)
 CSS = '''
-/* варианты 1 + 3 (20.12): первый экран без параллакса, запись за минуту и цены на виду */
+/* первый экран без параллакса, запись за минуту и цены на виду */
 section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 70%)}
-/* кардиограмма — бегущая линия через весь экран до фото, в белой полосе над заголовком: удар из лотти №1, повторён 6 раз (на телефоне 3) и сжат по высоте (kardio-wide*.json); размер и место задаёт fitK() */
+/* кардиограмма — бегущая линия через весь экран до фото, в белой полосе над заголовком: удар повторён 6 раз (на телефоне 3) и сжат по высоте (kardio-wide*.json); размер и место задаёт fitK() */
 .mx-bg{position:absolute;left:0;top:calc(var(--hh) + 10px);width:100%;height:calc(100vw / 5.5);opacity:.8;pointer-events:none}
 @media(min-width:900px){section.mx{padding-top:calc(var(--hh) + 18px)}}
 .mx-bg svg{width:100%!important;height:100%!important}
@@ -84,7 +84,6 @@ section.mx{position:relative;overflow:hidden;padding:calc(var(--hh) + 92px) 0 34
 .mx-rows i{font-style:normal;font-weight:800;color:var(--bdd);white-space:nowrap}
 .mx-sm{font-size:.82rem;color:#6b7c88;margin:6px 0 14px}.mx-all{width:100%}
 .after{margin-top:0!important;min-height:0!important;background:var(--g2)!important;pointer-events:auto!important}.after .wrap{opacity:1!important;transform:none!important}
-.mx-demo{font-size:.78rem;color:#6b7c88;text-align:center;padding:10px 16px 0}
 @media(min-width:900px){.mx-in{grid-template-columns:1.1fr .9fr}.mx-pr{display:grid;grid-template-columns:1fr 1.4fr;gap:8px 28px;align-items:center}.mx-pr .mx-sm,.mx-pr .mx-all{grid-column:2}}
 #implant,#booking{position:relative;overflow:hidden}#implant>.wrap,#booking>.wrap{position:relative;z-index:1}
 .s-net{position:absolute;inset:0;pointer-events:none;opacity:1}
@@ -114,8 +113,7 @@ i = s.index('/* ---------- параллакс ---------- */'); j = s.index('/* -
 s = s[:i] + "document.documentElement.classList.add('ready');\n\n" + s[j:]
 LOT = '''<script src="../smd-anim/lottie_svg.min.js" defer></script>
 <script>
-/* Фоны: первый экран — №1 «Кардиограмма», раздел «Имплантация» — ''' + MOLN + ''', «Запись» — №8 «Сеть нейронов» (Vanta.js) из витрины /demo/smd-anim/.
-   Грузятся после страницы и только когда раздел на виду; при «уменьшить движение» — неподвижный кадр, сеть не включается */
+/* Фоны грузятся после страницы и только когда раздел на виду; при «уменьшить движение» — неподвижный кадр, сеть не включается */
 addEventListener('load',function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,live=new Map(),vis=new Set(),three=null;
   function lib(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s);}
@@ -145,9 +143,5 @@ addEventListener('load',function(){
 </script>
 '''
 s = s.replace('</body>', LOT + '</body>', 1)
-DEMO = '<p class="mx-demo">Фоны из витрины анимаций: первый экран — №1 «Кардиограмма», «Имплантация» — №8 «Сеть нейронов». Картинки «Стоматология», «Урология и УЗИ», «Массаж и физиотерапия» и «Имплантация» созданы нейросетью FLUX.1-schnell (лицензия Apache 2.0). Сценки из витрины врачей: «О клинике» — №4 «Семья под защитой», «Имплантация» — №8 «Беседа с врачом», «Наши врачи» — №1 «Врачи клиники», «Цены» — №3 «Врач с картой пациента», «Акции» — №7 «Доктор», «Запись» — №5 «Медсестра», «Отзывы» — №2 «Приём ребёнка», «Контакты» — №6 «Врач на связи».</p>'
-k = s.rindex('</footer>')
-s = s[:k] + DEMO + s[k:]
-s = s.replace('<title>', '<title>Варианты 1 + 3 — ', 1)
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))

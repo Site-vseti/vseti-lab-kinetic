@@ -74,7 +74,7 @@ rep("""'<div class="gap"></div><a class="btn" href="'+MAP+'" data-ext>Откры
 rep("if((e=t.closest('[data-book]'))){", """if((e=t.closest('[data-qdir]'))){startRec();S.dir=e.getAttribute('data-qdir');S.step=1;render();window.scrollTo(0,0);return;}
   if((e=t.closest('[data-qprice]'))){q=e.getAttribute('data-qprice');setTab('price');return;}
   if((e=t.closest('[data-book]'))){""")
-rep("<title>", "<title>«СМД+» — запись к врачу за 1 минуту · ")
+rep("<title>СМД+ — запись к врачу (показ)", "<title>«СМД+» — запись к врачу за 1 минуту (показ)")
 CSS = r"""
 /* вид нового сайта (20.12) */
 .hx{min-height:0;padding-bottom:150px;background:linear-gradient(180deg,#f4f9fc 0%,#fff 62%,#eaf7e6 100%)}

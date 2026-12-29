@@ -109,5 +109,8 @@ CSS = r"""
 @media (prefers-reduced-motion:reduce){.qt .qi img{animation:none}}
 """
 rep("</style>", CSS + "</style>")
+EV = "<script>/* счётчик заходов на показ: без cookies и личных данных, случайная метка браузера (29.12.2026) */(function(){try{var h='';try{h=decodeURIComponent(decodeURIComponent(location.hash+location.search));}catch(e){h=location.hash+location.search;}var k='smd_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem(k,v);}var me=/942905889|862263148|89651430|66262770/.test(h)?1:0,t=/[?&#]s=ss|StartParam=ss/.test(h)?'ss':'-';new Image().src='https://cal.vseti-site.ru/smd-ev/a.gif?p=app&s='+(/tgWebApp/.test(h)?'tg':/WebAppData|WebAppPlatform/.test(h)?'max':'web')+'&t='+t+'&a='+me+'&v='+v+'&r='+Date.now();}catch(e){}})();</script>"
+k = s.rindex('</body>')
+s = s[:k] + EV + '\n' + s[k:]
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))

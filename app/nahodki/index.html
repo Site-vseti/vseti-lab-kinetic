@@ -3781,16 +3781,16 @@ nav[hidden]{display:none}nav button{flex:1;font-size:12.5px;font-weight:600;colo
 const tg=window.Telegram.WebApp;tg.ready();tg.expand();
 // The page itself lies on vseti-site.ru, the data come by the first address that answers: our hosting in Russia, then the server itself.
 const WAY=location.hostname=='vseti-site.ru'?['https://rinazolotareva.ru/vseti-api/nahodki/','https://nahodki-app.152-53-60-176.nip.io/']:[''];
-let way=0;
+let way=0;try{way=+localStorage.way%WAY.length||0}catch(e){}
 let S,page='finds',seg='new',tag='',man='',cab='',wtag='',ctag='',days=1;const T={};
 const $=id=>document.getElementById(id);
 function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a))x.startsWith('on')?e[x]=v:v!==undefined&&v!==false&&e.setAttribute(x,v);e.append(...k.flat(3).filter(v=>v||v===0));return e}
 const btn=(t,c,f)=>h('button',{class:c,onclick:f},t);
 function toast(t){if(!t)return;$('t').textContent=t;$('t').className='toast on';clearTimeout(toast.i);toast.i=setTimeout(()=>$('t').className='toast',2300)}
 async function api(p,b){for(let i=0,e;;i++){
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),w=way;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),i?9000:4000),w=way;
   try{const r=await fetch(WAY[w]+'api/'+p,{method:'POST',headers:{'Content-Type':'text/plain'},signal:c.signal,body:JSON.stringify({...b,...(p=='state'&&!S?{pf:tg.platform,way:w,try:i}:{}),init:tg.initData})});
-    if(r.ok)return await r.json();e=r.status}catch(x){e=0}finally{clearTimeout(t)}
+    if(r.ok){const d=await r.json();try{localStorage.way=w}catch(x){}return d}e=r.status}catch(x){e=0}finally{clearTimeout(t)}
   if(e>=400&&e<500||i>2)throw e;
   if(way==w)way=(w+1)%WAY.length;
   if(!S)say('Связь медленная, пробуем ещё раз…');
@@ -3829,7 +3829,7 @@ function finds(){
   const all=S.finds.filter(f=>!tag||f.tag==tag),tn=Object.entries(S.topics);
   const names=S.admin?S.people.map(p=>p.name):[];
   const list=all.filter(f=>inSeg(f,seg)&&(seg=='new'||!man||f.who==man));
-  return[S.trouble&&h('div',{class:'card warn'},h('b',{},'Поиск стоит. '),S.trouble),h('h1',{},'Находки'),h('div',{class:'sub'},S.name+(S.edit?', видите всё':S.admin?', видите находки всех':', '+tn.map(t=>t[1]).join(', '))),
+  return[S.trouble&&h('div',{class:'card warn'},h('b',{},'Поиск стоит. '),S.trouble),h('h1',{},'Находки'),h('div',{class:'sub'},S.name+(S.edit?', видите всё':', '+tn.map(t=>t[1]).join(', ')+(S.admin?'. Кабинеты: '+names.join(', '):''))),
     h('div',{class:'seg'},[['new','Новые'],['work','В работе'],['done','Закрытые']].map(([k,t])=>btn(t+' '+all.filter(f=>inSeg(f,k)).length,k==seg?'on':'',()=>{seg=k;draw()}))),
     tn.length>1&&chips([['','Все темы'],...tn],tag,k=>tag=k),
     S.admin&&seg!='new'&&chips([['','Все люди'],...names.map(n=>[n,n])],man,k=>man=k),
@@ -3839,7 +3839,7 @@ function stats(){
   const day=n=>new Date(Date.now()-n*864e5).toLocaleDateString('sv',{timeZone:'Europe/Moscow'}),from=day(days-1),W=[['found','Найдено'],['work','Взято'],['done','Закрыто'],['nc','Не клиент']];
   const sum=(what,nick,t)=>S.stats.filter(r=>r.day>=from&&r.what==what&&(nick?r.nick==nick:r.nick!='*')&&(!t||r.tag==t)).reduce((a,r)=>a+r.n,0);
   const all=S.admin?'*':'',tot=(w,t)=>sum(w,w=='found'?all:'',t),max=Math.max(1,...Object.keys(S.topics).map(t=>tot('found',t)));
-  return[h('h1',{},'Статистика'),h('div',{class:'sub'},S.admin?'По всем кабинетам':'Только ваши находки'),
+  return[h('h1',{},'Статистика'),h('div',{class:'sub'},S.edit?'По всем кабинетам':S.admin?'Кабинеты: '+S.people.map(p=>p.name).join(', '):'Только ваши находки'),
     h('div',{class:'seg'},[[1,'Сегодня'],[7,'7 дней'],[30,'30 дней']].map(([k,t])=>btn(t,k==days?'on':'',()=>{days=k;draw()}))),
     h('div',{class:'nums'},W.map(([k,t])=>h('div',{class:'card'},h('b',{},String(tot(k))),h('span',{},t)))),
     S.admin&&[h('h2',{},'По людям'),h('div',{class:'card'},S.people.map((p,i)=>h('div',{class:'line',style:i?undefined:'border:0;padding-top:0'},h('span',{},p.name,h('small',{},`${verb(p.fem,'взял','взяла')} ${sum('work',p.nick)}, ${verb(p.fem,'закрыл','закрыла')} ${sum('done',p.nick)}, не клиент ${sum('nc',p.nick)}`)),h('span',{},'пришло '+sum('found',p.nick)))))],
@@ -3866,7 +3866,7 @@ function cabs(){
   const listen=(S.pc.listen||[]).filter(c=>fits(c[1],p));
   return[h('h1',{},'Кабинеты'),h('div',{class:'sub'},'У каждого свои настройки. '+(S.edit?'Меняете только вы.':'Меняет их Сергей.')),
     h('div',{class:'seg'},S.people.map(x=>btn(x.name,x.nick==cab?'on':'',()=>{cab=x.nick;draw()}))),
-    h('div',{class:'card'},h('b',{},'Доступ'),h('div',{class:'chat',style:'margin:0'},p.admin?(S.edit?'Вы видите все темы и всех':'Видит все темы и всех'):p.wide&&p.enabled?'Видит находки всех по своим темам':!p.enabled?verb(p.fem,'Пока не впущен','Пока не впущена'):p.came?verb(p.fem,'Уже заходил','Уже заходила'):verb(p.fem,'Впущен, ещё не заходил','Впущена, ещё не заходила')),
+    h('div',{class:'card'},h('b',{},'Доступ'),h('div',{class:'chat',style:'margin:0'},p.admin?(S.edit?'Вы видите все темы и всех':'Видит все темы и всех'):p.wide&&p.enabled?'Видит свой кабинет и кабинеты коллег по теме':!p.enabled?verb(p.fem,'Пока не впущен','Пока не впущена'):p.came?verb(p.fem,'Уже заходил','Уже заходила'):verb(p.fem,'Впущен, ещё не заходил','Впущена, ещё не заходила')),
       !p.admin&&tog(verb(p.fem,'Впущен','Впущена')+' в приложение',p.enabled,()=>set('enabled',!p.enabled)),tog('Строка в чате',p.push,()=>set('push',!p.push),'Одна строка «Новых находок: N» со звуком')),
     !p.admin&&h('div',{class:'card'},h('b',{},'Темы'),tn.map(([k,t])=>tog(t,p.tags.includes(k),()=>set('tag',!p.tags.includes(k),{tag:k})))),
     wtag&&h('div',{class:'card'},h('b',{},'Слова'),h('div',{class:'chat',style:'margin:0 0 10px'},`Готовых правил поиска по теме: ${S.pc.words?.[wtag]??0}. Здесь — добавка для ${name}.`),mine.length>1&&chips(mine,wtag,k=>wtag=k),
@@ -3878,7 +3878,7 @@ function chats(){const p=S.pc,tn=Object.entries(S.topics);ctag=ctag||tn[0][0];co
   const q=(p.queue||[]).filter(l=>!mute.includes(l.split(' ')[0].toLowerCase()));
   const off=(c,t)=>S.edit&&btn('Убрать','x',()=>ask('Больше не читать этот чат ни для кого?',()=>send('set',{op:'mute',chat:c,tag:t})));
   const listen=(p.listen||[]).filter(c=>!mute.includes(c[1].toLowerCase()));
-  return[h('h1',{},'Чаты'),h('div',{class:'sub'},'Общие для всех кабинетов. '+(p.at?'Программа на связи: '+when(p.at):'Программа ещё не выходила на связь')),
+  return[h('h1',{},'Чаты'),h('div',{class:'sub'},(S.edit?'Общие для всех кабинетов. ':'')+(p.at?'Программа на связи: '+when(p.at):'Программа ещё не выходила на связь')),
     S.edit&&h('div',{class:'card'},h('b',{},'Добавить чат'),h('div',{class:'chat',style:'margin:0 0 10px'},'Сначала посмотрим историю. Есть вопросы по теме — начнём слушать.'),chips(tn,ctag,k=>ctag=k),field('t.me/chat','Добавить',v=>send('set',{op:'chat',chat:v,tag:ctag}))),
     h('div',{class:'card'},h('b',{},'Слушаем сейчас, '+listen.length),listen.map(([t,u])=>h('div',{class:'line'},h('span',{},t,h('small',{},about(u))),off(u)))),
     h('div',{class:'card'},h('b',{},'На очереди, '+(q.length+add.length)),h('div',{class:'chat',style:'margin:0'},'По три чата в сутки, чтобы Telegram не закрыл аккаунт'),

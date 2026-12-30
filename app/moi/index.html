@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="https://rinazolotareva.ru/vseti-api/moi/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071a18">
+<!-- страница уже тёмная: без этой строки тёмная тема Android перекрашивает её сама, и белая подложка логотипа становится чёрной (28.12.2026) -->
+<meta name="color-scheme" content="dark">
+<title>Мои сайты — Всети</title>
+<link rel="icon" type="image/png" href="https://vseti-site.ru/app/moi/f/icon.png">
+<style>
+@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:100 1000;font-stretch:25% 151%;font-display:swap;src:url(https://vseti-site.ru/app/moi/f/RobotoFlex-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Roboto Flex';font-style:normal;font-weight:100 1000;font-stretch:25% 151%;font-display:swap;src:url(https://vseti-site.ru/app/moi/f/RobotoFlex-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(https://vseti-site.ru/app/moi/f/Unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(https://vseti-site.ru/app/moi/f/Unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--tif:#84f4ea;--tif2:#3fd6c9;--gold2:#e8c766;--bg:#071a18;--ink:#eafffd;--mute:rgba(234,255,253,.74);--dim:rgba(234,255,253,.5);--line:rgba(132,244,234,.16);--card:#0c2a27;--track:rgba(132,244,234,.1);--bad:#ff8f7d;--disp:'Unbounded',system-ui,sans-serif;--body:'Roboto Flex',system-ui,sans-serif;--pad:clamp(14px,4.4vw,22px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--body);font-size:17px;line-height:1.45;color:var(--ink);background:radial-gradient(120% 40% at 50% 0,#10413b 0,var(--bg) 70%) no-repeat,var(--bg);min-height:100vh;padding:calc(54px + env(safe-area-inset-top,0px)) 0 calc(32px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 var(--pad)}
+.nb{white-space:nowrap}[hidden]{display:none!important}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:5;padding-top:env(safe-area-inset-top,0px);background:rgba(7,26,24,.97);border-bottom:1px solid var(--line)}
+.hdr .wrap{height:54px;display:flex;align-items:center;gap:10px}
+.hdr img{width:32px;height:32px}.hdr b{font-family:var(--disp);font-weight:600;font-size:17px}
+.hdr a{margin-left:auto;font-size:15px;color:var(--tif);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:14px var(--pad) 0;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:16px}
+.pills button[aria-pressed=true]{background:var(--tif);color:#06201d;border-color:var(--tif);font-weight:600}
+/* логотип клиента, 28.12.2026: подложка белая или своя (fon); на тёмной нужен логотип без чёрных частей — тогда его не портит никакая тема телефона; появляется один раз при открытии кабинета */
+.lgo{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:16px;padding:18px 20px;border-radius:22px;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.35)}.lgo[style],.mini[style]{border:1px solid var(--line)}.lgo img{display:block;width:auto;height:auto;max-width:100%;max-height:150px}
+.ltr{display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin-top:16px;border-radius:22px;background:linear-gradient(135deg,#84f4ea,#2fb9ad);color:#06201d;font:700 38px/1 var(--disp)}
+.mini{flex:none;display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;margin-right:12px;padding:5px 7px;border-radius:12px;background:#fff;font-style:normal}.mini img{display:block;max-width:84px;max-height:34px}.mini.l{background:linear-gradient(135deg,#84f4ea,#2fb9ad);color:#06201d;font:700 20px/1 var(--disp)}
+.new.lgo,.new.ltr{animation:lgo .65s cubic-bezier(.2,.9,.3,1.15) both}.new.lgo:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(132,244,234,.55) 50%,transparent 60%);transform:translateX(-100%);animation:blk .9s .45s ease-out forwards}
+@keyframes lgo{from{opacity:0;transform:translateY(14px) scale(.9)}}@keyframes blk{to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.new.lgo,.new.ltr,.new.lgo:after{animation:none}}
+.tf{position:relative;border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:14px;background:linear-gradient(170deg,rgba(27,82,76,.3),rgba(7,26,24,.2))}.tf.hit{border-color:rgba(232,199,102,.55);background:linear-gradient(170deg,rgba(27,82,76,.6),rgba(14,51,47,.35))}
+.tf .bd{position:absolute;right:16px;top:16px;border-radius:999px;padding:4px 12px;font:600 13px/20px var(--body);background:linear-gradient(120deg,#e8c766,#c9a227);color:#1b1300}.tf .bd.my{background:var(--tif);color:#06201d}
+.tf h2{font-family:var(--disp);font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--tif);padding-right:110px}.tf .pr{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1.1;margin-top:12px;white-space:nowrap}.tf .pr small{font:400 16px/1 var(--body);color:var(--mute);margin-left:8px}
+.tf .dl{font-size:18px;font-weight:600;color:var(--gold2);margin-top:10px}.tf .dl s{font-weight:400;color:var(--mute)}.tf ul{list-style:none;margin-top:10px}.tf li{position:relative;padding:5px 0 5px 26px;font-size:17px}.tf li:before{content:'';position:absolute;left:3px;top:11px;width:11px;height:6px;border:solid var(--tif2);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.tf .ph{font-size:20px;font-weight:600;margin-top:12px}.tf .pr.xl{font-size:64px;line-height:1;margin-top:4px}.tf .ph2{font-size:18px;margin-top:8px}.tf .ph3{font-size:17px;margin-top:8px}.tf .tt{font-size:17px;margin-top:12px}
+.tf .gl{border:1px solid rgba(232,199,102,.55);border-radius:16px;padding:12px 14px;margin-top:14px;background:rgba(232,199,102,.08);font-size:17px}.tf .gl b{display:block;font:600 clamp(16px,5vw,22px)/1.2 var(--disp);color:var(--gold2);margin-bottom:6px}.tf li b{font-weight:600;white-space:nowrap}.tf summary{list-style:none;cursor:pointer;color:var(--tif);font-size:17px;padding:14px 0 4px}.tf summary::-webkit-details-marker{display:none}.tf summary:after{content:' ↓'}.tf details[open] summary:after{content:' ↑'}.tf a.lnk{display:inline-block;width:auto;min-height:0;margin:2px 0 0 26px;padding:6px 0;color:var(--tif)}
+.rul{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.rul p{font-size:16px;color:var(--mute);margin-top:4px}.rul b{color:var(--ink);font-weight:600}
+.few{border:1px solid rgba(232,199,102,.5);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:17px}
+.name{padding:16px 0 0}.name h1{font-family:var(--disp);font-weight:600;font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.15}
+.name a{display:inline-block;color:var(--tif);font-size:16px;padding:6px 0}
+.st{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--mute);margin-top:4px}
+.st svg{width:22px;height:22px;flex:none;stroke:var(--tif2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st.bad{color:var(--ink);background:rgba(255,143,125,.14);border:1px solid rgba(255,143,125,.5);border-radius:16px;padding:12px 14px;margin-top:10px}.st.bad svg{stroke:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:18px 0 12px;padding:4px;border-radius:999px;background:rgba(132,244,234,.08)}
+.seg button{min-height:46px;border-radius:999px;font-size:16px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--tif);color:#06201d;font-weight:600}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px;margin-top:12px}
+.card h2{font-family:var(--disp);font-weight:600;font-size:16px;line-height:1.25;margin-bottom:12px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big .n{font-family:var(--disp);font-weight:700;font-size:clamp(3.4rem,19vw,5.2rem);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.big .n.s3{font-size:clamp(2.6rem,13.5vw,4.2rem)}.big .n.s4{font-size:clamp(2.2rem,12vw,3.4rem)}
+.big p{font-size:18px;margin-top:8px}.big small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:9px 0}
+.row span{font-size:17px;overflow-wrap:anywhere}.row b{font-family:var(--disp);font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.row i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.row i u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--tif2)}
+.row.z span,.row.z b{color:var(--dim)}.row.z b{font-weight:400}
+.cap{color:var(--mute);font-size:16px;min-height:24px}
+.ch{display:flex;align-items:flex-end;height:132px;margin-top:10px;border-bottom:1px solid rgba(234,255,253,.22)}
+.ch button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}
+.ch u{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--tif2);opacity:.75}
+.ch button[aria-pressed=true] u{opacity:1;background:var(--tif)}
+.ch .zero u{height:2px;border-radius:0;opacity:.5}.ch .none u{height:10px;border-radius:0;opacity:1;background:repeating-linear-gradient(135deg,rgba(234,255,253,.22) 0 2px,transparent 2px 5px)}
+.ax{display:flex;font-size:13px;color:var(--mute);margin-top:6px}.ax span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.ax.w{justify-content:space-between}.ax.w span{flex:none}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4 div{border-radius:16px;background:rgba(132,244,234,.06);padding:12px 14px}
+.g4 b{display:block;font-family:var(--disp);font-weight:600;font-size:26px;line-height:1.1}.g4 span{font-size:15px;color:var(--mute)}
+.note{color:var(--mute);font-size:15px;margin-top:12px}
+.msg{padding:44px 0;text-align:center}.msg h1{font-family:var(--disp);font-size:22px;line-height:1.25;font-weight:600;margin-bottom:12px}.msg p{color:var(--mute);margin-bottom:18px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;border-radius:999px;padding:12px 20px;font-family:var(--disp);font-weight:500;font-size:15px;margin-top:10px;border:1px solid rgba(132,244,234,.45)}
+.btn.g{background:linear-gradient(120deg,#e8c766,#c9a227);color:#1b1300;border:0}
+.wait{height:150px;border-radius:22px;background:linear-gradient(100deg,rgba(132,244,234,.05) 40%,rgba(132,244,234,.12) 50%,rgba(132,244,234,.05) 60%) 0/200% 100%;animation:w 1.4s linear infinite;margin-top:14px}
+@keyframes w{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.wait{animation:none}}
+/* правки сайта, 28.12.2026 */
+.left{font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.25}.left small{display:block;font:400 16px/1.4 var(--body);color:var(--mute);margin-top:4px}
+.dots{display:flex;gap:5px;margin:14px 0 4px}.dots i{flex:1 1 0;height:8px;border-radius:4px;background:var(--tif2)}.dots i.off{background:var(--track)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.it b{font-weight:500;font-size:17px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.it span{grid-column:1;font-size:15px;color:var(--mute)}.it span.act{color:var(--gold2)}.it svg{grid-row:1/3;grid-column:2;width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.bk{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--tif);font-size:16px;margin-top:12px}
+.h1{font-family:var(--disp);font-weight:600;font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.2;margin:6px 0 4px}
+label.f{display:block;font-size:16px;color:var(--mute);margin:18px 0 8px}
+textarea,input[type=text]{width:100%;border:1px solid rgba(132,244,234,.32);border-radius:16px;background:#0a211f;color:var(--ink);font:inherit;padding:13px 15px;-webkit-appearance:none;appearance:none}textarea{min-height:132px;resize:vertical;display:block}
+textarea::placeholder,input::placeholder{color:rgba(234,255,253,.45)}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1px dashed rgba(132,244,234,.5);border-radius:16px;margin-top:12px;font-size:16px;color:var(--tif);cursor:pointer;position:relative}.add input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.add svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.th div{position:relative;border-radius:14px;overflow:hidden;background:rgba(132,244,234,.08);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;padding:6px;overflow-wrap:anywhere}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;background:rgba(7,26,24,.85);font-size:19px;line-height:1}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn button{min-height:48px;border-radius:14px;border:1px solid var(--line);font-size:16px}.yn button[aria-pressed=true]{background:var(--tif);color:#06201d;border-color:var(--tif);font-weight:600}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-top:16px;font-size:16px;line-height:1.4;cursor:pointer}.ck input{width:24px;height:24px;accent-color:#3fd6c9;margin-top:1px}
+.er{color:var(--bad);font-size:16px;margin-top:12px}.btn[disabled]{opacity:.55}.btn.s{font-size:14px;min-height:48px}.lnk{display:block;width:100%;min-height:46px;color:var(--mute);font-size:16px;margin-top:6px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 4px}.sg div{border-top:5px solid var(--track);border-radius:3px;padding-top:8px;font-size:13px;line-height:1.25;color:var(--dim)}.sg .on{border-color:var(--tif2);color:var(--ink)}
+.lg{border-top:1px solid var(--line);padding:13px 0;font-size:17px;overflow-wrap:anywhere;white-space:pre-line}.lg:first-of-type{border-top:0}.lg small{display:block;color:var(--mute);font-size:14px;margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two button{text-align:center;font-family:var(--disp);font-size:15px;font-weight:600}.two img{display:block;width:100%;border-radius:16px;border:3px solid #16302d;margin-top:8px;background:#0a211f;aspect-ratio:390/844;object-fit:cover}.two .b{color:var(--tif)}
+.zoom{position:fixed;inset:0;z-index:9;background:rgba(3,12,11,.96);overflow:auto;padding:calc(60px + env(safe-area-inset-top,0px)) 0 20px}.zoom img{display:block;width:100%;max-width:560px;margin:0 auto}.zoom button{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;background:var(--tif);color:#06201d;font-size:24px}
+.stp{display:flex;align-items:center;gap:16px}.stp button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(132,244,234,.45);font-size:26px}.stp b{font-family:var(--disp);font-size:30px;min-width:54px;text-align:center}
+.pills em,.tabs em,.cl em{font-style:normal;display:inline-block;min-width:22px;padding:0 6px;margin-left:7px;border-radius:11px;background:var(--gold2);color:#1b1300;font:600 14px/22px var(--body);text-align:center}
+/* клиенты и вкладки кабинета, 28.12.2026 */
+.tabs{position:sticky;top:calc(54px + env(safe-area-inset-top,0px));z-index:4;display:flex;margin:14px calc(var(--pad)*-1) 0;padding:0 var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{flex:1 1 auto;min-height:50px;font-size:17px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--tif)}
+.cl{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px 18px;margin-top:12px}.cl.need{border-color:rgba(232,199,102,.65)}
+.cl b{display:flex;align-items:center;justify-content:space-between;font-family:var(--disp);font-weight:600;font-size:18px;line-height:1.25}.cl span{display:block;font-size:16px;line-height:1.4;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}.cl .act{color:var(--gold2)}.cl .no{color:var(--bad)}.cl .q{color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cl u{text-decoration:none;font:400 14px/22px var(--body);color:var(--mute);border:1px solid var(--line);border-radius:11px;padding:0 9px;margin-left:8px;flex:none}
+.gr{font-size:15px;color:var(--mute);margin:16px 0 4px}
+.day{text-align:center;font-size:14px;color:var(--mute);margin:18px 0 8px}
+.bub{max-width:86%;width:fit-content;border-radius:18px 18px 18px 5px;background:var(--card);border:1px solid var(--line);padding:10px 14px;margin-top:8px;font-size:17px;white-space:pre-line;overflow-wrap:anywhere}.bub small{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}.bub.me{margin-left:auto;border-radius:18px 18px 5px 18px;background:#14463f}
+.bub em{font-style:normal;display:inline-block;margin-left:8px;padding:0 8px;border-radius:11px;background:var(--gold2);color:#1b1300;font-weight:600;line-height:20px}.evt span{color:var(--mute)}.evt{display:block;width:100%;text-align:center;font-size:15px;color:var(--tif);padding:10px 6px;margin-top:6px;overflow-wrap:anywhere}
+.say{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:end;background:var(--bg);margin-top:14px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}.say textarea{min-height:54px;height:54px;max-height:180px;resize:none}.say button{width:54px;height:54px;border-radius:50%;background:linear-gradient(120deg,#e8c766,#c9a227);display:flex;align-items:center;justify-content:center}.say svg{width:24px;height:24px;stroke:#1b1300;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* счета, 28.12.2026 */
+.pt{list-style:none}.pt li{position:relative;padding:0 0 16px 28px;color:var(--mute)}.pt li:last-child{padding-bottom:0}.pt li:before{content:'';position:absolute;left:2px;top:6px;width:10px;height:10px;border-radius:50%;border:2px solid var(--dim)}.pt li:after{content:'';position:absolute;left:8px;top:22px;bottom:-4px;width:2px;background:var(--line)}.pt li:last-child:after{display:none}
+.pt b{display:block;font-weight:400;font-size:17px;line-height:1.35}.pt small{display:block;font-size:15px;color:var(--mute);overflow-wrap:anywhere}.pt .d b,.pt .b b{color:var(--ink);font-weight:500}.pt .d:before{background:var(--tif2);border-color:var(--tif2)}.pt .b:before{background:var(--bad);border-color:var(--bad)}
+.a4{display:block;width:100%;margin-top:16px}.a4 img{display:block;width:100%;aspect-ratio:210/297;border-radius:14px;background:#fff}.a4 span{display:block;font-size:15px;color:var(--mute);margin-top:8px}.zoom.w img{width:1000px;max-width:none;background:#fff}
+input[type=date]{width:100%;min-height:52px;border:1px solid rgba(132,244,234,.32);border-radius:16px;background:#0a211f;color:var(--ink);font:inherit;padding:11px 15px;-webkit-appearance:none;appearance:none}
+.sg small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.sys{color:var(--mute);font-size:15px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><img src="https://vseti-site.ru/app/moi/f/icon.png" alt=""><b id="ttl">Мои сайты</b><a href="https://vseti-site.ru/app/" id="back">К «Всети»</a></div></header>
+<main class="wrap" id="m"><div class="wait"></div><div class="wait"></div></main>
+<script>
+(function(){
+'use strict';
+var API='data',APP='https://vseti-site.ru/app/',H=location.hash||'',m=document.getElementById('m');
+document.getElementById('back').href=APP+H;
+/* строка входа: Telegram и MAX кладут её в адрес, подпись проверяет сервер */
+function par(n){var x=H.match(new RegExp('[#&]'+n+'=([^&]*)'));try{return x?decodeURIComponent(x[1]):'';}catch(e){return '';}}
+var tg=par('tgWebAppData'),mx=par('WebAppData'),pf=tg?'tg':'max',init=tg||mx;
+function post(t,d){d=d||{};try{if(window.TelegramWebviewProxy&&window.TelegramWebviewProxy.postEvent)window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else if(window.parent!==window)window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'*');else return false;return true;}catch(e){return false;}}
+if(tg){post('web_app_ready');post('web_app_expand');post('web_app_set_header_color',{color:'#071a18'});post('web_app_set_background_color',{color:'#071a18'});}
+if(mx){var ms=document.createElement('script');ms.src='https://st.max.ru/js/max-web-app.js';ms.onload=function(){try{window.WebApp.ready();}catch(e){}};document.head.appendChild(ms);}
+var ACT={call:'Позвонить',tg:'Telegram',max:'MAX',mail:'Почта',book:'Записаться',price:'Цены',route:'Маршрут',lead:'Отправили заявку',sms:'СМС',vk:'ВКонтакте'},MAIN=['call','tg','max','mail','book','price','route'];
+var SRC={yandex:'Яндекс',yamaps:'Яндекс Карты',google:'Google','2gis':'2ГИС',vk:'ВКонтакте',tg:'Telegram',max:'MAX',mailru:'Mail.ru',other:'Другие сайты',direct:'Напрямую или по ссылке'};
+var MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],DN=['вс','пн','вт','ср','чт','пт','сб'];
+var D=null,L=[],SC=[],top='cl',S=null,C={},tab='',find='',T={},per='day',at=0,rq=0,NB='\u00a0';   /* L — список сайтов этого человека, S — открытый кабинет; чужих сервер не отдаёт */
+function esc(s){return String(s).replace(/(\d) (?=\d{3}(?!\d)|₽)/g,'$1\u00a0').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pl(n,a,b,c){var x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c;}
+function sz(a,b){var x=Math.max(a,b);return x>999?' s4':x>99?' s3':'';}   /* оба числа одного размера */
+function num(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB);}
+function dt(s){var p=s.split('-');return +p[2]+NB+MES[p[1]-1];}
+function wd(s){var p=s.split('-');return DN[new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()];}
+function tm(iso){return iso.slice(11,16);}
+function sum(o){var s=0;for(var k in o)s+=o[k];return s;}
+function rows(list){var mxv=Math.max.apply(null,list.map(function(x){return x[1];}).concat(1));return list.map(function(x){return '<div class="row'+(x[1]?'':' z')+'"><span>'+esc(x[0])+'</span><b>'+num(x[1])+'</b><i><u style="width:'+(x[1]/mxv*100)+'%"></u></i></div>';}).join('');}
+function msg(h,p,b){m.innerHTML='<div class="msg"><h1>'+h+'</h1><p>'+p+'</p>'+(b||'')+'</div>';}
+function status(s){
+  var ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.6"/></svg>',no='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></svg>';
+  var t=s.status;if(!t||!t.checked)return D.owner?'<div class="st">Проверка сайта скоро начнётся</div>':'';
+  if(!t.ok)return '<div class="st bad">'+no+'<span>'+esc(t.note)+(t.bed&&t.bed.length>1?' <span class="nb">и ещё '+(t.bed.length-1)+'</span>':'')+(t.since?'. Заметили <span class="nb">'+wh(t.since)+'</span>':'')+', уже разбираемся</span></div>';
+  if(D.owner&&t.glub)return '<div class="st">'+ok+'<span>Проверен <span class="nb">'+wh(t.glub.t)+'</span>, всё работает</span></div>';
+  return '<div class="st">'+ok+'<span>Сайт открывается, кнопки на месте. <span class="nb">Проверено в '+tm(t.checked)+'</span></span></div>';
+}
+function chart(s){
+  var a,cap;
+  if(per==='day'){var hn=+D.now.slice(11,13);a=s.hours.map(function(v,i){return{v:i>hn?0:v,t:i+':00–'+(i+1)+':00: ',l:i%6===0||i===23?String(i):'',f:i>hn};});cap='Нажмите на столбик: сколько людей пришло в этот час';}
+  else{a=s.series.slice(per==='week'?-7:-30).map(function(x,i,z){return{v:x.p,t:dt(x.d)+': ',l:per==='week'?wd(x.d):i===0||i===z.length-1||i===15?dt(x.d):'',a:x.a};});cap='Нажмите на столбик: сколько людей было в этот день';}
+  var mxv=Math.max.apply(null,a.map(function(x){return x.v||0;}).concat(1));
+  return '<section class="card"><h2>'+(per==='day'?'По часам':'По дням')+'</h2><div class="cap" id="cap" aria-live="polite">'+cap+'</div><div class="ch">'+a.map(function(x){
+    var t=x.t+(x.v===null?'ещё не считали':x.f?'ещё не наступило':num(x.v)+NB+pl(x.v,'человек','человека','человек')+(x.a!==undefined?', '+num(x.a)+NB+pl(x.a,'нажатие','нажатия','нажатий'):''));
+    return '<button type="button" data-t="'+esc(t)+'" aria-label="'+esc(t)+'"'+(x.v===null?' class="none"':x.v?'':' class="zero"')+'><u'+(x.v?' style="height:'+Math.max(4,x.v/mxv*100)+'%"':'')+'></u></button>';}).join('')+'</div><div class="ax'+(per==='week'?'':' w')+'">'+a.filter(function(x){return per==='week'||x.l;}).map(function(x){return '<span>'+x.l+'</span>';}).join('')+'</div></section>';
+}
+function card(s){
+  var c=s.card,h='<section class="card"><h2>Карточка в Яндекс Картах</h2>';if(!c||!c.days)return h+'<p class="cap">Цифры карточки ещё не подключены</p></section>';
+  var n=per==='day'?1:per==='week'?7:30,o={views:0,calls:0,routes:0,site:0};
+  s.series.slice(-n).forEach(function(x){var d=c.days[x.d];if(d)for(var k in o)o[k]+=d[k]||0;});
+  return h+'<div class="g4">'+[['views','раз открыли','раза открыли','раз открыли'],['calls','звонок','звонка','звонков'],['routes','маршрут','маршрута','маршрутов'],['site','переход на сайт','перехода на сайт','переходов на сайт']].map(function(x){return '<div><b>'+num(o[x[0]])+'</b><span>'+pl(o[x[0]],x[1],x[2],x[3])+'</span></div>';}).join('')+'</div><p class="note">Это данные Яндекса на '+tm(c.updated)+', они приходят с задержкой.</p></section>';
+}
+/* ---------- правки сайта: просьба, шаги, «до и после», одобрение (28.12.2026) ---------- */
+var V=null,F=null,busy=false,AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+var ST={draft:'Не отправлена',new:'Принята, скоро начнём',work:'Делаем',ask:'Нужен ваш ответ',show:'Посмотрите и одобрите',ok:'Ставим на сайт',done:'На сайте',boss:'Согласуем с руководителем',over:'Сверх предела месяца',no:'Сделать не сможем',cancel:'Отменена',stop:'Отменена',back:'Вернули как было'};
+var MP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var ACK='Подтверждаю: каждый, кого можно узнать на фото, согласен на публикацию на сайте, а за тех, кому нет 18, есть и письменное согласие родителей. Паспортов, справок и списков с данными людей в файлах нет.',ACKD='Подтверждаю: паспортов, справок и списков с данными людей в файлах нет.';
+var FIO=/(?:[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?\s+)?[А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]*(?:вич|вича|вичу|вичем|вна|вны|вне|вну|вной|чна|чны|чне|чну|чной|ьич|ьича)(?![а-яё])(?:\s+[А-ЯЁ][а-яё]+)?/;
+function pp(){return S.pravki;}
+function stt(x,p){var o={ask:'Ждём ответа клиента',show:'Клиент смотрит и одобряет',boss:p.boss?'Решаете вы':'Решает Сергей',over:p.boss?'Сверх предела, решаете вы':'Сверх предела месяца'};return !p.client&&o[x.st]||ST[x.st];}
+function hisn(x,p){return x.st==='show'||x.st==='ask'?p.client:p.boss&&(x.st==='over'||x.st==='boss');}   /* ждут именно этого человека */
+function live(x){return /^(new|work|ask|show|ok|over|boss)$/.test(x.st);}
+function one(n){return pp().items.filter(function(x){return x.n===n;})[0];}
+function first(x){var t=x.log.length?x.log[0].text:x.text;return t.split('\nИмя, как написать')[0]||'Фото и файлы';}
+var RUL='<div class="rul"><p><b>Одна правка</b> — это фото, цена, текст или часы работы в одном месте сайта.</p><p><b>Не входит:</b> новая страница, форма, перестройка сайта. Такое посчитаем отдельно и цену скажем заранее.</p></div>';
+function rub(n){return num(n)+NB+'₽';}
+function tarCard(s){var t=s.tarif;if(!t)return '';var c=t.list.filter(function(x){return x.id===t.cur;})[0],z=t.zayavka;return '<section class="card"><h2>'+(s.pravki&&s.pravki.client?'Мой тариф':'Тариф клиента')+'</h2><div class="left">«'+esc(c.name)+'», '+rub(c.price)+'<small>в месяц'+(z?'. Заявка на «'+esc(z.name)+'» от '+dt(z.t.slice(0,10))+(s.pravki&&s.pravki.client?', мы ответим в переписке':', ответ за вами'):'')+'</small></div><button type="button" class="btn s" data-v="tar">'+(s.pravki&&s.pravki.client?'Посмотреть тарифы':'Что видит клиент')+'</button></section>';}
+function li(a){return a.map(function(e){return '<li>'+(e.join?'<b>'+esc(e[0])+'</b> — '+esc(e[1]):esc(e))+'</li>';}).join('');}
+function ptar(s){
+  var t=s.tarif,me=s.pravki&&s.pravki.client,z=t.zayavka,ci=t.list.map(function(x){return x.id;}).indexOf(t.cur),o='<button type="button" class="bk" data-v="">← Назад</button><h1 class="h1">Мой тариф</h1><p class="cap">Условия для вашего сайта</p>';
+  if(z)o+='<div class="few">Вы попросили тариф «'+esc(z.name)+'» '+dt(z.t.slice(0,10))+'. Пришлём условия на почту и ответим в переписке.'+(me?'<button type="button" class="lnk" data-tar="">Отозвать заявку</button>':'')+'</div>';
+  o+=t.list.map(function(x,i){var my=x.id===t.cur,q=x.pravki===null?'Правки без ограничений':x.pravki+NB+pl(x.pravki,'правка','правки','правок')+' в месяц'+(x.norma&&x.pravki>x.norma?' <s>вместо '+x.norma+'</s>':'');
+    return '<section class="tf'+(x.hit?' hit':'')+'">'+(my?'<span class="bd my">ваш тариф</span>':x.hit?'<span class="bd">хит</span>':'')+'<h2>'+esc(x.name)+'</h2>'+(x.prob?'<p class="ph">'+esc(x.prob.h)+'</p><div class="pr xl">'+rub(x.prob.c)+'</div><p class="ph2">'+esc(x.prob.t)+'</p><div class="dl">'+esc(x.prob.p)+'</div><p class="ph3">'+esc(x.prob.u)+'</p>':'<div class="pr">'+rub(x.price)+'<small>в месяц</small></div><div class="dl">'+q+'</div>')+(x.glav?'<div class="gl"><b>'+esc(x.glav[0])+'</b>'+esc(x.glav[1])+'</div>':'')+'<ul>'+li(x.est)+'</ul>'+(x.app&&t.app?'<a class="lnk" href="'+esc(t.app)+'" data-out>Посмотреть приложение ↗</a>':'')+(x.obesh?'<p class="tt">'+esc(x.obesh)+'</p>':'')+(x.chasti?'<details><summary>Подробнее</summary>'+x.chasti.map(function(c){return '<p class="tt"><b>'+esc(c.h)+':</b> '+esc(c.t)+'</p>';}).join('')+'</details>':'')+(x.usl?'<p class="note">'+esc(x.usl)+'</p>':'')+(x.ne?'<p class="note">Не входит: '+esc(x.ne)+'.</p>':'')+(x.plyus?'<p class="note">'+esc(x.plyus)+'</p>':'')+(i>ci&&me&&!z?(V.t===x.id?'<p class="few">'+esc(x.prob?x.prob.fr:t.fraza[0])+'</p><button type="button" class="btn g" data-tar="'+x.id+'">Отправить заявку</button><button type="button" class="lnk" data-tq="">Не сейчас</button>':'<button type="button" class="btn'+(x.hit?' g':'')+'" data-tq="'+x.id+'">'+(x.prob?esc(x.prob.kn):'Перейти на «'+esc(x.name)+'»')+'</button>'):'')+'</section>';}).join('');
+  return o+'<div id="pe3" class="er" role="alert" hidden></div>'+t.fraza.map(function(x){return '<p class="note">'+esc(x)+'</p>';}).join('')+'<p class="note">Небольшая правка — это фото, цена, текст или часы работы в одном месте сайта. Неиспользованные правки на следующий месяц не переносятся.</p>';
+}
+function prCard(s){
+  var p=s.pravki;if(!p)return '';var mi=+p.month.slice(5)-1,o='<section class="card"><h2>Правки сайта</h2>';
+  o+='<div class="left">'+(p.limit>=200?'Правки без ограничений':!p.client?'Использовано '+p.used+' из '+p.limit:p.left?'Осталось '+p.left+' из '+p.limit:'Все правки месяца использованы')+'<small>'+(!p.client?'в '+MP[mi]+', клиенту осталось '+p.left+'. ':p.left?'в '+MP[mi]+'. ':'')+(p.left?'Счётчик обновится 1'+NB+MN[(mi+1)%12]:'Новые откроются 1'+NB+MN[(mi+1)%12]+(p.client?'. Просьбу можно отправить и сейчас, мы её сохраним':''))+'</small></div>';
+  if(p.limit<=20){o+='<div class="dots" aria-hidden="true">';for(var i=0;i<p.limit;i++)o+='<i'+(i<p.left?'':' class="off"')+'></i>';o+='</div>';}
+  if(p.client&&p.left<3&&p.limit<200)o+='<div class="few">'+(p.left?'До 1'+NB+MN[(mi+1)%12]+' '+pl(p.left,'осталась','остались','осталось')+' '+p.left+' '+pl(p.left,'правка','правки','правок')+'. Начните с самого важного':'В этом месяце вы использовали все правки')+(s.tarif?'. Если нужно больше, посмотрите тариф выше.<button type="button" class="btn s" data-v="tar">Мой тариф</button>':'.')+'</div>';
+  o+='<button type="button" class="btn'+(p.client?' g':'')+'" data-v="form">'+(p.client?'Попросить правку':'Правка от агентства')+'</button>'+(p.client?RUL:'');
+  var A=p.items.filter(function(x){return x.st!=='draft';}),N=A.filter(live),R=A.filter(function(x){return !live(x);}),it=function(x){return '<button type="button" class="it" data-n="'+x.n+'"><b>'+esc(first(x))+'</b>'+AR+'<span'+(hisn(x,p)?' class="act"':'')+'>№'+NB+x.n+', '+dt(x.t.slice(0,10))+'. '+stt(x,p)+'</span></button>';},al=V&&V.all;
+  if(N.length)o+='<p class="gr">Сейчас</p>'+N.map(it).join('');
+  if(R.length)o+='<p class="gr">Раньше</p>'+R.slice(0,al?R.length:7).map(it).join('')+(R.length>7&&!al?'<button type="button" class="lnk" data-v="all">Показать все, '+R.length+'</button>':'');
+  if(!A.length&&!p.client)o+='<p class="note">Правок пока не было.</p>';
+  o+='</section>';
+  o+=tarCard(s);
+  if(p.boss)o+='<section class="card"><h2>Предел правок в месяц</h2><div class="stp"><button type="button" data-lim="-1" aria-label="Меньше">−</button><b>'+p.limit+'</b><button type="button" data-lim="1" aria-label="Больше">+</button></div><p class="note">Видите только вы. '+(p.on?'Правки клиенту открыты.':'Клиенту правки пока закрыты.')+'</p></section>';
+  o+=prov(s);
+  if(D.owner&&s.vhod){var W={},B=byl(s.vhod,1);s.vhod.forEach(function(v){(W[v.name]=W[v.name]||[]).push((v.pf==='max'?'MAX':v.pf==='tg'?'Telegram':'проверка')+(v.on?'':', вход закрыт'));});o+='<section class="card"><h2>Кто входит в этот кабинет</h2>'+(Object.keys(W).map(function(k){return '<div class="lg"><small>'+W[k].map(esc).join('; ')+'</small>'+esc(k)+'<span class="cap" style="display:block;margin-top:3px">'+B[k].charAt(0).toUpperCase()+B[k].slice(1)+'</span></div>';}).join('')||'<p class="cap">Клиента ещё не добавили</p>')+'<p class="note">Когда клиент входил, видите только вы и '+(D.buh?'Сергей':'Юрий')+'; наши входы не считаем. Клиент видит только этот кабинет.'+(s.tema?' Правки и сообщения отсюда получает тема «'+esc(s.tema)+'».':'')+'</p></section>';}
+  return o;
+}
+function files(){
+  var im=F.files.some(function(x){return x.img;}),o='<label class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить фото или документ<input type="file" id="pf" multiple accept="image/*,.pdf,.docx,.xlsx"></label>';
+  if(F.files.length)o+='<div class="th">'+F.files.map(function(x,i){return '<div>'+(x.src?'<img src="'+x.src+'" alt="">':'')+esc(x.src?'':x.name)+'<button type="button" data-del="'+i+'" aria-label="Убрать">×</button></div>';}).join('')+'</div>';
+  if(im)o+='<label class="f">На этих фото есть люди?</label><div class="yn"><button type="button" data-ly="1" aria-pressed="'+(F.lyudi===true)+'">Да</button><button type="button" data-ly="0" aria-pressed="'+(F.lyudi===false)+'">Нет</button></div>';
+  if(F.files.length)o+='<label class="ck"><input type="checkbox" id="pa"'+(F.ack?' checked':'')+'><span>'+(im&&F.lyudi!==false?ACK:ACKD)+'</span></label>';
+  return o;
+}
+function pform(s){
+  var p=s.pravki,o='<button type="button" class="bk" data-v="">← Назад</button><h1 class="h1">Что исправить на сайте?</h1><p class="cap">'+(!p.client?'Это правка от агентства, в счёт клиента она не идёт. Одна просьба — одно место на сайте.':p.limit>=200?'Одна просьба — одно место на сайте.':p.left?'Осталось '+p.left+' из '+p.limit+', счётчик обновится 1'+NB+MN[+p.month.slice(5)%12]+'. Одна просьба — одно место на сайте.':'Правки этого месяца использованы. Просьбу сохраним и напишем, когда сможем её сделать.')+'</p>';
+  o+='<label class="f" for="pt">Опишите, где и что поменять</label><textarea id="pt" maxlength="3000" placeholder="Например: в блоке «Инструкторы» поставьте новое фото и напишите «стаж 12 лет»">'+esc(F.text)+'</textarea><div id="fio"></div><div id="fl">'+files()+'</div><div id="pe" class="er" role="alert" hidden></div><button type="button" class="btn g" id="ps">Отправить</button>';
+  if(p.client)o+=RUL;
+  o+='<p class="note">Сначала покажем, как получится. На сайт поставим только после вашего одобрения.</p>'+(p.dog&&p.limit>p.dog?'<p class="note">По договору — '+p.dog+' '+pl(p.dog,'мелкая правка','мелкие правки','мелких правок')+' в месяц. Сейчас делаем до '+p.limit+': всё сверх '+(p.dog===3?'трёх':p.dog)+' — наш бонус, договор он не меняет. Если вернёмся к '+(p.dog===3?'трём':p.dog)+', предупредим заранее.</p>':'');
+  return o+'<p class="note">Фото и файлы храним в России и удаляем через 30 дней после того, как правка встала на сайт или вы её отменили. Историю заявок и одобрений, без фото, храним, пока действует договор, и ещё три года.</p>';
+}
+function chat(p){   /* бот пишет о правках, только если человек сам попросил */
+  if(!p.client||p.msg===null)return '';
+  if(p.msg===true)return '<section class="card"><h2>Сообщения о правках</h2><p class="cap">Пишем вам в чат «Всети», когда правка готова к просмотру, когда нужен ваш ответ, когда она на сайте и когда мы ответили в переписке.</p><button type="button" class="btn" data-msg="0">Не сообщать</button></section>';
+  return '<section class="card"><h2>Написать вам, когда ответим?</h2><p class="cap">'+(p.msg==='net'?'Мессенджер не дал нам написать. Откройте чат «Всети», нажмите «Начать» и включите ещё раз.':'Пришлём сообщение в чат «Всети». Без него всё видно здесь, в кабинете.')+'</p><button type="button" class="btn" data-msg="1">Сообщать мне сюда</button></section>';
+}
+function pone(s,x){
+  var p=s.pravki,k={new:1,over:1,boss:2,work:2,ask:2,show:3,ok:3,done:4,back:4}[x.st]||0,o='<button type="button" class="bk" data-v="">← Назад</button><h1 class="h1">Правка №'+NB+x.n+'</h1><p class="cap">'+(x.st==='done'&&p.client?'Проверяйте, всё добавлено':stt(x,p))+(D.owner&&s.tema&&live(x)?'. Ведёт тема «'+esc(s.tema)+'»':'')+(x.why&&x.st==='boss'?'<br>'+esc(x.why):'')+'</p>',hs=function(a){var z=x.hist.filter(function(h){return a.indexOf(h[0])>-1;})[0];return z?'<small>'+z[1].slice(8,10)+'.'+z[1].slice(5,7)+' в'+NB+tm(z[1])+'</small>':'';};
+  if(k)o+='<div class="sg">'+['Приняли','Делаем',p.client?'Вы одобряете':'Клиент одобряет','На сайте'].map(function(t,i){return '<div'+(i<k?' class="on"':'')+'>'+t+(i<k?hs([['new','over'],['work'],['show'],['done']][i]):'')+'</div>';}).join('')+'</div>';
+  if(x.st==='done'&&x.link)o+='<a class="btn g" href="'+esc(x.link)+'" data-out>Посмотреть на сайте</a>';
+  var sh=x.log.filter(function(y){return y.k==='show'&&y.files.length>1&&y.files[0].url;}).pop();
+  if(sh&&(x.st==='show'||x.st==='ok'||x.st==='done'))o+='<section class="card"><h2>'+(x.st==='done'?'Как было и как стало':'Как сейчас и как будет')+'</h2><p>'+esc(sh.text)+'</p><div class="two"><button type="button" data-z="'+esc(sh.files[0].url)+'">'+(x.st==='done'?'Было':'Сейчас')+'<img src="'+esc(sh.files[0].url)+'" alt="Как сейчас"></button><button type="button" class="b" data-z="'+esc(sh.files[1].url)+'">'+(x.st==='done'?'Стало':'Будет')+'<img src="'+esc(sh.files[1].url)+'" alt="Как будет"></button></div>'+(x.st==='show'&&x.copy?'<a class="btn s" href="'+esc(x.copy)+'?vs=off" data-out>Открыть копию сайта</a>':'')+'</section>';
+  if(x.st==='show'&&!(F&&F.n===x.n))o+=p.client?'<button type="button" class="btn g" data-do="ok">Одобряю, ставьте</button><button type="button" class="btn" data-v="say">Нужно поправить</button>':p.boss?'<button type="button" class="btn" data-do="ok" data-ask="Точно одобрить за клиента? Нажмите ещё раз">Одобрить за клиента</button><button type="button" class="btn" data-v="say">Нужно поправить</button>':'';
+  if(F&&F.n===x.n)o+='<section class="card"><h2>'+(x.st==='ask'&&p.client?'Ваш ответ':x.st==='show'?'Что поправить':'Дополнить просьбу')+'</h2><textarea id="pt" maxlength="3000">'+esc(F.text)+'</textarea><div id="fio"></div><div id="fl">'+files()+'</div><div id="pe" class="er" role="alert" hidden></div><button type="button" class="btn g" id="ps">Отправить</button></section>';
+  if(p.boss&&(x.st==='over'||x.st==='boss'))o+='<section class="card"><h2>Решаете вы</h2><textarea id="bt" placeholder="Можно добавить пару слов"></textarea><button type="button" class="btn g" data-do="'+(x.st==='over'?'take':'go')+'">'+(x.st==='over'?'Взять сверх предела':'Разрешить')+'</button><button type="button" class="btn" data-do="no">Отказать</button></section>';
+  if(/^(new|work)$/.test(x.st)&&p.client&&p.msg!==true)o+='<p class="note">Когда сделаем, здесь появятся две картинки: как сейчас и как будет. Загляните в кабинет позже.</p>';
+  if(/^(new|work|ask|show|ok|over|boss)$/.test(x.st)&&!(F&&F.n===x.n))o+=chat(p);
+  o+='<section class="card"><h2>Ход правки</h2>'+x.log.concat(x.hist.filter(function(h){return h[0]==='work';}).map(function(h){return{t:h[1],sys:D.owner&&s.tema?'Тема «'+s.tema+'» взяла в работу':'Взяли в работу'};})).sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0;}).map(function(y){return y.sys?'<div class="lg sys"><small>'+dt(y.t.slice(0,10))+' в '+tm(y.t)+'</small>'+esc(y.sys)+'</div>':'<div class="lg"><small>'+(y.who==='client'?(x.mine||p.client?'Вы':'Клиент'):'«Всети»')+', '+dt(y.t.slice(0,10))+' в '+tm(y.t)+'</small>'+esc(y.text)+(y.k!=='show'&&y.files.length?'<div class="th">'+y.files.map(function(f){return f.img&&f.url?'<div data-z="'+esc(f.url)+'"><img src="'+esc(f.url)+'" alt=""></div>':'<div>'+esc(f.url?f.name:'Файл удалён по сроку')+'</div>';}).join('')+'</div>':'')+'</div>';}).join('')+'</section><div id="pe2" class="er" role="alert" hidden></div>';
+  if(!p.client&&!p.boss)return o;
+  if(/^(new|work|over|boss)$/.test(x.st)&&!(F&&F.n===x.n))o+='<button type="button" class="lnk" data-v="say">Дополнить просьбу</button>';
+  if(/^(new|work|ask|show|over|boss)$/.test(x.st))o+='<button type="button" class="lnk" data-do="cancel">Отменить правку</button>';
+  return o;
+}
+/* ---------- счета (28.12.2026): Юрий проверяет и отмечает оплату, Сергей видит путь, клиент — счёт и срок; сервер — _lib/scheta.php ---------- */
+function scOne(s,n){return SC.filter(function(x){return x.site===s&&x.n===n;})[0];}
+function scDue(x){return x.st==='sent'&&D.now.slice(0,10)>x.due;}
+function scPer(x){return dt(x.nach)+' – '+dt(x.kon);}
+function hh(x,k){return x.hist.filter(function(h){return h[0]===k;}).pop();}
+function wh(t){return dt(t.slice(0,10))+' в'+NB+tm(t);}
+function scSt(x){
+  if(!D.owner)return x.st==='paid'?'Оплачен, спасибо':'Оплатить до '+dt(x.due);
+  if(x.st==='check')return D.buh?'Проверьте и отправьте':'У Юрия на проверке';
+  if(x.st==='fix')return 'На правке';
+  if(x.st==='ok')return 'Одобрен, отправляем клиенту';
+  if(x.st==='net')return 'Снят, клиенту не ушёл';
+  if(x.st==='paid')return 'Оплачен '+dt(x.paid);
+  var a=x.open?'Открыт клиентом':x.dl?'Скачан клиентом':hh(x,'maxr')?'Прочитан в MAX, в кабинете не открыт':hh(x,'max')||hh(x,'mail')?'Доставлен, ещё не открыт':'Виден в кабинете, сообщения ещё не ушли';
+  return a+(scDue(x)?'. Просрочен, ждали до '+dt(x.due):'. Ждём оплату до '+dt(x.due));
+}
+function scNeed(x){return !!D.buh&&!x.only&&(x.st==='check'||scDue(x));}
+function scRow(x,all){return '<button type="button" class="cl'+(scNeed(x)?' need':'')+'" data-sc="'+x.site+'|'+x.n+'"><b><span style="all:unset;flex:1 1 auto">'+(all?'«'+esc(x.sname)+'»':'Счёт №'+NB+esc(x.num))+'</span><span style="all:unset;white-space:nowrap">'+rub(x.price)+'</span></b><span>'+(all?'№'+NB+esc(x.num)+', ':'')+scPer(x)+'</span><span class="'+(scDue(x)&&D.owner?'no':x.st==='check'||(!D.owner&&x.st==='sent')?'act':'q')+'">'+scSt(x)+'</span></button>';}
+function scList(a,all){
+  var g=[['Ждут проверки',function(x){return /^(check|fix)$/.test(x.st);}],['Отправлены, ждём оплату',function(x){return /^(ok|sent)$/.test(x.st);}],['Оплачены',function(x){return x.st==='paid';}],['Сняты',function(x){return x.st==='net';}]],o='';
+  if(!D.owner)g=[['К оплате',g[1][1]],g[2]];
+  a=a.slice().sort(function(x,y){return x.nach<y.nach?1:-1;});
+  g.forEach(function(z,i){var b=a.filter(z[1]);if(b.length)o+='<p class="gr">'+z[0]+(b.length>1?', '+b.length:'')+'</p>'+b.map(function(x){return scRow(x,all);}).join('');else if(D.owner&&i<2&&!V)o+='<p class="gr">'+z[0]+': нет</p>';});
+  return o;
+}
+function scAll(){
+  var a=SC.filter(function(x){return !x.only;}),z=SC.filter(function(x){return x.only;}),n=a.filter(scNeed).length;
+  return '<h1 class="h1" style="margin-top:18px">Счета клиентов</h1><p class="cap">'+(D.buh?(n?'Ждут вас: '+n:'Сейчас от вас ничего не нужно'):'Проверяет и отмечает оплату Юрий')+'</p>'+scList(a,true)+'<p class="note">Новый счёт появляется здесь сам, за три дня до начала месяца клиента.</p>'+(z.length?'<p class="gr" style="margin-top:26px">Пробные, не клиенты</p>'+z.map(function(x){return scRow(x,true);}).join(''):'');
+}
+/* путь счёта: сделанное — со временем, остальное — чего ещё нет; чего не знаем, так и пишем */
+function scPath(x){
+  var L=[],k=x.kuda||{},P={create:'Создан',check:D.buh?'У вас на проверке':'У Юрия на проверке',yuri:D.buh?'Написали вам в чат':'Юрию написали в чат',yurin:D.buh?'Напомнили вам':'Напомнили Юрию',fix:'На правке',ok:'Одобрен',cab:'Виден в кабинете клиента',mail:'Письмо ушло на почту',mailbad:'Письмо не дошло',max:'Доставлен в MAX',maxbad:'В MAX не ушёл',maxr:'Прочитан в MAX',open:'Открыт в кабинете',dl:'Скачан',paid:'Оплачен',nopaid:'Отметка об оплате снята',over:'Просрочен',net:'Снят'};
+  x.hist.forEach(function(h){var t=h[2]||'';if(h[0]==='paid')t='деньги пришли '+dt(t);if(h[0]==='open'&&x.open&&x.open.k>1)t='всего открывали '+x.open.k+' '+pl(x.open.k,'раз','раза','раз')+', последний — '+wh(x.open.z);if(h[0]==='dl'&&x.dl&&x.dl.k>1)t='всего '+x.dl.k+' '+pl(x.dl.k,'раз','раза','раз')+', последний — '+wh(x.dl.z);L.push('<li class="'+(/bad$|over|nopaid/.test(h[0])?'b':'d')+'"><b>'+(P[h[0]]||esc(h[0]))+'</b><small>'+wh(h[1])+(t?'<br>'+esc(t):'')+'</small></li>');});
+  var w=[],q=function(z){return hh(x,z);};
+  if(x.st==='check'||x.st==='fix')w=[D.buh?'Ваше одобрение':'Одобрение Юрия','Отправка клиенту','Оплата'];
+  else if(x.st==='ok')w=['Отправка клиенту: кабинет, почта и MAX','Оплата'];
+  else if(x.st==='sent'){if(!q('mail')&&k.mail)w.push('Письмо на почту ещё не ушло');if(!q('max')&&k.max)w.push('В MAX ещё не ушёл');if(q('max')&&!q('maxr'))w.push('В MAX ещё не прочитан');if(!x.open)w.push('В кабинете ещё не открыт');if(!x.dl)w.push('Из кабинета ещё не скачан');w.push(scDue(x)?'Оплаты нет, срок был '+dt(x.due):'Оплата до '+dt(x.due));}
+  return '<section class="card"><h2>Путь счёта</h2><ol class="pt">'+L.join('')+w.map(function(t){return '<li><b>'+esc(t)+'</b></li>';}).join('')+'</ol>'+(q('mail')?'<p class="note">Открыли ли письмо и файл из него, почта не сообщает. Наши просмотры за клиента не считаем.</p>':'')+'</section>';
+}
+function psc(){
+  var x=scOne(V.s,V.n),o='<button type="button" class="bk" data-scb="">← Назад</button>';
+  if(!x)return o+'<p class="cap">Этого счёта здесь нет.</p>';
+  o+='<h1 class="h1">Счёт №'+NB+esc(x.num)+'</h1><p class="cap">'+(D.owner?'«'+esc(x.sname)+'»'+(x.city?', '+esc(x.city):'')+(x.only?', проба':'')+'. ':'')+scSt(x)+'</p>';
+  o+='<div class="g4" style="margin-top:14px"><div><b>'+rub(x.price)+'</b><span>сумма</span></div><div><b>'+(x.st==='paid'?dt(x.paid):dt(x.due)).replace(/(\d+\u00a0\S{3})\S*/,'$1')+'</b><span>'+(x.st==='paid'?'оплачен':'оплатить до')+'</span></div></div><p class="note">'+esc(x.name)+'</p>';
+  if(V.f){
+    o+='<section class="card"><h2>Что поправить</h2><label class="f" for="fn" style="margin-top:0">Название услуги в счёте</label><textarea id="fn" maxlength="400">'+esc(F.name)+'</textarea><label class="f" for="fp">Сумма, ₽</label><input type="text" id="fp" inputmode="numeric" maxlength="8" value="'+esc(F.price)+'"><label class="f" for="ft">Другое, словами</label><textarea id="ft" maxlength="1000" placeholder="Например: поменять номер счёта" style="min-height:84px">'+esc(F.text)+'</textarea><div id="pe3" class="er" role="alert" hidden></div><button type="button" class="btn g" data-sca="sc_fix">Сохранить</button><button type="button" class="lnk" data-scf="">Не менять</button><p class="note">Название и сумму счёт возьмёт сам и через минуту вернётся к вам на проверку. Остальное поправим мы, тоже вернём вам.</p></section>';
+    return o;
+  }
+  if(D.buh&&x.st==='check')o+='<button type="button" class="btn g" data-sca="sc_ok" data-ask="Точно отправить клиенту? Нажмите ещё раз">Отправить клиенту</button><button type="button" class="btn" data-scf="1">Поправить</button><p class="note">Дата счёта — день, когда вы его отправите, срок оплаты — пять банковских дней от неё.</p>';
+  if(D.buh&&x.st==='fix')o+='<div class="few">Правим, через пару минут счёт вернётся на проверку. Если вы написали пожелание словами, это займёт больше времени.</div>';
+  if(D.buh&&x.st==='sent')o+='<section class="card"><h2>Деньги пришли?</h2><label class="f" for="pd" style="margin-top:0">Когда поступили</label><input type="date" id="pd" value="'+D.now.slice(0,10)+'" min="'+x.date+'" max="'+D.now.slice(0,10)+'"><button type="button" class="btn g" data-sca="sc_paid" data-ask="Точно оплачен? Нажмите ещё раз">Оплачено</button></section>';
+  o+='<div id="pe3" class="er" role="alert" hidden></div>';
+  if(!D.owner||x.st!=='check'&&x.st!=='fix')o+='<a class="btn'+(D.owner?'':' g')+'" href="'+esc(x.pdf)+'" data-out>Скачать счёт, PDF</a>';
+  var up=D.owner&&!(D.buh&&/^(check|fix)$/.test(x.st));   /* на проверке важнее сам счёт, дальше — его путь */
+  if(up)o+=scPath(x);
+  o+='<button type="button" class="a4" data-z="'+esc(x.img)+'" data-a4="1" aria-label="Открыть счёт крупно"><img src="'+esc(x.img)+'" alt="Счёт № '+esc(x.num)+'"><span>Нажмите, чтобы увеличить</span></button>';
+  if(!D.owner&&x.st==='sent')o+='<p class="note">Оплата — со счёта организации. Если в счёте нужно что-то исправить, напишите нам в переписке.</p>';
+  if(!D.owner)o+='<p class="note">Мы отмечаем, когда счёт открыли и скачали в кабинете: дату, время и сколько раз. Так мы знаем, что он дошёл. Отметки видит только агентство «Всети». <a href="https://vseti-site.ru/politika.html" data-out style="color:var(--tif)">Как мы обрабатываем данные</a></p>';
+  if(D.owner&&!up)o+=scPath(x);
+  if(D.buh&&x.st==='paid')o+='<button type="button" class="lnk" data-sca="sc_nopaid" data-ask="Точно снять? Нажмите ещё раз">Снять отметку об оплате</button>';
+  return o;
+}
+function scGo(s,n){V={k:'sc',s:s,n:n};F=null;draw();window.scrollTo(0,0);if(!D.owner)act({a:'sc_open',site:s,n:n},null,function(){});}
+function scAct(b){
+  if(busy)return;if(b.dataset.ask&&!b.dataset.sure){b.dataset.sure=1;b.textContent=b.dataset.ask;return;}
+  var x=scOne(V.s,V.n),p={a:b.dataset.sca,site:x.site,n:x.n,v:x.v},g=function(i){return document.getElementById(i);};
+  if(p.a==='sc_fix'){p.name=F.name=g('fn').value;p.price=F.price=g('fp').value;p.text=F.text=g('ft').value;}
+  if(p.a==='sc_paid')p.d=g('pd').value;
+  busy=true;b.disabled=true;act(p,null,function(e){busy=false;if(e&&e!=='scv'){b.disabled=false;return err(e);}V.f=0;F=null;draw();if(e)err(e);window.scrollTo(0,0);});
+}
+function go(k,n){V=k?{k:k,n:n,all:k==='all'}:null;F=k==='form'?{text:'',files:[],ack:false,lyudi:null}:null;if(k==='one'){var x=one(n);if(!x){V=null;}else if(x.st==='ask'&&pp().client)F={n:n,text:'',files:[],ack:false,lyudi:null};}draw();if(k!=='all')window.scrollTo(0,0);fio();}
+function fio(){var b=document.getElementById('fio');if(!b||!F)return;var q=F.text.match(FIO);if(!q){b.innerHTML='';return;}if(b.firstChild)return;b.innerHTML='<label class="f" for="pi">Имя, как написать его на сайте</label><input type="text" id="pi" maxlength="120" placeholder="Фамилия Имя Отчество" value="'+esc(F.imya||'')+'">';}
+var ER={buh:'Проверяет счета и отмечает оплату Юрий.',scv:'Счёт уже на другом шаге, показываем свежий.',scf:'Проверьте название и сумму.',scn:'Вы ничего не поменяли.',scd:'Проверьте дату: не раньше счёта и не позже сегодняшней.',tarif:'Заявка уже есть или условия обновились. Откройте кабинет заново.',boss:'Отвечает клиенту Сергей.',pusto:'Напишите сообщение.',size:'Файл больше 12 МБ или слишком большой по размеру. Пришлите поменьше.',type:'Такой файл не подойдёт. Нужны фото (JPG, PNG), PDF, Word или Excel. Видео пришлите ссылкой в тексте.',many:'За один раз можно приложить до 10 файлов.',empty:'Напишите, что поправить, или приложите фото.',ack:'Поставьте галочку: без неё файлы принять не сможем.',lyudi:'Отметьте, есть ли на фото люди.',st:'Правка уже перешла на другой шаг, показываем свежее.',hash:'Мы обновили копию. Посмотрите её ещё раз и одобрите.',rate:'Сегодня очень много просьб. Попробуйте завтра.',old:'Вход устарел. Закройте приложение и откройте его ещё раз.'};
+function err(e){var b=document.getElementById('pe')||document.getElementById('pe2')||document.getElementById('pe3');if(b){b.textContent=ER[e]||'Не получилось, проверьте интернет и попробуйте ещё раз.';b.hidden=false;b.scrollIntoView({block:'center'});}}
+function act(p,file,cb){
+  var x=new XMLHttpRequest(),b,s=S||{};p.init=init;p.pf=pf;p.site=p.site||s.id;x.open('POST','pravka');x.timeout=file?120000:25000;
+  if(file){b=new FormData();b.append('p',JSON.stringify(p));b.append('f',file.blob,file.name);}else{b=JSON.stringify(p);x.setRequestHeader('Content-Type','text/plain');}
+  x.onload=function(){var j=null;try{j=JSON.parse(x.responseText);}catch(e){}if(j&&j.sc)SC=j.sc;if(j&&j.pravki)s.pravki=j.pravki;if(j&&j.chat)s.chat=j.chat;if(j&&j.tarif)s.tarif=j.tarif;cb(j&&j.ok?null:(j&&j.error)||'net',j);};
+  x.onerror=x.ontimeout=function(){cb('net');};x.send(b);
+}
+function shrink(f,cb){   /* фото ужимаем до отправки: быстрее грузится; не вышло — отправляем как есть */
+  if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){cb({blob:f,name:f.name,img:false});return;}
+  var u=URL.createObjectURL(f),i=new Image();
+  i.onload=function(){var k=Math.min(1,2400/Math.max(i.naturalWidth,i.naturalHeight));if(f.size<1500000&&k===1&&/jpe?g|png/.test(f.type)){cb({blob:f,name:f.name,img:true,src:u});return;}
+    var c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+    c.toBlob(function(b){cb(b?{blob:b,name:f.name.replace(/\.\w+$/,'')+'.jpg',img:true,src:u}:{blob:f,name:f.name,img:true,src:u});},'image/jpeg',.88);};
+  i.onerror=function(){cb({blob:f,name:f.name,img:true});};i.src=u;
+}
+function send(){
+  if(busy)return;var b=document.getElementById('ps'),im=F.files.some(function(x){return x.img;}),i=document.getElementById('pi'),imya=i?i.value.trim():'';
+  if(F.text.trim().length<3&&!F.files.length)return err('empty');if(im&&F.lyudi===null)return err('lyudi');if(F.files.length&&!F.ack)return err('ack');
+  busy=true;b.disabled=true;b.textContent='Отправляем…';document.getElementById('pe').hidden=true;
+  var stop=function(e){busy=false;var q=document.getElementById('ps');if(q){q.disabled=false;q.textContent='Отправить';}err(e);};
+  var fin=function(n){act({a:F.n?'say':'send',n:n,text:F.text,ack:F.ack,acktext:im&&F.lyudi!==false?ACK:ACKD,lyudi:F.lyudi===null?undefined:F.lyudi,imena:imya?[imya]:[]},null,function(e){if(e)return stop(e);busy=false;F=null;go('one',n);});};
+  var up=function(n){var L=F.files.filter(function(x){return !x.up;});if(!L.length)return fin(n);b.textContent='Загружаем '+(F.files.length-L.length+1)+' из '+F.files.length+'…';act({a:'file',n:n},L[0],function(e){if(e){if(e==='type'||e==='size')F.files.splice(F.files.indexOf(L[0]),1);document.getElementById('fl').innerHTML=files();return stop(e);}L[0].up=true;up(n);});};
+  var n=F.n||F.dr;if(n&&!F.n)act({a:'text',n:n,text:F.text},null,function(e){e?stop(e):up(n);});else if(n)up(n);else act({a:'new',text:F.text},null,function(e,j){if(e)return stop(e);F.dr=j.n;up(j.n);});
+}
+m.addEventListener('input',function(e){if(e.target.id==='ct'){T[S.id]=e.target.value;grow(e.target);}if(e.target.id==='q'){find=e.target.value;document.getElementById('cls').innerHTML=rowsL();}if(e.target.id==='pt'&&F){F.text=e.target.value;fio();}if(e.target.id==='pi'&&F)F.imya=e.target.value;});
+m.addEventListener('change',function(e){
+  if(e.target.id==='pa')F.ack=e.target.checked;
+  if(e.target.id==='pf'){var L=[].slice.call(e.target.files,0,10-F.files.length),k=L.length;if(e.target.files.length>L.length)err('many');L.forEach(function(f){shrink(f,function(x){F.files.push(x);if(!--k)document.getElementById('fl').innerHTML=files();});});}
+});
+m.addEventListener('click',function(e){
+  var z=e.target.closest('[data-z]');if(z){var d=document.createElement('div');d.className='zoom'+(z.dataset.a4?' w':'');d.innerHTML='<button type="button" aria-label="Закрыть">×</button><img src="'+esc(z.dataset.z)+'" alt="">';d.onclick=function(){d.remove();};document.body.appendChild(d);return;}
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sc){var q=b.dataset.sc.split('|');scGo(q[0],+q[1]);}
+  else if(b.dataset.scb!==undefined){V=F=null;draw();window.scrollTo(0,0);}
+  else if(b.dataset.scf!==undefined){V.f=b.dataset.scf?1:0;var y=scOne(V.s,V.n);F=V.f?{name:y.name,price:String(y.price),text:'',files:[]}:null;draw();window.scrollTo(0,0);}
+  else if(b.dataset.sca)scAct(b);
+  else if(b.dataset.top){top=b.dataset.top;V=F=null;draw();}
+  else if(b.dataset.c!==undefined)open(b.dataset.c);
+  else if(b.dataset.tab){if(S)delete N0[S.id];tab=b.dataset.tab;V=F=null;draw();if(tab!=='ch')window.scrollTo(0,0);}
+  else if(b.id==='cs')write(b);
+  else if(b.dataset.tq!==undefined){V.t=b.dataset.tq;draw();}
+  else if(b.dataset.tar!==undefined){if(busy)return;busy=true;b.disabled=true;act({a:'tarif',v:b.dataset.tar},null,function(e){busy=false;V.t='';draw();if(e)return err(e);window.scrollTo(0,0);});}
+  else if(b.dataset.v!==undefined){if(b.dataset.v==='say'){F={n:V.n,text:'',files:[],ack:false,lyudi:null};draw();document.getElementById('pt').focus();}else go(b.dataset.v);}
+  else if(b.dataset.n){tab='pr';go('one',+b.dataset.n);}
+  else if(b.dataset.del){var i=+b.dataset.del,f=F.files[i];F.files.splice(i,1);document.getElementById('fl').innerHTML=files();}
+  else if(b.dataset.ly){F.lyudi=b.dataset.ly==='1';F.ack=false;document.getElementById('fl').innerHTML=files();}
+  else if(b.id==='ps')send();
+  else if(b.dataset.msg&&!busy){busy=true;b.disabled=true;act({a:'msg',v:b.dataset.msg==='1'},null,function(er){busy=false;draw();if(er)err(er);});}
+  else if(b.dataset.lim)act({a:'limit',v:pp().limit+ +b.dataset.lim},null,function(){draw();});
+  else if(b.dataset.do&&!busy){var k=b.dataset.do,t=document.getElementById('bt');if((k==='cancel'||b.dataset.ask)&&!b.dataset.sure){b.dataset.sure=1;b.textContent=b.dataset.ask||'Точно отменить? Нажмите ещё раз';return;}
+    busy=true;b.disabled=true;act({a:k,n:V.n,text:t?t.value:'',knopka:b.textContent},null,function(er){busy=false;F=null;draw();if(er)err(er);else window.scrollTo(0,0);});}
+});
+setInterval(function(){if(document.hidden||busy||document.querySelector('.zoom'))return;if(V&&V.k==='sc'&&!F){var i=scOne(V.s,V.n);if(D&&D.owner&&i&&/^(ok|fix)$/.test(i.st))load(S?S.id:'');return;}if(!S)return;if(tab==='ch'&&!V)load(S.id);else if(V&&V.k==='one'&&!F){var x=one(V.n);if(x&&/^(new|work|ok)$/.test(x.st))load(S.id);}},20000);
+/* открыть сразу нужное: ?p=<сайт>[-<номер>|-new|-chat|-m<номер сообщения>] из Telegram, startapp=moi-<сайт>… из MAX; чужой сайт сервер не откроет, тогда человек попадёт к себе */
+var DP=(function(){var q=(location.search.match(/[?&]p=([\w-]+)/)||[])[1]||(init.match(/start_param=moi-([\w-]+)/)||[])[1],r=q&&q.match(/^([a-z0-9_-]+?)(?:-(\d+|new|chat|[sm]\d+))?$/);return r?{s:r[1],k:r[2]}:null;})();
+/* ---------- список клиентов (28.12.2026) ---------- */
+function open(id){V=F=null;var y=C[id];if(!id){S=null;draw();load('');}else{S=y||null;if(y){draw();}else m.innerHTML=pills(id)+'<div class="wait"></div><div class="wait"></div>';load(id);}window.scrollTo(0,0);}
+function pills(id){return many()?'<div class="pills"><button type="button" data-c="" aria-pressed="'+(!id)+'">'+(D&&D.owner?'Все клиенты':'Все сайты')+'</button>'+L.map(function(x){var n=x.new+(D.owner&&x.need&&!x.new?1:0);return '<button type="button" data-c="'+x.id+'" aria-pressed="'+(x.id===id)+'">'+esc(x.name)+(n?'<em>'+n+'</em>':'')+'</button>';}).join('')+'</div>':'';}
+function many(){return !!D&&(D.owner||L.length>1);}
+var LG={};
+function logo(s){var n=LG[s.id]?'':' new',l=s.logo;LG[s.id]=1;return l?'<div class="lgo'+n+'"'+(l.fon?' style="background:'+esc(l.fon)+'"':'')+'><img src="f/'+esc(l.f)+'" width="'+l.w+'" height="'+l.h+'" alt="Логотип «'+esc(s.name)+'»"></div>':'<div class="ltr'+n+'" aria-hidden="true">'+esc(s.name.charAt(0))+'</div>';}
+function mini(x){var l=x.logo;return l?'<i class="mini"'+(l.fon?' style="background:'+esc(l.fon)+'"':'')+'><img src="f/'+esc(l.f)+'" alt=""></i>':'<i class="mini l" aria-hidden="true">'+esc(x.name.charAt(0))+'</i>';}
+/* когда клиент был в кабинете: люди с их мессенджерами -> {имя: текст}; первый вход пишем, только если он не последний */
+function byl(a,full){var W={},o={};a.forEach(function(v){(W[v.name]=W[v.name]||[]).push(v);});Object.keys(W).forEach(function(k){
+  var b=W[k].filter(function(v){return v.z;}).sort(function(p,q){return p.z<q.z?1:-1;}),v=W[k][0],l=b[0],f=b.map(function(p){return p.t;}).sort()[0];
+  o[k]=l?(v.zh?'заходила ':'последний вход ')+wh(l.z)+(full?', '+(l.pf==='max'?'в MAX':l.pf==='tg'?'в Telegram':'проверка')+(f!==l.z?'. Первый раз '+wh(f):''):''):(v.zh?'ещё не заходила':'ещё не было входов')+(full&&v.s?'. Отмечаем с '+wh(v.s)+': если вход был раньше, здесь его не видно':'');});return o;}
+/* полная проверка сайта дважды в сутки: видят Сергей и Юрий, клиенту сервер этого не отдаёт (28.12.2026) */
+function dg(s){return dt(s)+(s.slice(0,4)!==D.now.slice(0,4)?NB+s.slice(0,4):'');}
+function prov(s){
+  var t=s.status,g=t&&t.glub;if(!D.owner||!g)return '';
+  var b=t.bed||[],h=(t.ist||[]).filter(function(x){return x['do'];}),c=['страницы','картинки','ссылки','тексты и цены'],o='<section class="card"><h2>Проверка сайта</h2><p class="cap">Проверен '+wh(g.t)+', '+(b.length?'есть поломки':'всё работает')+'</p>';
+  if(g.forma)c.push(g.kviz?'форма и опрос':'форма');if(g.pismo)c.push('доставка заявок на почту');
+  o+=b.map(function(x){return '<div class="lg"><small>Заметили '+wh(x.t)+', чиним</small><span style="color:var(--bad)">'+esc(x.x)+'</span></div>';}).join('');
+  o+='<p class="gr" style="margin-top:20px">За последний месяц</p>'+(h.map(function(x){return '<div class="lg"><small>'+wh(x.t)+' – '+(x['do'].slice(0,10)===x.t.slice(0,10)?tm(x['do']):wh(x['do']))+', починили</small>'+esc(x.x)+'</div>';}).join('')||'<p class="cap">'+(b.length?'Других поломок не было':'Поломок не было')+'</p>');
+  var d=[g.domen&&'домен оплачен до '+dg(g.domen),g.hosting&&'хостинг до '+dg(g.hosting),g.zamok&&'замок безопасности действует до '+dg(g.zamok)].filter(Boolean).join(', ');
+  return o+'<p class="note">'+(d?d.charAt(0).toUpperCase()+d.slice(1)+'. ':'')+'Каждый день около 9:00 и 21:00 смотрим из России: '+c.join(', ')+'. Открывается ли сайт, проверяем каждые 15 минут. Если что-то сломается, напишем вам в Telegram. Клиент этого не видит.</p></section>';
+}
+function row(x){
+  var p=x.pr,o='<button type="button" class="cl'+(x.need?' need':'')+'" data-c="'+x.id+'"><b>'+mini(x)+'<span style="all:unset;flex:1 1 auto">«'+esc(x.name)+'»'+(x.city?', '+esc(x.city):'')+'</span>'+(x.new?'<em aria-label="новых сообщений">'+x.new+'</em>':x.only?'<u>проба</u>':'')+'</b>',a=[];
+  var se=x.since&&x.people!==null?(x.people?'сегодня '+num(x.people)+NB+pl(x.people,'человек','человека','человек'):'сегодня ещё никого'):'',gl=D.owner&&x.glub;   /* у нас: проверка строкой, люди — следующей */
+  if(!x.only||gl)o+='<span'+(x.ok===false?' class="no"':'')+'>'+(x.ok===false?esc(x.note)+', уже разбираемся':x.ok?(gl?'Проверен '+wh(gl)+', всё работает':'Сайт работает'):esc(x.domain))+(!gl&&se?', '+se:'')+'</span>'+(gl&&se?'<span>'+se.charAt(0).toUpperCase()+se.slice(1)+'</span>':'');
+  if(p.boss)a.push(p.boss+' '+pl(p.boss,'ждёт','ждут','ждут')+' вашего решения');if(p.show)a.push(p.show+' '+pl(p.show,'ждёт','ждут','ждут')+(D.owner?' клиента':' вас'));if(p.work)a.push(p.work+' в работе');if(p.done)a.push(p.done+' на сайте');
+  if(p.on||D.owner)o+='<span'+((D.owner?x.need&&p.boss:p.show)?' class="act"':'')+'>'+(a.length?'Правки: '+a.join(', '):'Правок пока не было')+'</span>';
+  if(x.last)o+='<span class="q">'+(x.last.who!=='client'?'«Всети»':x.last.mine?'Вы':'Клиент')+': '+esc(x.last.text)+'</span>';
+  if(x.za)o+='<span class="act">Ответ в переписке за вами</span>';
+  if(D.owner&&!x.vhod.length)o+='<span>Клиенту вход пока закрыт</span>';
+  else if(D.owner&&!x.only){var B=byl(x.vhod);o+=Object.keys(B).map(function(k){return '<span>'+esc(k)+': '+B[k]+'</span>';}).join('');}
+  return o+'</button>';
+}
+function rowsL(){var q=find.trim().toLowerCase(),a=L.filter(function(x){return !q||(x.name+' '+x.city+' '+x.domain).toLowerCase().indexOf(q)>-1;}),z=a.filter(function(x){return x.only;});a=a.filter(function(x){return !x.only;});return (a.map(row).join('')||(z.length?'':'<p class="note">Никого не нашли</p>'))+(z.length?'<p class="gr" style="margin-top:26px">Пробные, не клиенты</p>'+z.map(row).join(''):'');}
+function topH(){var n=SC.filter(scNeed).length;return D.owner&&SC.length?'<div class="tabs" role="tablist">'+[['cl','Клиенты',0],['sc','Счета',n]].map(function(x){return '<button type="button" role="tab" data-top="'+x[0]+'" aria-selected="'+(x[0]===top)+'">'+x[1]+(x[2]?'<em>'+x[2]+'</em>':'')+'</button>';}).join('')+'</div>':'';}
+function list(){
+  if(top==='sc'&&D.owner&&SC.length)return topH()+scAll();
+  var n=L.filter(function(x){return !x.only;}).length,w=L.filter(function(x){return x.need&&(!x.only||!D.owner);}).length;
+  return topH()+pills('')+'<h1 class="h1" style="margin-top:18px">'+(D.owner?'Кабинеты клиентов':'Ваши сайты')+'</h1><p class="cap">'+(D.owner?n+' '+pl(n,'клиент','клиента','клиентов')+'. '+(w?'Ждут вас: '+w:'Вас никто не ждёт'):'Нажмите на сайт, чтобы открыть его кабинет')+'</p>'+(L.length>6?'<input type="text" id="q" placeholder="Название, город или адрес" aria-label="Найти клиента" style="margin-top:14px" value="'+esc(find)+'">':'')+'<div id="cls">'+rowsL()+'</div>';
+}
+/* ---------- переписка (28.12.2026) ---------- */
+/* ссылка в нашем ответе — словами: [слова](https://…); текст клиента так не разбираем */
+function lnk(t){return esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)"]+)\)/g,'<a href="$2" data-out style="color:inherit;text-decoration:underline">$1</a>');}
+/* «новое» — всё, что пришло после прошлого раза; метка держится, пока человек не ушёл с вкладки или не ответил */
+var N0={},GO=0;
+function zv(z){var k=Object.keys(z).filter(function(x){return z[x]==='ok';});return ', бот '+(k.length?'позвал в '+k.map(function(x){return x==='max'?'MAX':'Telegram';}).join(' и '):'не звал');}
+function msgs(s){
+  var c=s.chat;if(c.new&&N0[s.id]===undefined)N0[s.id]=c.r;
+  var a=c.m.map(function(x){var me=x.who===c.me,nw=!me&&N0[s.id]!==undefined&&x.n>N0[s.id];return{t:x.t,h:'<div class="bub'+(me?' me':'')+'" data-m="'+x.n+'"'+(nw?' data-nw':'')+'><small>'+(x.who==='client'?(me?'Вы':'Клиент'):x.ai?'Помощник «Всети», отвечает автоматически':(D.owner&&x.by?(x.by==='Сергей'?'Сергей':'Тема «'+esc(x.by)+'»'):'«Всети»'))+', '+tm(x.t)+(D.owner&&x.who==='vseti'?x.n<=c.seen?', прочитано':x.zov?zv(x.zov):'':'')+(nw?'<em>новое</em>':'')+'</small>'+(x.who==='client'?esc(x.text):lnk(x.text))+'</div>'};}),d='';
+  if(s.pravki)s.pravki.items.forEach(function(x){if(x.st!=='draft')a.push({t:x.t,h:'<button type="button" class="evt" data-n="'+x.n+'">Правка №'+NB+x.n+': '+esc(first(x).slice(0,60))+(first(x).length>60?'…':'')+'<br><span>'+stt(x,s.pravki)+' ›</span></button>'});});
+  a.sort(function(x,y){return x.t<y.t?-1:x.t>y.t?1:0;});
+  return a.map(function(x){var k=x.t.slice(0,10),h=k===d?'':'<div class="day">'+(k===D.now.slice(0,10)?'Сегодня':dt(k))+'</div>';d=k;return h+x.h;}).join('')||'<p class="cap" style="margin-top:18px">'+(D.owner&&c.me!=='client'?'Переписки пока не было.':'Напишите нам о сайте, ответим здесь же.')+'</p>';
+}
+function talk(s){
+  var c=s.chat,o='';
+  if(c.boss)o+='<section class="card"><h2>Ответ за вами</h2><p>'+esc(c.boss)+'</p></section>';
+  if(c.zov===false&&s.pravki)o+=chat(s.pravki);
+  if(c.zov)o+='<p class="note">Когда мы вам напишем, бот «Всети» позовёт вас сюда из чата.'+(s.pravki?' <button type="button" data-msg="0" style="color:var(--tif);text-decoration:underline;font-size:inherit;padding:6px 0">Не звать</button>':'')+'</p>';
+  if(c.me==='client')o+='<p class="note">Нужно поменять что-то на сайте? '+(s.pravki?'Отправьте это во вкладке «Правки»: там можно приложить фото и увидеть «до» и «после». ':'')+'Переписку храним в России, пока действует договор, и ещё три года. Паспортных данных сюда не пишите.</p>';
+  o+='<div id="chl">'+msgs(s)+'</div>';
+  if(D.owner&&c.me!=='client'&&!s.vhod.some(function(v){return v.on;}))o+='<p class="note">Клиенту вход пока закрыт: ваше сообщение он увидит, когда вход откроют.</p>';
+  o+='<div id="pe3" class="er" role="alert" hidden></div>';
+  return o+(c.write?'<div class="say"><textarea id="ct" maxlength="3000" rows="1" placeholder="Сообщение" aria-label="Сообщение">'+esc(T[s.id]||'')+'</textarea><button type="button" id="cs" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>':'<p class="note">Клиенту отвечает Сергей или тема, которая ведёт сайт.</p>');
+}
+function grow(e){e.style.height='54px';e.style.height=Math.min(180,e.scrollHeight+2)+'px';}
+function down(){window.scrollTo(0,document.documentElement.scrollHeight);}
+/* к первому новому или к сообщению из кнопки бота; нет таких — в конец */
+var TCH=0;['touchstart','wheel','keydown','mousedown'].forEach(function(x){addEventListener(x,function(){TCH=Date.now();},{passive:true});});
+function aim(){var g=GO,t0=Date.now(),f=function(){var e=document.querySelector('[data-nw]')||(g&&document.querySelector('[data-m="'+g+'"]'));if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.pageYOffset-innerHeight/3);else down();};GO=0;f();
+  [300,1000,2500].forEach(function(t){setTimeout(function(){if(tab==='ch'&&!V&&S&&TCH<t0)f();},t);});}   /* логотип и шрифты догружаются и сдвигают экран; человек листает сам — не мешаем */
+function seen(){if(!S||!S.chat.new)return;var s=S;act({a:'chread'},null,function(e){if(e)return;L.forEach(function(x){if(x.id===s.id)x.new=0;});if(S===s&&!V)bar();});}
+function write(b){if(busy)return;var t=(T[S.id]||'').trim(),s=S;if(!t)return err('pusto');busy=true;b.disabled=true;act({a:'chat',text:t},null,function(e){busy=false;b.disabled=false;if(e)return err(e);T[s.id]='';delete N0[s.id];if(S===s&&tab==='ch'){draw();}});}
+function bar(){var b=document.getElementById('tabs');if(b)b.innerHTML=tabsH(S);}
+function scOf(s){return SC.filter(function(x){return x.site===s.id;});}
+function tabsH(s){var p=s.pravki,k=p?p.items.filter(function(x){return hisn(x,p);}).length:0;return [p&&['pr','Правки',k],['ch','Переписка',tab==='ch'?0:s.chat.new],scOf(s).length&&['sc','Счета',scOf(s).filter(D.owner?scNeed:function(x){return x.st==='sent';}).length],!s.only&&s.day&&['sv','Сводка',0]].filter(Boolean).map(function(x){return '<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===tab)+'">'+x[1]+(x[2]?'<em>'+x[2]+'</em>':'')+'</button>';}).join('');}
+function draw(){
+  document.getElementById('ttl').textContent=D.owner?'Клиенты':'Мои сайты';
+  document.body.style.paddingBottom='';if(V&&V.k==='sc'){m.innerHTML=psc();return;}if(!S){m.innerHTML=list();return;}
+  var s=S,p=s[per]||{act:{}},n=sum(p.act),o='',net=s.only||!s.day;   /* net — «Сводки» нет: проба или тариф клиента без неё, сервер чисел не прислал */
+  if(!tab||(tab==='pr'&&!s.pravki)||(tab==='sv'&&net)||(tab==='sc'&&!scOf(s).length))tab=s.pravki?'pr':net?'ch':'sv';
+  if(V&&V.k==='tar'&&s.tarif){m.innerHTML=ptar(s);return;}
+  if(V&&V.k==='form'&&pp()){m.innerHTML=pform(s);return;}
+  if(V&&V.k==='one'&&pp()&&one(V.n)){m.innerHTML=pone(s,one(V.n));return;}
+  o+=pills(s.id)+logo(s)+'<div class="name"><h1>«'+esc(s.name)+'»'+(s.city?', '+esc(s.city):'')+'</h1><a href="https://'+esc(s.domain)+'/?vs=off" data-out>'+esc(s.domain)+' ↗</a></div>'+(s.only&&!(D.owner&&s.status&&s.status.glub)?'<div class="st">Пробный кабинет: здесь проверяем путь клиента</div>':status(s))+'<div class="tabs" role="tablist" id="tabs">'+tabsH(s)+'</div>';
+  if(tab==='pr'){m.innerHTML=o+prCard(s);return;}
+  if(tab==='sc'){m.innerHTML=o+scList(scOf(s),false);return;}
+  document.body.style.paddingBottom=tab==='ch'?'0':'';
+  if(tab==='ch'){m.innerHTML=o+talk(s);var ct=document.getElementById('ct');if(ct)grow(ct);aim();seen();return;}
+  o+='<div class="seg">'+[['day','Сегодня'],['week','7 дней'],['month','30 дней']].map(function(x){return '<button type="button" data-p="'+x[0]+'" aria-pressed="'+(x[0]===per)+'">'+x[1]+'</button>';}).join('')+'</div>';
+  if(!s.since){m.innerHTML=o+card(s)+'<section class="card"><h2>Люди и нажатия на сайте</h2><p class="cap">Счётчик ещё не включён. Цифры появятся с того дня, как он заработает на сайте.</p></section>';return;}
+  var part=per!=='day'&&s.since>s.series[per==='week'?23:0].d,y=s.yesterday,ys=s.series[28].p!==null;
+  o+='<section class="card big"><div><div class="n'+sz(p.people,n)+'">'+num(p.people)+'</div><p>'+pl(p.people,'человек','человека','человек')+'</p><small>'+(per==='day'?(ys?'вчера '+num(y.people):'первый день счёта'):part?'считаем с '+dt(s.since):'разных людей')+'</small></div><div><div class="n'+sz(p.people,n)+'">'+num(n)+'</div><p>'+pl(n,'нажатие','нажатия','нажатий')+'</p><small>'+(p.pressed?'от '+num(p.pressed)+NB+pl(p.pressed,'человека','человек','человек'):per==='day'&&ys?'вчера '+num(sum(y.act)):'никто не нажимал')+'</small></div></section>';
+  var keys=MAIN.concat(['lead','sms','vk'].filter(function(k){return p.act[k];}));
+  o+='<section class="card"><h2>Что нажимали</h2>'+rows(keys.map(function(k){return[ACT[k],p.act[k]||0];}).sort(function(a,b){return b[1]-a[1];}))+'</section>';
+  if(s.kviz)o+='<section class="card"><h2>Опрос на сайте</h2>'+rows([['Начали',p.kviz.nachali],['Дошли до телефона',p.kviz.telefon],['Отправили',p.kviz.otpravili]])+'</section>';
+  var sr=Object.keys(p.src).map(function(k){return[SRC[k]||k,p.src[k]];}).sort(function(a,b){return b[1]-a[1];});
+  o+='<section class="card"><h2>Откуда пришли</h2>'+(sr.length?rows(sr):'<p class="cap">Пока никто не заходил</p>')+'</section>'+chart(s)+card(s);
+  o+='<p class="note">Считаем с '+dt(s.since)+', без личных данных. Роботы и наши проверки сюда не входят. Кто нажал на сайте «Отказаться», того дальше не считаем.</p>';
+  m.innerHTML=o;
+}
+m.addEventListener('click',function(e){
+  var b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.p){per=b.dataset.p;draw();}
+  else if(b.dataset.t){[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b);});document.getElementById('cap').textContent=b.dataset.t;}
+  else if(b.id==='again'){m.innerHTML='<div class="wait"></div><div class="wait"></div>';load(b.dataset.id||'');}
+  else if(b.hasAttribute('data-out')){e.preventDefault();var u=b.href;if(tg&&post('web_app_open_link',{url:u}))return;try{if(mx&&window.WebApp&&window.WebApp.openLink){window.WebApp.openLink(u);return;}}catch(x){}window.open(u,'_blank','noopener');}
+});
+/* московский сервер не достучался до хостинга, а люди достают (30.12.2026): открываем кабинет с хостинга напрямую; вход лежит в адресе и уходит с ним */
+function pryamo(net){var u='https://rinazolotareva.ru/vseti-api/moi/',i=new Image(),t=setTimeout(function(){i.onload=i.onerror=null;net();},8000);
+  i.onload=function(){clearTimeout(t);location.replace(u+location.search+H);};i.onerror=function(){clearTimeout(t);net();};i.src=u+'f/icon.png?'+Date.now();}
+/* страница на vseti-site.ru (oblochka.py, 30.12.2026): из-за границы московский сервер принимает одно открытие из трёх, и вместо кабинета был белый экран.
+   Данные берём с хостинга, не ответил — через Москву, и так четыре раза; <base> переключает сразу все адреса страницы */
+var OB=location.hostname==='vseti-site.ru',ADR=['https://rinazolotareva.ru/vseti-api/moi/','https://moi.vseti-site.ru/'],nA=0;
+function load(id,raz){   /* id — какой кабинет; пусто — список, а у клиента с одним сайтом сразу его кабинет */
+  if(!init){msg('Кабинет открывается в приложении','Откройте «Всети» в Telegram или MAX: по номеру аккаунта кабинет узнаёт, чьи сайты показать.','<a class="btn g" href="https://max.ru/id183474446770_4_bot?startapp=moi">Открыть в MAX</a><a class="btn" href="https://t.me/vseti_agency_bot?start=moi">Открыть в Telegram</a>');return;}
+  var x=new XMLHttpRequest(),my=++rq,q={init:init,pf:pf};x.open('POST',API);x.timeout=OB?9000:20000;x.setRequestHeader('Content-Type','text/plain');
+  if(id){q.site=id;if(!L.length)q.list=1;}
+  x.onload=function(){if(my!==rq)return;var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+    if(x.status===200&&j&&j.ok){
+      D=j;at=Date.now();if(j.list)L=j.list;SC=j.sc||[];var was=S;if(j.site){C[j.site.id]=j.site;S=j.site;}
+      if(F||busy)return;
+      if(DP){var k=DP.k,ok=S&&S.id===DP.s;DP=null;if(ok&&k&&/^(chat|m\d+)$/.test(k)){tab='ch';GO=+k.slice(1)||0;}else if(ok&&k&&k.charAt(0)==='s'){tab='sc';if(scOne(S.id,+k.slice(1))){scGo(S.id,+k.slice(1));return;}}else if(ok&&k&&S.pravki){tab='pr';go(k==='new'?'form':'one',k==='new'?0:+k);return;}}
+      var l=document.getElementById('chl');if(l&&S&&was&&was.id===S.id&&tab==='ch'&&!V){var end=innerHeight+window.pageYOffset>document.documentElement.scrollHeight-80,h=msgs(S);if(h!==l.dataset.h){l.dataset.h=h;l.innerHTML=h;if(end)down();}bar();seen();return;}
+      draw();return;}
+    if(x.status===403&&id){DP=null;S=null;C={};load('');return;}
+    if(x.status===403){msg('Здесь будут ваши сайты','Кабинет открываем клиентам «Всети», у которых уже работает наш сайт. Если ваш сайт делали мы, напишите нам, откроем.'+(j&&j.who?'<br><br>Ваш номер для входа: <b>'+esc(j.who.split(':')[1])+'</b>, '+(pf==='max'?'MAX':'Telegram'):''),'<a class="btn g" href="'+APP+esc(H)+'">К «Всети»</a>');return;}
+    if(x.status===401){msg('Откройте кабинет заново','Прошло много времени, вход устарел. Закройте приложение и откройте его ещё раз.');return;}
+    fail();};
+  x.onerror=x.ontimeout=function(){if(my===rq)fail();};x.send(JSON.stringify(q));
+  function fail(){
+    if(OB){nA=1-nA;document.querySelector('base').href=ADR[nA];}
+    if(D&&(S||!id))return;
+    if(OB&&(raz||0)<3){m.innerHTML='<div class="wait"></div><p style="text-align:center;padding:18px 0">Связь медленная, пробуем ещё раз…</p><div class="wait"></div>';setTimeout(function(){if(my===rq)load(id,(raz||0)+1);},500);return;}
+    if(location.hostname==='moi.vseti-site.ru'&&!D){pryamo(oshibka);return;}oshibka();
+  }
+  function oshibka(){msg('Не получилось загрузить','Проверьте интернет и попробуйте ещё раз.','<button class="btn g" type="button" id="again" data-id="'+esc(id||'')+'">Попробовать ещё раз</button>');}
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&Date.now()-at>60000)load(S?S.id:'');});
+load(DP?DP.s:'');
+})();
+</script>
+</body>
+</html>

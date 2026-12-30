@@ -302,6 +302,7 @@ main li{margin:0 0 8px}
   function inApp(){
     return ios&&!(/Version\/[\d.]+.*Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|YaBrowser|OPiOS|Telegram|OneMe|MAX|FBAN|FBAV|Instagram|VKClient/.test(ua)&&!window.TelegramWebviewProxy);
   }
+  if(inApp())$('altBox').hidden=true;   /* запасная форма ведёт на ту же белую страницу, через Safari её не пустить (KATE 30.12.2026) */
   function showIos(amount,name,url){
     $('iosWhat').textContent=(name?name+' — ':'К оплате ')+fmt(amount)+'\u00a0₽';
     $('iosDirect').textContent='Оплатить '+fmt(amount)+'\u00a0₽';

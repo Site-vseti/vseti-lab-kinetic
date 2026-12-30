@@ -3816,7 +3816,7 @@ function card(f){
   const offer=(r,title,b)=>{if(!r||!mayReply)return;reply.className='reply';reply.replaceChildren(h('small',{},title),r);b&&row1.append(btn(b,'b',()=>copy(r)))};
   const fill=d=>{text.className='text'+(d.text?'':' wait');text.textContent=d.text||'Чат закрытый или сообщение удалено. Попробуйте кнопку «Открыть сообщение».';
     if(d.danger){tip.textContent='Не клиент: здесь нужна помощь, а не предложение';tip.className='tip bad';buttons(true);unsafe&&(unsafe.style.display='none')}
-    else if(d.text){tip.textContent=(d.dm?'Просит писать в личку':'В личку не звал: отвечайте в чате')+(quiet?'. Если там запрещена реклама, не отвечайте':'');tip.className='tip '+(d.dm?'yes':'no')}else tip.hidden=true;
+    else if(d.text){tip.textContent=(d.dm?'Просит писать в личку':'В личку не звал: отвечайте в чате')+(quiet?'. Если там запрещена реклама, не отвечайте':f.nolinks?'. Ссылки и реклама там запрещены':'');tip.className='tip '+(d.dm?'yes':'no')}else tip.hidden=true;
     if(quiet)d.danger?offer(d.reply,'Телефоны доверия','Скопировать'):offer(d.reply,'Подсказка: напишите своими словами')};
   buttons(false);if(!quiet)offer(f.reply,'Готовый ответ','Скопировать ответ');
   T[f.id]?fill(T[f.id]):api('text/'+f.id).then(d=>fill(T[f.id]=d)).catch(()=>fill({}));
@@ -3824,17 +3824,21 @@ function card(f){
   return h('div',{class:'card'},top(f.ts,f.chat+(S.admin?'. Видят: '+f.to.map(n=>n==S.name?'вы':n).join(', '):'')),text,tip,who,reply,row1,row2,
     unsafe);
 }
-function finds(){
+const PARK='Аватар';
+function finds(own){  // own: a page of one topic, the same cards
   const inSeg=(f,s)=>s=='done'?f.status=='done'||f.status=='nc':f.status==s;
-  const all=S.finds.filter(f=>!tag||f.tag==tag),tn=Object.entries(S.topics);
+  const all=S.finds.filter(f=>own?f.tag==own:!tag||f.tag==tag),tn=Object.entries(S.topics);
   const names=S.admin?S.people.map(p=>p.name):[];
-  const list=all.filter(f=>inSeg(f,seg)&&(seg=='new'||!man||f.who==man));
-  return[S.trouble&&h('div',{class:'card warn'},h('b',{},'Поиск стоит. '),S.trouble),h('h1',{},'Находки'),h('div',{class:'sub'},S.name+(S.edit?', видите всё':', '+tn.map(t=>t[1]).join(', ')+(S.admin?'. Кабинеты: '+names.join(', '):''))),
+  const list=all.filter(f=>inSeg(f,seg)&&(own||seg=='new'||!man||f.who==man));
+  return[S.trouble&&h('div',{class:'card warn'},h('b',{},'Поиск стоит. '),S.trouble),h('h1',{},own?S.topics[own]:'Находки'),h('div',{class:'sub'},own?heard(own):S.name+(S.edit?', видите всё':', '+tn.map(t=>t[1]).join(', ')+(S.admin?'. Кабинеты: '+names.join(', '):''))),
     h('div',{class:'seg'},[['new','Новые'],['work','В работе'],['done','Закрытые']].map(([k,t])=>btn(t+' '+all.filter(f=>inSeg(f,k)).length,k==seg?'on':'',()=>{seg=k;draw()}))),
-    tn.length>1&&chips([['','Все темы'],...tn],tag,k=>tag=k),
-    S.admin&&seg!='new'&&chips([['','Все люди'],...names.map(n=>[n,n])],man,k=>man=k),
+    !own&&tn.length>1&&chips([['','Все темы'],...tn],tag,k=>tag=k),
+    !own&&S.admin&&seg!='new'&&chips([['','Все люди'],...names.map(n=>[n,n])],man,k=>man=k),
     list.length?list.map(card):h('div',{class:'none'},seg=='new'?'Новых пока нет. Как появятся, бот пришлёт строку в чат.':'Здесь пока пусто.')];
 }
+const heard=t=>{const n=l=>l.filter(c=>(S.chat_tags[c.toLowerCase()]||[]).includes(t)).length;
+  return`Видите только вы. Слушаем чатов: ${n((S.pc.listen||[]).map(c=>c[1]))}, на очереди: ${n((S.pc.queue||[]).map(l=>l.split(' ')[0]).concat(S.pc.join||[]))}`};
+const park=()=>finds(PARK);
 function stats(){
   const day=n=>new Date(Date.now()-n*864e5).toLocaleDateString('sv',{timeZone:'Europe/Moscow'}),from=day(days-1),W=[['found','Найдено'],['work','Взято'],['done','Закрыто'],['nc','Не клиент']];
   const sum=(what,nick,t)=>S.stats.filter(r=>r.day>=from&&r.what==what&&(nick?r.nick==nick:r.nick!='*')&&(!t||r.tag==t)).reduce((a,r)=>a+r.n,0);
@@ -3885,9 +3889,9 @@ function chats(){const p=S.pc,tn=Object.entries(S.topics);ctag=ctag||tn[0][0];co
       add.map(c=>h('div',{class:'line'},h('span',{},'@'+c.chat,h('small',{},S.topics[c.tag]+', добавляем')))),q.map(l=>{const[c,t]=l.split(' ');return h('div',{class:'line'},h('span',{},'@'+c,h('small',{},about(c))),off(c,S.topics[t]?t:undefined))})),
     mute.length&&h('div',{class:'card'},h('b',{},'Не читаем'),mute.map(c=>h('div',{class:'line'},h('span',{},'@'+c),S.edit&&btn('Вернуть','x',()=>send('set',{op:'unmute',chat:c}))))),
     S.notes.length&&h('div',{class:'card'},h('b',{},'Что делала программа'),h('div',{style:'height:8px'}),S.notes.map(n=>h('div',{class:'note'},h('small',{},when(n.at)),n.text.replace(' про '+S.quiet,' про психолога'))))]}
-const I={finds:'M4 5h16v11H9l-5 4z',stats:'M5 20V11M12 20V4M19 20v-6',cabs:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.800.9 2.800 2.800 3 5.500',chats:'M3 5h12v8H8l-5 4zM18 9h3v11l-4-3h-6v-1'};
-function draw(){const y=scrollY;$('m').replaceChildren(...[{finds,stats,cabs,chats}[page]()].flat(3).filter(Boolean));
-  $('n').hidden=false;$('n').replaceChildren(...[['finds','Находки'],['stats','Статистика'],...(S.admin?[['cabs','Кабинеты'],['chats','Чаты']]:[])].map(([k,t])=>{const b=btn(t,k==page?'on':'',()=>{page=k;draw();scrollTo(0,0)});b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`);return b}));scrollTo(0,y)}
+const I={park:'M3 20l6-11 4 6 3-4 5 9zM16 6.500a1.500 1.500 0 1 0 0-.010',finds:'M4 5h16v11H9l-5 4z',stats:'M5 20V11M12 20V4M19 20v-6',cabs:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.800.9 2.800 2.800 3 5.500',chats:'M3 5h12v8H8l-5 4zM18 9h3v11l-4-3h-6v-1'};
+function draw(){const y=scrollY;$('m').replaceChildren(...[{finds:()=>finds(),park,stats,cabs,chats}[page]()].flat(3).filter(Boolean));
+  $('n').hidden=false;$('n').replaceChildren(...[['finds','Находки'],...(S.edit&&S.topics[PARK]?[['park','Аватар'+(S.finds.some(f=>f.tag==PARK&&f.status=='new')?' · '+S.finds.filter(f=>f.tag==PARK&&f.status=='new').length:'')]]:[]),['stats','Статистика'],...(S.admin?[['cabs','Кабинеты'],['chats','Чаты']]:[])].map(([k,t])=>{const b=btn(t,k==page?'on':'',()=>{page=k;draw();scrollTo(0,0)});b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`);return b}));scrollTo(0,y)}
 const load=()=>api('state').then(d=>{S=d;draw()});
 const BOT='https://t.me/kristall_nahodki_bot';
 function first(){say('Загружаю…');

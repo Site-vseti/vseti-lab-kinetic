@@ -87,12 +87,12 @@ main li{margin:0 0 8px}
 .pf .pay-main{width:100%}
 .ob[hidden]{display:none}
 .ob{display:flex;flex-direction:column;gap:14px;margin-top:4px;padding-top:14px;border-top:1px dashed #c9d3d2}
-.ios-pay[hidden]{display:none}
-.ios-pay{display:flex;flex-direction:column;gap:12px;margin-top:4px;padding:16px;border:1.5px solid #1b524c;border-radius:12px;background:#e4f5f2;scroll-margin:20px}
-.ios-pay p{margin:0!important;font-size:15.5px;line-height:1.45;color:#123}
-.ios-pay a{display:block;text-align:center;font-weight:700;font-size:17px;padding:14px 18px;border-radius:12px;text-decoration:none;border:2px solid #1b524c}
-.ios-pay a.d{background:#1b524c;color:#fff}
-.ios-pay a.i{background:#fff;color:#1b524c}
+.two-pay[hidden]{display:none}
+.two-pay{display:flex;flex-direction:column;gap:12px;margin-top:4px;padding:16px;border:1.5px solid #1b524c;border-radius:12px;background:#e4f5f2;scroll-margin:20px}
+.two-pay p{margin:0!important;font-size:15.5px;line-height:1.45;color:#123}
+.two-pay a{display:block;text-align:center;font-weight:700;font-size:17px;padding:14px 18px;border-radius:12px;text-decoration:none;border:2px solid #1b524c}
+.two-pay a.d{background:#1b524c;color:#fff}
+.two-pay a.i{background:#fff;color:#1b524c}
 .invoice{margin:34px 0 0}
 .invoice h2{margin-top:0}
 .invoice .btn-inv{font:inherit;font-weight:700;font-size:17px;padding:14px 22px;border:2px solid var(--tif);border-radius:12px;background:transparent;color:var(--tif);cursor:pointer}
@@ -151,12 +151,12 @@ main li{margin:0 0 8px}
         <button id="pfBtn" type="button">Перейти к оплате</button>
       </div>
       <p id="pfErr" class="pf-err" role="alert" hidden></p>
-      <!-- только iPhone и iPad внутри Telegram, MAX и т. п.: страница ЮKassa там бывает белой, вторая кнопка открывает её в Safari -->
-      <div id="iosPay" class="ios-pay" role="group" aria-labelledby="iosWhat" tabindex="-1" hidden>
-        <p id="iosWhat"></p>
-        <p>С&nbsp;iPhone нажмите «Оплатить с&nbsp;iPhone»&nbsp;— оплата откроется в&nbsp;Safari.</p>
-        <a id="iosDirect" class="d" href="#">Оплатить</a>
-        <a id="iosSafari" class="i" href="#">📱 Оплатить с&nbsp;iPhone</a>
+      <!-- только телефоны и планшеты: внутри Telegram, MAX и т. п. страница ЮKassa бывает белой, вторая кнопка открывает её в браузере -->
+      <div id="twoPay" class="two-pay" role="group" aria-labelledby="twoWhat" tabindex="-1" hidden>
+        <p id="twoWhat"></p>
+        <p>С&nbsp;iPhone или если страница оплаты не&nbsp;открывается, нажмите «Оплатить в&nbsp;браузере».</p>
+        <a id="twoDirect" class="d" href="#">Оплатить</a>
+        <a id="twoBrowser" class="i" href="#">🌐 Оплатить в&nbsp;браузере</a>
       </div>
     </form>
   </div>
@@ -293,27 +293,29 @@ main li{margin:0 0 8px}
   contactEl.addEventListener('input',function(){if(contactEl.value.trim())err.hidden=true;});
   okEl.addEventListener('change',function(){if(this.checked){okHint.hidden=true;this.removeAttribute('aria-invalid');}});
 
-  /* iPhone во встроенном окне: страница ЮKassa бывает белой, поэтому сначала две кнопки — прямая и через страницу перехода в Safari (KATE 30.12.2026).
-     Признак встроенного окна тот же, что на самой странице перехода: окно Telegram выдаёт себя за Safari, отличает его TelegramWebviewProxy */
-  var IPHONE_PAGE='https://oplata.vseti-site.ru/?u=';
+  /* Телефон: во встроенном окне мессенджера страница ЮKassa бывает белой, поэтому сначала две кнопки — прямая и через страницу перехода в браузер (KATE 30.12.2026);
+     на Android встроенное окно по подписи не узнать, поэтому кнопки видны на всех телефонах. На компьютере — сразу ЮKassa.
+     Признак встроенного окна iPhone (inApp) тот же, что на самой странице перехода: окно Telegram выдаёт себя за Safari, отличает его TelegramWebviewProxy */
+  var BROWSER_PAGE='https://oplata.vseti-site.ru/?u=';
   var YK_URL=/^https:\/\/yoomoney\.ru\/checkout\/payments\/v2\/contract(\/[a-z]+)?\?orderId=[0-9a-f-]{36}$/;
-  var iosPay=$('iosPay'),ua=navigator.userAgent||'',
-      ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var twoPay=$('twoPay'),ua=navigator.userAgent||'',
+      ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+      phone=ios||/Android/.test(ua);
   function inApp(){
     return ios&&!(/Version\/[\d.]+.*Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|YaBrowser|OPiOS|Telegram|OneMe|MAX|FBAN|FBAV|Instagram|VKClient/.test(ua)&&!window.TelegramWebviewProxy);
   }
   if(inApp())$('altBox').hidden=true;   /* запасная форма ведёт на ту же белую страницу, через Safari её не пустить (KATE 30.12.2026) */
-  function showIos(amount,name,url){
-    $('iosWhat').textContent=(name?name+' — ':'К оплате ')+fmt(amount)+'\u00a0₽';
-    $('iosDirect').textContent='Оплатить '+fmt(amount)+'\u00a0₽';
-    $('iosDirect').href=url;$('iosSafari').href=IPHONE_PAGE+encodeURIComponent(url);
-    iosPay.hidden=false;iosPay.focus({preventScroll:true});iosPay.scrollIntoView({block:'center',behavior:'smooth'});
+  function showTwo(amount,name,url){
+    $('twoWhat').textContent=(name?name+' — ':'К оплате ')+fmt(amount)+'\u00a0₽';
+    $('twoDirect').textContent='Оплатить '+fmt(amount)+'\u00a0₽';
+    $('twoDirect').href=url;$('twoBrowser').href=BROWSER_PAGE+encodeURIComponent(url);
+    twoPay.hidden=false;twoPay.focus({preventScroll:true});twoPay.scrollIntoView({block:'center',behavior:'smooth'});
   }
 
   /* кнопка услуги или «Другая сумма» -> согласие (reg.ru) -> платёж -> страница оплаты ЮKassa */
   function pay(amount,comment,btn){
     if(busy)return;
-    err.hidden=true;okHint.hidden=true;okEl.removeAttribute('aria-invalid');iosPay.hidden=true;
+    err.hidden=true;okHint.hidden=true;okEl.removeAttribute('aria-invalid');twoPay.hidden=true;
     var contact=validContact(contactEl.value);
     if(!(amount>=1&&amount<=500000)){showErr('Укажите сумму от 1 до 500\u00a0000 ₽');sumEl.focus();return;}
     if(!contact){showErr('Укажите почту для чека — на неё придёт чек');contactEl.focus();contactEl.scrollIntoView({block:'center'});return;}
@@ -332,7 +334,7 @@ main li{margin:0 0 8px}
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d.ok||!d.url||d.url.indexOf('https://')!==0){setBusy(false,btn);return showErr(d.error||'Не удалось создать платёж. Попробуйте ещё раз или воспользуйтесь запасным способом ниже.');}
-      if(inApp()&&YK_URL.test(d.url)){setBusy(false);return showIos(amount,comment,d.url);}
+      if(phone&&YK_URL.test(d.url)){setBusy(false);return showTwo(amount,comment,d.url);}
       location.assign(d.url);
     })
     .catch(function(e){
